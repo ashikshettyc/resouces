@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 0 — What a production enterprise system has</title>
+<style>
+:root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--ok:#2ecc71;--part:#f5b942;--bad:#ff5c7a;--unk:#8a8fa8;--line:#2a3050}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 90px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:22px;margin:52px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+h3{margin:18px 0 6px;font-size:17px}
+p,li{color:#d4d8ee}
+.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.key{color:var(--mute);font-size:13.5px}
+.mono{font-family:Consolas,monospace;font-size:13px}
+/* architecture */
+.arch{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-items:stretch;margin-top:10px}
+.node{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;cursor:pointer;font-size:13.5px;transition:.2s;display:flex;flex-direction:column;justify-content:center}
+.node:hover,.node.sel{border-color:var(--a);background:#1b2550}
+.node b{display:block;font-size:14px}
+.node .s{font-size:11.5px;color:var(--mute)}
+.arrow{grid-column:1/-1;text-align:center;color:var(--mute);font-size:13px;margin:-2px 0}
+.span2{grid-column:span 2}.span3{grid-column:span 3}.span5{grid-column:span 5}
+.side{border-style:dashed}
+#archInfo{min-height:96px;margin-top:12px;padding:12px 14px;background:#11152a;border-left:3px solid var(--a);border-radius:8px}
+/* questions */
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:780px){.qgrid,.arch{grid-template-columns:1fr}.span2,.span3,.span5{grid-column:auto}}
+.q{background:#141830;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.q b{color:#fff}
+.q .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--a);text-align:center;font-weight:700;margin-right:8px;line-height:26px}
+.q .t{color:var(--mute);font-size:13px;margin-top:4px}
+/* checklist */
+.legend span{margin-right:14px;font-size:13.5px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.d-ok{background:var(--ok)}.d-part{background:var(--part)}.d-bad{background:var(--bad)}.d-unk{background:var(--unk)}
+.filters button{background:#141830;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 14px;margin:4px 4px 4px 0;cursor:pointer;font-size:13px}
+.filters button.on{background:var(--a);border-color:var(--a)}
+.area{margin-top:26px}
+.area h3{display:flex;align-items:center;gap:10px}
+.area h3 .bar{flex:1;height:8px;border-radius:4px;background:#232842;overflow:hidden;display:flex;max-width:240px}
+.area h3 .bar i{display:block;height:100%}
+.area .why{color:var(--mute);font-size:14px;margin:-2px 0 8px}
+.item{border:1px solid var(--line);border-radius:10px;margin:6px 0;background:#141830}
+.item>div.h{display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer}
+.item>div.h b{flex:1;font-weight:600;font-size:14.5px}
+.item .term{font-size:12px;color:#9fbcff;font-family:Consolas,monospace}
+.item .body{display:none;padding:0 16px 12px 34px;font-size:14px}
+.item.open .body{display:block}
+.item .body p{margin:6px 0}
+.lab{color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin-right:6px}
+.ask{background:#0b0e1a;border-left:3px solid var(--a);padding:6px 10px;border-radius:6px;margin-top:6px;color:#cfe0ff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mute)}
+.summary{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.summary div{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:120px}
+.summary b{font-size:24px;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 0: what a real production system has</h1>
+<div class="sub">The map you need before judging any feature. Once you know what <i>should</i> be there, you can ask me "is this there?" for any part of c:\pms.</div>
+
+<div class="card">
+<b>The core idea.</b> Making a feature <i>work</i> is maybe 30% of the job. The other 70% is making it keep working when:
+<ul style="margin:6px 0">
+<li>two people click at once;</li>
+<li>the server restarts halfway through;</li>
+<li>the data is 100× bigger;</li>
+<li>someone from another company tries to read it;</li>
+<li>an email provider is slow.</li>
+</ul>
+It also has to tell you when it breaks, before the customer does. That 70% is what this page lists, and it's what system-design interviews test.
+</div>
+
+<!-- ======================= PART 1 ======================= -->
+<h2>Part 1: the picture. What boxes does a production system have?</h2>
+<p>Click any box. Every serious app (Swiggy, Razorpay, ours) is some version of this picture. Solid boxes carry user requests. Dashed boxes watch and deliver.</p>
+
+<div class="card">
+<div class="arch" id="arch"></div>
+<div id="archInfo"><span class="key">Click a box to see what it does, what breaks without it, and whether c:\pms has it.</span></div>
+</div>
+
+<!-- ======================= PART 2 ======================= -->
+<h2>Part 2: the 12 questions to ask about ANY feature</h2>
+<p>This is the most useful part of the page. Before approving any feature, mine or anyone's, ask these 12 questions. Each one maps to a section of the checklist in Part 4. Senior engineers ask exactly these in design reviews.</p>
+<div class="qgrid" id="qgrid"></div>
+
+<!-- ======================= PART 3 ======================= -->
+<h2>Part 3: the words for "how good is good enough" (non-functional requirements)</h2>
+<p>Functional requirements say <i>what</i> it does ("HR approves a payment"). Non-functional requirements say <i>how well</i>: how fast, how often up, how much data, how safe. Interviews always start by asking you to state them.</p>
+<table>
+<tr><th style="width:22%">Word</th><th>Meaning in plain words</th><th style="width:32%">Example numbers</th></tr>
+<tr><td><b>Availability</b></td><td>The share of time the system works. Written as "nines".</td><td>99.9% = 8.8 hours down a year. 99.99% = 53 minutes. 99.999% = 5 minutes.</td></tr>
+<tr><td><b>Latency (p50 / p95 / p99)</b></td><td>How long a request takes. p95 = 95% of requests are faster than this. Averages hide the slow ones, so always talk in p95/p99.</td><td>Good API target: p95 under 300 ms.</td></tr>
+<tr><td><b>Throughput</b></td><td>How many requests per second the system handles.</td><td>RPS / QPS: "500 RPS at peak".</td></tr>
+<tr><td><b>SLA / SLO / SLI</b></td><td>SLI = the measured number. SLO = your internal target. SLA = the promise to the customer, with penalties.</td><td>SLI 99.95% measured, SLO 99.9%, SLA 99.5%.</td></tr>
+<tr><td><b>RPO / RTO</b></td><td>After a disaster: RPO = how much data you can lose (time since the last backup). RTO = how long until you're back up.</td><td>Daily backup → RPO up to 24 h.</td></tr>
+<tr><td><b>Consistency</b></td><td><b>Strong</b>: everyone sees the newest value at once (money, stock). <b>Eventual</b>: they catch up in seconds (likes, notifications).</td><td>Razorpay balances = strong. Swiggy "rider is 2 km away" = eventual.</td></tr>
+<tr><td><b>Durability</b></td><td>Once saved, it's never lost.</td><td>S3 is designed for 99.999999999% (11 nines).</td></tr>
+<tr><td><b>Scalability</b></td><td>Handling more load by adding machines (horizontal) or bigger machines (vertical).</td><td>"10× customers next year without a rewrite".</td></tr>
+</table>
+
+<!-- ======================= PART 4 ======================= -->
+<h2>Part 4: the full checklist (14 areas), with where c:\pms stands</h2>
+<p>Click any item to expand it. Each item has: what it is, what breaks without it, the interview term, <b>our status</b>, and <b>a sentence you can say to me</b> to get it checked or built.</p>
+<div class="card" style="border-color:var(--part)"><b>⚠ These statuses are NOT verified.</b> They come from the old roadmap and earlier notes, which have already proven incomplete (for example, they missed the double payment approval). Treat every colour as "claimed, not proven". The deep audit (see AUDIT-PLAYBOOK.md) replaces each one with evidence: a file and line, a query result or a test. A grey "?" means nobody has even claimed a status.</div>
+
+<div class="summary" id="summary"></div>
+<div class="legend"><span><i class="dot d-ok"></i>Have it</span><span><i class="dot d-part"></i>Partly / only some modules</span><span><i class="dot d-bad"></i>Missing</span><span><i class="dot d-unk"></i>Not checked</span></div>
+<div class="filters" id="filters"></div>
+<div id="areas"></div>
+
+<!-- ======================= PART 5 ======================= -->
+<h2>Part 5: what each company grills you on</h2>
+<table>
+<tr><th style="width:18%">Company</th><th>What they push on</th><th style="width:34%">Areas on this page</th></tr>
+<tr><td><b>Razorpay</b> (payments)</td><td>Never charge twice, never lose a rupee, every money movement traceable. Idempotency keys, ledgers, reconciliation, webhooks with retries, strong consistency.</td><td>5 Correctness, 3 Data, 6 Async, 4 Security</td></tr>
+<tr><td><b>Swiggy / Zomato</b></td><td>Huge spikes at lunch and dinner, live location, many services talking. Caching, queues, horizontal scaling, rate limits, graceful degradation ("if recommendations are down, still show the menu").</td><td>7 Performance, 8 Reliability, 6 Async</td></tr>
+<tr><td><b>Amazon</b></td><td>"What happens when X fails?", operations, metrics and alarms, ownership. Every design must say how you'd know it broke. Leadership Principles stories.</td><td>8 Reliability, 9 Observability, 11 Delivery</td></tr>
+<tr><td><b>Google</b></td><td>Clear requirements and estimates first (back-of-envelope maths), data modelling, trade-offs explained, scale to billions.</td><td>Part 3, 3 Data, 7 Performance</td></tr>
+</table>
+<div class="card"><b>Good news:</b> Placement contains real money (fees, installments, vendor payouts, disbursements, reconciliations). That's exactly Razorpay-style material. When we fix "approve the same payment twice", you'll have a real story about idempotency, state machines and locking from your own product.</div>
+
+<p class="key" style="margin-top:40px">How to use this page: pick any grey or red item and say the sentence in its blue box, e.g. "Check whether every multi-step money write in Placement is one transaction." I'll check and answer in plain words, and if you say go, fix it with its own lesson.</p>
+</div>
+
+<script>
+// ---------------- PART 1: architecture ----------------
+const NODES=[
+ {r:'User\'s browser / app',s:'React frontend',c:'',st:'part',d:'What the person touches. In production it must handle errors gracefully (one broken panel shouldn\'t blank the page), show loading/empty/error states, and refresh itself when a new version ships.',us:'We have a new-version banner and access refresh. No error screen (error boundary) anywhere yet.'},
+ {r:'DNS + HTTPS',s:'domain → server, encrypted',c:'',st:'ok',d:'DNS turns navishr.com into a server address. HTTPS (TLS) encrypts traffic so nobody on the Wi-Fi can read passwords.',us:'Live runs on HTTPS.'},
+ {r:'CDN',s:'files served near the user',c:'',st:'unk',d:'A network of servers worldwide that keeps copies of static files (JS, CSS, images) close to users. Faster pages, less load on your server.',us:'Not checked how the live frontend is served.'},
+ {r:'Load balancer',s:'spreads traffic',c:'',st:'bad',d:'Sits in front of 2+ app servers and sends each request to a healthy one. If one server dies, users don\'t notice. This removes a "single point of failure".',us:'One app process on one server. If it restarts, everyone waits.'},
+ {r:'Rate limiter / gateway',s:'blocks abuse',c:'',st:'part',d:'Stops one user or bot from sending 10,000 requests a minute (password guessing, scraping, accidental loops).',us:'Throttler + login lockout exist. The counts live in one server\'s memory (fine until there are 2 servers).'},
+ {r:'App servers (NestJS)',s:'stateless, 2+ copies',c:'span3',st:'part',d:'Your business code. "Stateless" means no user data is kept in the server\'s memory between requests, so any copy can serve any request and you can add copies when busy.',us:'Mostly stateless, but there\'s only one copy, no graceful shutdown, and no per-request time limit.'},
+ {r:'Cache (Redis)',s:'fast memory store',c:'span2',st:'part',d:'Keeps hot data in memory (microseconds instead of milliseconds). Typical uses: permissions, sessions, counts, rate-limit counters. The hard part is knowing when to throw stale data away (invalidation).',us:'Redis runs, but only for the job queue. Every request still makes 2–5 database lookups for permissions.'},
+ {r:'Database (Postgres)',s:'source of truth',c:'span2',st:'part',d:'Where the real data lives. It needs a good schema, constraints, indexes, transactions, connection pooling, backups that are actually restored, and later a read copy (replica) for reports.',us:'Good base: migrations, backups in S3. Gaps: missing indexes, unbounded money columns, no replica.'},
+ {r:'File storage (S3)',s:'documents, uploads',c:'',st:'part',d:'Files never go in the database. Store them in object storage, and let the browser upload directly with a short-lived signed link (presigned URL), so the app server never holds big files.',us:'PACE uploads go direct to S3. Two general upload routes still accept 1 GB files held in memory. Placement stores links typed in by users.'},
+ {r:'Queue + workers',s:'BullMQ on Redis',c:'span2',st:'part',d:'Slow work (emails, exports, reminders) is put in a queue and done by a worker in the background, so the user doesn\'t wait. It needs retries, a "dead letter" place for jobs that keep failing, and ideally a separate process.',us:'Notifications use BullMQ. Workers run inside the same process as the API, so a big export slows everyone.'},
+ {r:'External services',s:'email, Firebase, Google, Zoom',c:'',st:'bad',d:'Anything you don\'t control. Every call needs a time limit and a retry plan, so a slow provider can\'t freeze your app.',us:'No time limits or retries on email, S3, Google, Zoom or Firebase calls.'},
+ {r:'Observability',s:'logs · metrics · traces · alerts',c:'span2 side',st:'part',d:'Watches everything: logs (what happened), metrics (how many/how fast over time), traces (where time went), error tracking, and alerts that wake someone up.',us:'Logs with trace IDs in files on the server (kept 14 days). No central logs, metrics, traces, error tracking or alerts.'},
+ {r:'CI/CD pipeline',s:'test → build → deploy',c:'span2 side',st:'part',d:'Every change is automatically linted, type-checked, tested and built before merging, then deployed the same way every time, with rollback.',us:'Pre-commit hooks locally, plus deploy scripts. No CI test gate on pull requests, and no one-command rollback.'},
+ {r:'Secrets store',s:'keys out of files',c:'side',st:'bad',d:'Database passwords and API keys live in a managed vault, not in .env files on disk or in git.',us:'Secrets are in .env files.'}
+];
+const archEl=document.getElementById('arch');
+const col={ok:'var(--ok)',part:'var(--part)',bad:'var(--bad)',unk:'var(--unk)'};
+const lbl={ok:'Have it',part:'Partly',bad:'Missing',unk:'Not checked'};
+function drawArch(){
+ let h='';
+ NODES.forEach((n,i)=>{
+  if(i===2)h+='<div class="arrow">▼ request travels down ▼</div>';
+  if(i===5)h+='<div class="arrow">▼</div>';
+  if(i===11)h+='<div class="arrow">— watching and delivering, beside everything —</div>';
+  h+=`<div class="node ${n.c}" data-i="${i}" style="border-top:3px solid ${col[n.st]}"><b>${n.r}</b><span class="s">${n.s}</span></div>`;
+ });
+ archEl.innerHTML=h;
+ archEl.querySelectorAll('.node').forEach(e=>e.onclick=()=>{
+  archEl.querySelectorAll('.node').forEach(x=>x.classList.remove('sel'));e.classList.add('sel');
+  const n=NODES[e.dataset.i];
+  document.getElementById('archInfo').innerHTML=`<b>${n.r}</b><p style="margin:6px 0">${n.d}</p><span class="lab">c:\\pms</span><i class="dot d-${n.st}"></i>${lbl[n.st]}. ${n.us}`;
+ });
+}
+drawArch();
+
+// ---------------- PART 2: questions ----------------
+const QS=[
+ ['What if it runs twice?','Double-click, network retry, two tabs. Does the payment count twice? → idempotency','5'],
+ ['What if two people do it at the same time?','Both approve the same request, both book the last seat. → transactions, locking','5'],
+ ['What if the server dies halfway?','Money taken but the record not saved? → one all-or-nothing transaction, outbox','3'],
+ ['Who is allowed, and only for their company?','Permission check + company check on every ID received. → RBAC, tenant isolation, IDOR','4'],
+ ['What states can it be in, and which moves are legal?','Can a REJECTED disbursement jump to DISBURSED? → state machine','5'],
+ ['What happens at 100× the data?','Does the list still load? Indexes, pagination, no N+1 queries','7'],
+ ['Does the user have to wait for it?','Emails, exports, PDFs → queue it, return immediately','6'],
+ ['What if something it depends on is slow or down?','Email provider hangs → time limit, retry, fallback','8'],
+ ['How will we know it broke, before the customer tells us?','Logs, metrics, alerts, error tracking','9'],
+ ['Can we see who did what, and undo it?','Audit trail, soft delete, history','13'],
+ ['How do we prove it works and keeps working?','Tests on a real database, CI gate','10'],
+ ['How do we ship it without downtime, and roll back?','Backward-compatible migration, release tag, rollback','11']
+];
+document.getElementById('qgrid').innerHTML=QS.map((q,i)=>`<div class="q"><span class="n">${i+1}</span><b>${q[0]}</b><div class="t">${q[1]} <i>(area ${q[2]})</i></div></div>`).join('');
+
+// ---------------- PART 4: checklist ----------------
+// [name, term, what, breaks, status, usNote, ask]
+const AREAS=[
+{n:'1. Requirements & design docs',w:'Decide what to build and how well it must work, before coding.',items:[
+ ['Written requirements (PRD)','PRD, user stories','A document saying who uses it, what they do, and the rules.','Everyone builds their own idea of the feature, and edge cases are discovered on live.','part','PACE has a full PRD and stories. Placement has none.','Write a short Placement PRD from the existing code and ask me to confirm the rules.'],
+ ['Non-functional targets','NFRs, SLOs','Numbers for speed, uptime, data size, recovery (Part 3).','No way to say if it\'s "fast enough" or "up enough".','bad','No targets written anywhere.','Propose SLOs for our app: uptime, p95 latency, RPO/RTO.'],
+ ['Design doc before big features','RFC / design doc, HLD + LLD','1–3 pages: problem, options, chosen design, data model, APIs, risks.','Big rework later. Nobody knows why it was built this way.','part','PACE had specs and endpoint cards. Placement didn\'t.','Before building X, write a design doc and walk me through it.'],
+ ['Data model diagram','ERD','A picture of tables and how they connect.','Duplicate data, wrong relationships, painful migrations.','part','PACE has a DBML + visualiser. Placement has none.','Draw the Placement ERD and point out problems.']
+]},
+{n:'2. API design',w:'The contract between the frontend (or other systems) and the backend.',items:[
+ ['Consistent resource naming + HTTP methods','REST','GET reads, POST creates, PATCH updates, DELETE removes. URLs are nouns (/batches/:id/students).','Confusing APIs, wrong caching, accidental changes on GET.','ok','Mostly consistent.','Review Placement routes against REST conventions.'],
+ ['Input validation on every field','DTO validation','Reject bad input at the door: types, lengths, ranges, enums.','Garbage in the database, crashes, injection.','ok','class-validator DTOs everywhere (about 437 rules in Placement).','Check which endpoints accept input without a DTO.'],
+ ['One error format + correct status codes','400/401/403/404/409/422/500','Same JSON shape for every error. The status code matches the meaning (409 = conflict with current state).','The frontend can\'t handle errors reliably. Internal messages leak.','part','Filters exist, but raw internal messages still reach the browser. PACE adds an extra "status" field on 60 routes.','List endpoints that return the wrong status code or leak internal errors.'],
+ ['Pagination on every list','offset vs cursor pagination','Never return "all rows". Return pages of 20–100.','A list that worked with 50 rows times out at 50,000.','part','Offset paging in most places. The user list isn\'t paged. Live frontend asks for 200, backend allows 100.','Find every list endpoint without a page limit.'],
+ ['Filtering/sorting done by the server','server-side filtering','Filter options and results come from the API, not from loaded rows.','Filters silently miss rows that weren\'t loaded.','part','Rule adopted 1 Dec. Older pages not checked.','Find pages that filter in the browser.'],
+ ['Idempotency for "do something" calls','Idempotency-Key','Repeating the same request gives the same result, not a second action.','Double payments, double emails, double enrolments.','bad','None. Approving the same Placement payment twice adds it twice.','Make Placement payment approval idempotent and explain how.'],
+ ['API documentation','OpenAPI / Swagger','A live, generated list of every endpoint with inputs and outputs.','Frontend guesses. Mismatches like /physical vs /physical-status (a real 404 today).','part','Swagger is installed. Coverage not checked.','Check Swagger coverage for Placement.'],
+ ['Versioning & backward compatibility','API versioning','Old app versions keep working when the API changes.','A deploy breaks users with an old tab open.','part','No versions, but the new-version banner helps.','How should we handle breaking API changes?'],
+ ['Request size + time limits','payload limits, timeouts','Cap body size and request duration.','One huge upload or stuck query takes the server down.','bad','1 GB uploads held in memory on two routes. No request time limit.','Add size and time limits to every route.']
+]},
+{n:'3. Data layer (database)',w:'Where correctness lives. Most expensive to fix later.',items:[
+ ['Constraints in the database','FK, UNIQUE, CHECK, NOT NULL','The database itself refuses impossible data, even if code has a bug.','Orphan rows, duplicates, negative amounts.','part','FKs and some unique indexes exist. Statuses are plain strings with no CHECK.','List the constraints Placement tables are missing.'],
+ ['Indexes for real queries','B-tree, composite, partial indexes','A lookup table so the database finds rows without reading the whole table.','Pages get slower every month as data grows.','part','No indexes on Placement child foreign keys (candidate_id, batch_id…).','Find missing indexes using real queries.'],
+ ['Transactions for multi-step writes','ACID, transaction','Several writes succeed or fail together.','Half-saved data: money marked paid but the installment not updated.','part','Most Placement services use them. Budget and disbursements don\'t.','Check every multi-step money write is one transaction.'],
+ ['Concurrency control','row lock (SELECT … FOR UPDATE), optimistic locking (version column)','Stops two people overwriting each other\'s change.','"Lost update": Varshita\'s edit silently erased by Bipasha\'s.','bad','Installment update reads outside its transaction with no lock.','Explain and fix lost updates in Placement payments.'],
+ ['Money stored exactly','decimal(12,2) or integer paise','Never float. Fixed precision.','₹0.1 + ₹0.2 = ₹0.30000000000000004. Totals drift.','part','Only one Placement money column has fixed precision. The rest are unbounded decimal.','Standardise money columns in Placement.'],
+ ['Versioned migrations','schema migrations','Every schema change is a file, run in order, never edited.','Live and local databases drift apart.','part','Migrations used, but auto-sync is on locally and on staging.','Turn off auto-sync on staging and explain why.'],
+ ['Soft delete + audit columns','deleted_at, created_by, updated_at','Rows are hidden, not erased. Who/when is recorded.','Accidental deletes are permanent. No accountability.','ok','DeleteDateColumn on about 28 Placement entities, plus audit columns.','Check deleted rows can\'t leak into lists or totals.'],
+ ['No N+1 queries','N+1, joins, batching','Fetch related data in one query, not one query per row.','20 rows = 21 queries, 1,000 rows = 1,001 queries.','bad','Several in Placement (batch documents, PG counts, exam bookings).','Show me each N+1 in Placement and its fix.'],
+ ['Connection pooling','pool size','Reuse a fixed set of DB connections.','"Too many connections" errors under load.','unk','Not checked.','Check our DB pool settings.'],
+ ['Backups that are restored','backup + restore drill, RPO/RTO','Automatic backups, and proof they restore.','You find out the backups were broken on the day you need them (this happened: truncated S3 backups).','part','.dump backups to S3, race fixed. Restore tested 8 Dec. Not monthly yet. Same bucket as user files.','Set up a monthly restore check.'],
+ ['Read replica / reporting copy','replication','A read-only copy of the database for heavy reports.','Exports slow down everyone\'s clicks.','bad','Not needed yet. Revisit when metrics say so.','When would we need a read replica?']
+]},
+{n:'4. Security',w:'Keeps data in the right hands. One miss can end a company.',items:[
+ ['Authentication','JWT, refresh tokens, hashing','Prove who you are. Passwords hashed (bcrypt). Short-lived tokens.','Account takeover.','part','JWT + refresh, lockout, one-time reset codes. Tokens stay valid up to 60 min after a password change.','Fix tokens surviving a password change.'],
+ ['Authorisation on every route','RBAC, permissions','Check the person may do this action.','Anyone logged in can do anything.','ok','PermissionsGuard + module gating. Managers can hand out roles stronger than their own (open).','Check role-granting can\'t escalate privileges.'],
+ ['Company (tenant) isolation','multi-tenancy, IDOR','Every ID from the user is checked against their company.','Company A reads Company B\'s candidates.','part','Audited: Placement, Tasks attachments, Assessment. PG accommodations table has no company column. Enforcement relies on every query remembering.','Fix PG accommodation isolation and explain row-level security.'],
+ ['Secrets management','vault / parameter store','Keys stored outside code and disk files.','A leaked server or repo leaks everything.','bad','.env files. Some keys sit in the c:\\pms folder.','Plan moving secrets to AWS Parameter Store.'],
+ ['CORS + security headers','CORS, Helmet, CSP','Only our websites can call the API from a browser.','Other sites can make requests using the user\'s login.','bad','CORS allows every origin.','Lock down CORS.'],
+ ['Injection & upload safety','SQL injection, XSS, file validation','Parameterised queries, escaped output, checked file types and sizes.','Data theft, scripts running in users\' browsers.','unk','TypeORM parameterises by default. Raw queries and uploads not swept.','Sweep for raw SQL and unsafe uploads.'],
+ ['Dependency scanning','Dependabot, npm audit','Alerts when a library you use has a known hole.','Hacked through someone else\'s code.','bad','Not set up.','Turn on Dependabot.'],
+ ['2FA / SSO for admins','MFA, SAML/OIDC','A second factor beyond the password.','A phished password is enough to get in.','bad','Not built. AWS/GitHub 2FA not confirmed.','Plan two-step login.']
+]},
+{n:'5. Business logic correctness',w:'The rules of the business can never be broken, even by bugs, races or retries.',items:[
+ ['State machines for statuses','state machine, allowed transitions','A fixed map of legal moves (PENDING → APPROVED, never REJECTED → DISBURSED).','Records jump to impossible states. Money moves without approval.','part','PACE uses guarded transitions. Placement disbursements set any status.','Draw the Placement disbursement state machine and enforce it.'],
+ ['Invariants checked in one place','domain rules, invariants','Rules like "paid ≤ due" enforced centrally, not per screen.','Each endpoint enforces a different version of the rule.','unk','Not checked for Placement.','List Placement\'s money invariants and where they\'re enforced.'],
+ ['Idempotent side effects','idempotency, exactly-once vs at-least-once','Retries never double-count money, emails or enrolments.','Double approval (real bug today).','bad','See the API and data sections.','Fix double payment approval.'],
+ ['Ledger for money','double-entry ledger, append-only','Never edit a balance. Record each movement as a new row and compute the balance from the rows.','A wrong total with no history to explain it.','bad','Balances are updated in place (totalPaidAmount += amount).','Explain a ledger and whether Placement needs one.']
+]},
+{n:'6. Async work & jobs',w:'Slow or later work done in the background, reliably.',items:[
+ ['Queue for slow work','message queue, producer/consumer','Put work in a list. A worker does it later.','Users wait on spinners, and requests time out.','ok','BullMQ for notifications.','Lesson: how our notification queue works.'],
+ ['Retries with backoff + dead-letter','exponential backoff, DLQ','Retry failed jobs with growing gaps. Park jobs that keep failing for a human.','Lost emails, or endless retry storms.','unk','BullMQ supports it. Our settings not checked.','Check our queue retry and failure settings.'],
+ ['Workers in their own process','worker isolation','Heavy jobs don\'t share CPU with user requests.','One export slows every click.','bad','Same process.','Plan moving workers out.'],
+ ['Scheduled jobs that run once','cron + distributed lock','Timed jobs run exactly once even with 2 servers.','Two servers each send the reminder, so everyone gets two.','part','Hourly PACE window steps exist. Safe for one server only.','Make scheduled jobs safe for multiple servers.'],
+ ['Save + send together','transactional outbox','Save the event in the same transaction as the data, then publish it.','Data saved but notification lost (or the reverse) if the app dies in between.','bad','Not used.','Explain the outbox pattern on a real Placement flow.'],
+ ['Context carried into jobs','context propagation','Trace ID and company travel with the job.','Can\'t connect a failed email to its request.','bad','Lost (Lesson 1, gap #4).','Carry trace ID into BullMQ jobs.']
+]},
+{n:'7. Performance & scale',w:'Stays fast as users and data grow.',items:[
+ ['Caching hot reads','cache-aside, TTL, invalidation','Keep frequent answers in Redis for a short time.','The same database work repeated thousands of times.','bad','Permissions are re-read from the DB on every request.','Cache permissions in Redis and explain invalidation.'],
+ ['Stateless servers','horizontal scaling','No per-user memory in the server, so you can run N copies.','Can\'t add a second server.','part','Mostly yes. Rate-limit counts are in memory.','Is anything stopping us running 2 servers?'],
+ ['Direct-to-storage uploads','presigned URLs','The browser uploads straight to S3.','Big files eat server memory.','part','PACE yes. Two general routes no.','Move remaining uploads to direct S3.'],
+ ['Load testing','k6, capacity planning','Push fake traffic to find the breaking point before customers do.','You learn the limit during a big customer\'s rollout.','bad','Never done.','Run a k6 load test locally.'],
+ ['Slow query tracking','pg_stat_statements, slow log','List the queries that eat the most time.','Guessing what\'s slow.','bad','Not enabled.','Turn on slow query tracking.']
+]},
+{n:'8. Reliability & resilience',w:'Keeps working when parts fail. Assume everything fails sometimes.',items:[
+ ['Health checks','liveness / readiness, terminus','An endpoint saying "alive" and "can reach DB + Redis".','The load balancer and uptime tools can\'t tell the app is broken.','bad','None.','Add a real health check.'],
+ ['Time limits on outside calls','timeouts','Give up after N seconds.','One slow provider freezes all requests.','bad','None.','Add time limits on email/S3/Google/Firebase.'],
+ ['Retries + circuit breaker','retry, circuit breaker','Retry briefly. If a service keeps failing, stop calling it for a while.','Retry storms make outages worse.','bad','None.','Explain circuit breakers.'],
+ ['Graceful shutdown','SIGTERM handling','On restart, finish requests in flight, then close.','Every deploy cuts off users mid-save.','bad','Not done.','Add graceful shutdown.'],
+ ['No single point of failure','redundancy','At least 2 of everything that matters.','One machine dies = the whole product is down.','bad','One server, one DB.','What are our single points of failure?'],
+ ['Graceful degradation','fallbacks','If a non-essential part fails, the rest still works.','The notification bell being down breaks the whole page.','unk','Not checked.','Which features should still work when Redis is down?']
+]},
+{n:'9. Observability',w:'You know it broke, and why, before the customer tells you.',items:[
+ ['Structured logs with request IDs','JSON logs, correlation ID','Machine-searchable lines, each tagged with the request.','Debugging by guessing.','ok','JSON + trace ID in files (Lesson 1).','—'],
+ ['Central log search','Loki, ELK','All servers\' logs in one searchable place, kept longer.','SSH into a server and grep files. Gone after 14 days.','bad','Files on the server.','Set up Loki/Grafana (free).'],
+ ['Error tracking','GlitchTip / Sentry','Every crash grouped with the code line, user, company and version.','Errors only known when users complain.','bad','None.','Set up GlitchTip.'],
+ ['Metrics + dashboards','Prometheus, Grafana, RED metrics','Rate, Errors, Duration per endpoint, over time.','No idea if today is slower than last week.','bad','None.','Explain RED/USE metrics and add them.'],
+ ['Distributed traces','OpenTelemetry, spans','Timing of each step in a request.','"It\'s slow" with no idea where.','bad','Correlation ID only.','Add OpenTelemetry tracing.'],
+ ['Alerts + on-call','alerting, paging','Someone is notified when error rate or latency crosses a line.','Outages found hours later.','bad','None.','Define our first 5 alerts.']
+]},
+{n:'10. Testing',w:'Proof it works, and keeps working after the next change.',items:[
+ ['Unit tests','unit tests','Test one function\'s logic in isolation.','Small logic bugs ship.','part','Many in PACE. One spec in all of Placement.','Add tests for Placement payment rules.'],
+ ['Integration tests on a real DB','integration tests, Testcontainers','Test API + database together.','Mocks pass while the real query is wrong.','part','Live tests exist for PACE.','Add real-DB tests for company isolation.'],
+ ['End-to-end browser tests','E2E, Playwright','Click through real journeys.','The backend works but the screen is broken.','part','ui-tests scripts exist. Not in CI.','Turn ui-tests into a CI suite.'],
+ ['Test pyramid','test pyramid','Many fast unit tests, fewer integration tests, few E2E tests.','A slow, flaky test suite nobody runs.','unk','—','Explain the test pyramid on our code.']
+]},
+{n:'11. Delivery (CI/CD & environments)',w:'Ship often, safely, and roll back in one step.',items:[
+ ['CI gate on every pull request','continuous integration','Lint, types, tests, build run automatically. Merge blocked if red.','Broken code reaches staging or live.','bad','Local commit hooks only. 51 tests already fail.','Set up GitHub Actions CI.'],
+ ['Environments that match','dev / staging / prod parity','Staging behaves like live.','"Worked on staging" bugs.','part','Staging auto-syncs tables, live doesn\'t.','List staging vs live differences.'],
+ ['Config validated at startup','12-factor config','The app refuses to start with missing or bad settings.','Crashes hours later on the first use of a missing key.','unk','Was missing in August. Not rechecked.','Check env validation at boot.'],
+ ['Zero-downtime deploys','rolling deploy, blue-green','Restart copies one at a time.','Every deploy = a short outage.','bad','Single process.','Plan zero-downtime deploys.'],
+ ['Release tags + one-step rollback','semantic versioning, rollback','Every live deploy is tagged, and the previous build is kept.','A bad deploy means a slow, panicked fix.','bad','Old build deleted on deploy.','Keep the last 3 builds + tags.'],
+ ['Backward-compatible migrations','expand–contract','Add first, switch code, remove later, so old and new code both work mid-deploy.','A deploy breaks the running version.','part','Practised by habit (additive migrations rule).','Explain expand–contract on a real example.'],
+ ['Feature flags','feature flags, per-tenant modules','Turn features on per company or per user without a deploy.','All-or-nothing launches.','part','Per-company module switches exist.','Do we need feature flags beyond modules?'],
+ ['Containers / infra as code','Docker, Terraform','The server setup is code, so it can be rebuilt identically.','"Works on my machine". Servers that can\'t be recreated.','bad','scp + PM2.','When should we move to Docker?']
+]},
+{n:'12. Files, notifications & integrations',w:'Talking to the outside world safely.',items:[
+ ['Private files with signed links','private bucket, presigned GET','Files aren\'t public. Each view gets a link that expires.','Anyone with the URL sees passports and contracts.','part','Tasks + PACE yes. Placement stores typed-in links.','How should Placement documents be stored?'],
+ ['File lifecycle rules','retention, lifecycle policy','Temporary files auto-deleted, permanent files kept.','Storage bills grow, or kept files vanish.','ok','temp-uploads wiped every 15 days, keep-files moved.','—'],
+ ['Notification fan-out','fan-out, channels','One event → in-app + email + push, via queue.','Slow requests, missed channels.','ok','Engine + queue exist.','Lesson on the notification engine.'],
+ ['Webhooks in and out','signed webhooks, retries','Verify incoming calls are genuine. Retry outgoing ones.','Fake "payment succeeded" calls.','unk','Not used yet (no payment gateway).','How would we add Razorpay safely?']
+]},
+{n:'13. Audit, compliance & data rights',w:'What enterprise customers and the law ask for.',items:[
+ ['Audit trail','audit log, append-only','Who changed what, when, from where. Never edited.','Can\'t answer "who approved this ₹50,000?"','part','PACE + Placement activity logs. Users/roles/Settings not covered.','Check the audit coverage of Placement money actions.'],
+ ['Data export & deletion per person','DPDP Act, GDPR','A person can get their data, or have it removed.','Legal risk. Big customers say no.','bad','Not built.','What does DPDP require from us?'],
+ ['Retention rules','data retention','How long each kind of data is kept.','Keeping data forever = risk + cost.','bad','None written.','Draft retention rules.'],
+ ['Consistent user deletion','cascade rules','Deleting a user cleans up everything that hangs off them.','Orphan tasks and notifications.','bad','Leaves leftovers.','Design one user-deletion flow.']
+]},
+{n:'14. Running it day to day (operations)',w:'The human side of keeping a system alive.',items:[
+ ['Runbooks','runbook, playbook','Short written steps for emergencies: site down, restore, leaked key, rollback.','Panic and guesswork at 2 a.m.','bad','None.','Write the first 4 runbooks.'],
+ ['Post-incident reviews','blameless postmortem','After an outage: what happened, why, what prevents a repeat.','The same outage happens again.','bad','None.','Template for a postmortem.'],
+ ['Cost monitoring','budget alerts','An alert when cloud spend jumps.','A surprise AWS bill.','bad','None.','Set an AWS budget alert.'],
+ ['Uptime check from outside','synthetic monitoring, Uptime Kuma','A machine elsewhere checks every minute that live answers.','Down for hours, unnoticed.','bad','None.','Set up Uptime Kuma.']
+]}
+];
+
+let filt='all';
+function drawAreas(){
+ const counts={ok:0,part:0,bad:0,unk:0};AREAS.forEach(a=>a.items.forEach(i=>counts[i[4]]++));
+ const total=Object.values(counts).reduce((x,y)=>x+y,0);
+ document.getElementById('summary').innerHTML=`<div><b>${total}</b><span class="key">things to have</span></div><div><b style="color:var(--ok)">${counts.ok}</b><span class="key">have</span></div><div><b style="color:var(--part)">${counts.part}</b><span class="key">partly</span></div><div><b style="color:var(--bad)">${counts.bad}</b><span class="key">missing</span></div><div><b style="color:var(--unk)">${counts.unk}</b><span class="key">not checked</span></div>`;
+ document.getElementById('filters').innerHTML=[['all','All'],['bad','Missing'],['part','Partly'],['unk','Not checked'],['ok','Have it']].map(f=>`<button class="${filt===f[0]?'on':''}" onclick="filt='${f[0]}';drawAreas()">${f[1]}</button>`).join('')+`<button onclick="document.querySelectorAll('.item').forEach(e=>e.classList.add('open'))">Expand all</button><button onclick="document.querySelectorAll('.item').forEach(e=>e.classList.remove('open'))">Collapse all</button>`;
+ document.getElementById('areas').innerHTML=AREAS.map(a=>{
+  const its=a.items.filter(i=>filt==='all'||i[4]===filt);if(!its.length)return'';
+  const c={ok:0,part:0,bad:0,unk:0};a.items.forEach(i=>c[i[4]]++);const t=a.items.length;
+  const bar=['ok','part','bad','unk'].map(k=>`<i style="width:${c[k]/t*100}%;background:${col[k]}"></i>`).join('');
+  return `<div class="area"><h3>${a.n}<span class="bar">${bar}</span></h3><div class="why">${a.w}</div>`+its.map(i=>`<div class="item"><div class="h" onclick="this.parentNode.classList.toggle('open')"><i class="dot d-${i[4]}"></i><b>${i[0]}</b><span class="term">${i[1]}</span></div><div class="body"><p><span class="lab">What</span>${i[2]}</p><p><span class="lab">Without it</span>${i[3]}</p><p><span class="lab">c:\\pms</span><i class="dot d-${i[4]}"></i>${lbl[i[4]]}. ${i[5]}</p>${i[6]!=='—'?`<div class="ask"><span class="lab" style="color:#9fbcff">Say to Claude</span>"${i[6]}"</div>`:''}</div></div>`).join('')+'</div>';
+ }).join('');
+}
+drawAreas();
+</script>
+</body>
+</html>
