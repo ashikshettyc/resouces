@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 1 — Trace IDs: how one request is followed through the system</title>
+<style>
+  :root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--b:#ff9f43;--ok:#2ecc71;--bad:#ff5c7a;--line:#2a3050}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:30px;margin:0 0 4px}
+  h2{font-size:22px;margin:48px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+  h3{font-size:17px;margin:20px 0 6px}
+  p,li{color:#d4d8ee}
+  .sub{color:var(--mute);margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .pa{background:#22336b;color:#9fbcff}.pb{background:#5a3815;color:#ffc58a}
+  code,.mono{font-family:Consolas,monospace;font-size:13px}
+  code{background:#0b0e1a;padding:1px 6px;border-radius:4px;color:#b8c6ff}
+  .btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .log{background:#0b0e1a;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:12.5px;max-height:260px;overflow:auto}
+  .log div{padding:2px 4px;border-radius:4px;white-space:nowrap}
+  .la{color:#9fbcff}.lb{color:#ffc58a}.dim{opacity:.18}
+  /* journey */
+  .stations{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .st{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#141830;transition:.3s}
+  .st .num{width:28px;height:28px;border-radius:50%;background:#252b4d;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .st .t{flex:1}
+  .st .t b{display:block}
+  .st .t span{color:var(--mute);font-size:13.5px}
+  .st .badge{opacity:0;transition:.3s}
+  .st.on{border-color:var(--a);background:#1b2550;box-shadow:0 0 0 2px #5b8cff33}
+  .st.on .num{background:var(--a)}
+  .st.on .badge,.st.done .badge{opacity:1}
+  .st.done{opacity:.75}
+  .tag{font-family:Consolas,monospace;font-size:12px;background:#0b0e1a;border:1px dashed var(--a);color:#9fbcff;padding:2px 8px;border-radius:6px}
+  .explain{min-height:90px;margin-top:12px;padding:12px 14px;background:#11152a;border-radius:10px;border-left:3px solid var(--a)}
+  /* simulation */
+  .sim{display:grid;grid-template-columns:120px 1fr;gap:6px 10px;align-items:center;font-size:13.5px}
+  .lane{display:flex;gap:6px;min-height:34px;align-items:center;flex-wrap:wrap}
+  .ev{padding:4px 10px;border-radius:6px;font-size:12.5px;animation:pop .3s}
+  .eva{background:#22336b;color:#cfe0ff}.evb{background:#5a3815;color:#ffe0bf}
+  .evbad{background:#5c1a29;color:#ffc2cd;border:1px solid var(--bad)}
+  .evok{background:#143d27;color:#bff5d4;border:1px solid var(--ok)}
+  .box{padding:8px 12px;border-radius:8px;background:#0b0e1a;font-family:Consolas,monospace;font-size:13px;display:inline-block;min-width:160px}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  .verdict{margin-top:10px;padding:10px 14px;border-radius:8px;display:none}
+  .verdict.bad{display:block;background:#3a1220;border:1px solid var(--bad)}
+  .verdict.ok{display:block;background:#0f2e1d;border:1px solid var(--ok)}
+  /* backpack tree */
+  .tree{font-family:Consolas,monospace;font-size:13px;line-height:1.9;background:#0b0e1a;padding:14px;border-radius:8px}
+  .bp{color:var(--b)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  .gap{color:var(--bad);font-weight:700}
+  details{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 2px}
+  /* waterfall */
+  .wf{position:relative;margin-top:8px}
+  .wfrow{display:grid;grid-template-columns:190px 1fr;align-items:center;margin:4px 0;font-size:13px}
+  .wftrack{position:relative;height:20px;background:#11152a;border-radius:4px}
+  .wfbar{position:absolute;top:2px;height:16px;border-radius:4px;background:var(--a)}
+  .key{color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 1: Trace IDs</h1>
+<div class="sub">How your backend follows one request through the system. This uses only code that already exists in c:\pms, and you won't need to write any code.</div>
+
+<div class="card">
+  <b>In one sentence:</b> each request gets a unique ID the moment it arrives, like a tracking number on a courier parcel. Every log line written while serving that request carries the same ID, so you can later pull out <i>only that request's</i> story from thousands of mixed-up lines.
+</div>
+
+<!-- ============ 1. PROBLEM ============ -->
+<h2>1. The problem it solves</h2>
+<p>Varshita opens the Placement batch list. At the same moment Bipasha opens a candidate's payments. Both requests hit the same server and write logs <b>into the same file, interleaved</b>. Then Varshita says: "I got an error around 12:25." Which lines are hers?</p>
+
+<div class="grid2">
+  <div class="card">
+    <h3>Without a trace ID</h3>
+    <div class="log" id="logNo"></div>
+    <p class="key">You can't tell which "DB query failed" belongs to whom.</p>
+  </div>
+  <div class="card">
+    <h3>With a trace ID</h3>
+    <div class="log" id="logYes"></div>
+    <button class="btn" onclick="filterLog('a')">Show only Varshita's request</button>
+    <button class="btn ghost" onclick="filterLog(null)">Show all</button>
+  </div>
+</div>
+
+<!-- ============ 2. JOURNEY ============ -->
+<h2>2. One request's journey through YOUR code</h2>
+<p>Click <b>Next step</b> to follow Varshita's request. The dashed tag is the trace ID. Watch where it appears.</p>
+
+<div class="card">
+  <button class="btn" id="jNext" onclick="jStep(1)">Next step ▶</button>
+  <button class="btn ghost" onclick="jReset()">Restart</button>
+  <div class="stations" id="stations"></div>
+  <div class="explain" id="jExplain">Press "Next step" to begin.</div>
+</div>
+
+<!-- ============ 3. WHY ALS ============ -->
+<h2>3. The hard part: why not just use a global variable?</h2>
+<p>This is the part most developers can't explain, and interviewers know it.</p>
+<p>Node.js runs your code on <b>one thread</b>. It doesn't wait while the database works. It parks request A, serves request B, and comes back to A later. So if you put the trace ID in one shared variable, B overwrites it while A is parked.</p>
+<p>Run both versions below. Varshita's request (A) has a slow database query. Bipasha's request (B) arrives during that wait.</p>
+
+<div class="card">
+  <button class="btn" onclick="runSim('global')">Run with a global variable</button>
+  <button class="btn" style="background:var(--ok)" onclick="runSim('als')">Run with AsyncLocalStorage</button>
+  <div style="margin:14px 0 8px" id="simStore"></div>
+  <div class="sim" id="sim">
+    <div><span class="pill pa">Request A</span><br><span class="key">Varshita</span></div><div class="lane" id="laneA"></div>
+    <div><span class="pill pb">Request B</span><br><span class="key">Bipasha</span></div><div class="lane" id="laneB"></div>
+    <div class="key">Log file</div><div class="lane" id="laneLog"></div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<h3>So what does AsyncLocalStorage actually do?</h3>
+<p>Picture an <b class="bp">invisible backpack</b>. When the middleware calls <code>storage.run({ traceId }, callback)</code>, Node hands that backpack to the callback. Then, <b>every piece of async work started from inside that callback inherits the same backpack</b>: every <code>await</code>, every database call, every timer. Node keeps track of "who started whom" internally (that's the <code>async_hooks</code> module), so when parked work resumes, Node puts the right backpack back on.</p>
+
+<div class="grid2">
+<div class="tree">
+<b>Request A</b> <span class="bp">🎒 traceId = 7f64…</span><br>
+├─ TenantMiddleware <span class="bp">🎒 7f64…</span><br>
+├─ Guard checks permission <span class="bp">🎒 7f64…</span><br>
+├─ BatchesService.findAll() <span class="bp">🎒 7f64…</span><br>
+│&nbsp;&nbsp;└─ await db.query(...) <span class="bp">🎒 7f64…</span><br>
+│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└─ (resumes later) <span class="bp">🎒 7f64…</span><br>
+└─ logger.info(...) reads <span class="bp">🎒 7f64…</span>
+</div>
+<div class="tree">
+<b>Request B</b> <span class="bp" style="color:#9fbcff">🎒 traceId = 65b1…</span><br>
+├─ TenantMiddleware <span style="color:#9fbcff">🎒 65b1…</span><br>
+├─ Guard checks permission <span style="color:#9fbcff">🎒 65b1…</span><br>
+├─ PaymentsService.list() <span style="color:#9fbcff">🎒 65b1…</span><br>
+│&nbsp;&nbsp;└─ await db.query(...) <span style="color:#9fbcff">🎒 65b1…</span><br>
+└─ logger.info(...) reads <span style="color:#9fbcff">🎒 65b1…</span><br><br>
+<span class="key">Two backpacks, never mixed, even though one thread runs both.</span>
+</div>
+</div>
+
+<div class="card">
+  <b>Why the middleware calls <code>next()</code> <i>inside</i> the run() callback.</b>
+  <code>next()</code> means "carry on to the rest of the app". Calling it inside <code>run()</code> makes the entire rest of the request (guards, controller, service, database, logging) a child of that callback, so all of it carries the backpack. If <code>next()</code> were called after <code>run()</code> instead, the rest of the request would get no backpack, and every log line would have no trace ID.
+</div>
+
+<!-- ============ 4. REAL CODE ============ -->
+<h2>4. The three files, in plain words</h2>
+<table>
+<tr><th style="width:30%">File</th><th>What it does</th></tr>
+<tr><td class="mono">common/middleware/<br>correlation-id.middleware.ts</td>
+<td>Runs first on every route (registered in <span class="mono">app.module.ts</span> line 110, before the company/tenant middleware). If the caller sent an <span class="mono">x-request-id</span> header, it reuses it. Otherwise it creates a random UUID. It puts that ID in the backpack, adds it to the response as <span class="mono">x-correlation-id</span>, then calls <span class="mono">next()</span> inside the backpack.</td></tr>
+<tr><td class="mono">common/services/<br>request-context.service.ts</td>
+<td>Holds the single AsyncLocalStorage. It has two methods: <span class="mono">run()</span> (hand out a backpack) and <span class="mono">getTraceId()</span> (look in the current backpack). It's <span class="mono">static</span>, so any file can call it without dependency injection.</td></tr>
+<tr><td class="mono">common/configs/<br>logger.config.ts</td>
+<td>Winston logger. Before writing each line to <span class="mono">logs/application-DATE.log</span>, a small "format" step calls <span class="mono">getTraceId()</span> and adds <span class="mono">traceId</span> to the line. It also blanks out passwords, tokens and OTPs. Files rotate daily, are zipped, max 20 MB, kept 14 days.</td></tr>
+</table>
+
+<h3>Real lines from your log file (7 Dec)</h3>
+<div class="log" style="max-height:none">
+<div class="la">{"context":"LoggingInterceptor","level":"info","message":"POST /auth/refresh 200 … +71ms","timestamp":"2026-12-07T12:25:15.159Z","traceId":"7f64935c-5e38-4359-86a5-7eddc39c4e27"}</div>
+<div class="lb">{"context":"LoggingInterceptor","level":"info","message":"GET /user-info/a2e1… 200 … +24ms","timestamp":"2026-12-07T12:25:15.343Z","traceId":"65b11de7-72b7-4095-ba3a-f0bd7b43c4c7"}</div>
+<div class="la" style="color:#bff5d4">{"context":"LoggingInterceptor","level":"info","message":"GET /roles/templates 200 … +0ms","timestamp":"2026-12-07T12:25:15.408Z","traceId":"539bc1a5-8054-43e1-aa37-266bb8f6e646"}</div>
+</div>
+<p class="key">Three requests 250 ms apart, each with its own ID. Searching the file for <span class="mono">7f64935c</span> returns only the first request's lines.</p>
+
+<!-- ============ 5. GAPS ============ -->
+<h2>5. What it does NOT do yet (honest review)</h2>
+<p>Finding gaps is a system-design skill. Here's what I found in our setup:</p>
+<table>
+<tr><th style="width:4%">#</th><th style="width:40%">Gap</th><th>Why it matters</th></tr>
+<tr><td class="gap">1</td><td>Only the <b>log file</b> gets the trace ID. The <b>console</b> output has no traceId step.</td><td>On a server, whoever watches the console (e.g. pm2 logs) can't group lines by request.</td></tr>
+<tr><td class="gap">2</td><td>The <b>frontend never reads or shows</b> the ID. Searched NAVISHR-Dashboard: no reference.</td><td>When a user hits an error, the screen could show "Ref: 7f64935c" so support finds the exact log in seconds. Today you'd search by time and guess.</td></tr>
+<tr><td class="gap">3</td><td>Error responses from the exception filters don't include the ID.</td><td>Same reason as #2. Big companies always return a request ID in error bodies.</td></tr>
+<tr><td class="gap">4</td><td><b>Background jobs lose it.</b> Notifications go through a BullMQ queue (Redis). A worker processes the job later, outside the request, so it has no backpack.</td><td>If an email fails to send, you can't connect it to the request that caused it. Fix: put the traceId inside the job data, and have the worker open a new backpack with it.</td></tr>
+<tr><td class="gap">5</td><td>Reads <span class="mono">x-request-id</span> but replies <span class="mono">x-correlation-id</span>, and doesn't validate the incoming value.</td><td>The name mismatch is confusing. Accepting any string lets someone inject a huge or fake value into logs. Fix: accept only UUID-shaped values, otherwise generate a new one.</td></tr>
+<tr><td class="gap">6</td><td>It's a <b>correlation ID</b>, not full <b>distributed tracing</b>. It tells you <i>which</i> lines belong together, not <i>how long each step took</i>.</td><td>See section 6. This is the step OpenTelemetry adds (it's on the free-tools list in the production-readiness roadmap).</td></tr>
+</table>
+<p class="key">None of these are urgent bugs. They're the natural "version 2". I haven't changed anything. If you want, they can become one small ticket later.</p>
+
+<!-- ============ 6. TRACING ============ -->
+<h2>6. Correlation ID vs distributed tracing (the Amazon/Google level)</h2>
+<p>At Swiggy or Amazon, one tap in the app can touch 10–50 separate services, such as order, payment, restaurant, delivery and notification. The same idea is stretched across all of them:</p>
+<ul>
+<li>The ID travels <b>between services in an HTTP header</b>. The industry standard is the W3C <span class="mono">traceparent</span> header. It's the same as our <span class="mono">x-request-id</span>, but every service agrees on the name.</li>
+<li>Each step records a <b>span</b>: a name, start time and duration, linked to its parent span. All spans with the same trace ID form a <b>waterfall</b>.</li>
+<li>Tools such as Jaeger, Grafana Tempo or AWS X-Ray draw that waterfall. Then "why was checkout slow?" has an answer you can see:</li>
+</ul>
+<div class="card">
+<div class="key">Trace 7f64… — GET /placement/batches (total 240 ms)</div>
+<div class="wf">
+ <div class="wfrow"><span>HTTP request</span><div class="wftrack"><div class="wfbar" style="left:0;width:100%"></div></div></div>
+ <div class="wfrow"><span>&nbsp;&nbsp;Tenant middleware</span><div class="wftrack"><div class="wfbar" style="left:1%;width:4%;background:#7f8cff"></div></div></div>
+ <div class="wfrow"><span>&nbsp;&nbsp;Permission guard</span><div class="wftrack"><div class="wfbar" style="left:5%;width:6%;background:#7f8cff"></div></div></div>
+ <div class="wfrow"><span>&nbsp;&nbsp;SQL: select batches</span><div class="wftrack"><div class="wfbar" style="left:12%;width:18%;background:var(--ok)"></div></div></div>
+ <div class="wfrow"><span>&nbsp;&nbsp;SQL: count students ×20</span><div class="wftrack"><div class="wfbar" style="left:31%;width:62%;background:var(--bad)"></div></div></div>
+ <div class="wfrow"><span>&nbsp;&nbsp;Serialize response</span><div class="wftrack"><div class="wfbar" style="left:94%;width:5%;background:#7f8cff"></div></div></div>
+</div>
+<p class="key">An illustration, not a real measurement. A long red bar of repeated queries is the classic "N+1 query" problem, and tracing makes it obvious at a glance. We'll cover N+1 in the database lessons.</p>
+</div>
+<p>The three pillars of <b>observability</b>: <b>logs</b> (what happened: we have these, with trace IDs), <b>metrics</b> (how many and how fast, over time: not yet) and <b>traces</b> (where the time went, per request: not yet).</p>
+
+<!-- ============ 7. INTERVIEW ============ -->
+<h2>7. Interview: how to talk about this</h2>
+<div class="card">
+<b>30-second answer: "How do you debug a production issue?" / "Tell me about trace IDs in your project."</b>
+<p>"Every request gets a correlation ID in a middleware, either from an incoming <i>x-request-id</i> header or a new UUID. We store it in Node's AsyncLocalStorage, so it follows the request across every await without passing it through function arguments. Our Winston logger reads it from there and stamps it on every JSON log line, and we return it in a response header. To debug, I take the ID and filter the logs to get exactly that request's story. Next steps would be returning it in error bodies, carrying it into our BullMQ jobs, and moving to OpenTelemetry for spans and timing."</p>
+</div>
+
+<h3>Follow-up questions (click to see the answer)</h3>
+<details><summary>Why not a global variable, or attach it to req?</summary>
+<p>A global breaks because Node interleaves requests on one thread. Request B overwrites it while A is waiting on I/O (the simulation in section 3). Attaching it to <i>req</i> works in the controller, but then every service, repository and logger needs <i>req</i> passed in. That spreads through every function signature. AsyncLocalStorage gives the same per-request isolation with no plumbing.</p></details>
+<details><summary>What does AsyncLocalStorage cost?</summary>
+<p>A small overhead per async operation, because Node tracks async parent/child links. In modern Node (v16+, and much improved in v20+), it's small enough that big frameworks and OpenTelemetry use it by default. It's worth it for observability.</p></details>
+<details><summary>How does the ID cross into another service, or a queue?</summary>
+<p>Explicitly. AsyncLocalStorage only lives inside one Node process. When you call another service, you put the ID in an outgoing HTTP header (<i>traceparent</i>). When you enqueue a job, you put it in the job payload. The receiver opens a new context with that same ID. That step is called <b>context propagation</b>.</p></details>
+<details><summary>Correlation ID vs trace ID vs span ID?</summary>
+<p><b>Correlation/trace ID</b>: one per user action, shared by everything that action causes. <b>Span ID</b>: one per step (a DB query, an HTTP call), with a parent span ID, so you can rebuild the tree and time each step. Ours is a correlation ID with no spans.</p></details>
+<details><summary>Could a user abuse the incoming x-request-id header?</summary>
+<p>Yes. They could send a 1 MB string or reuse someone else's ID to confuse investigations. Validate it (UUID format, length limit), or only trust it from your own gateway/load balancer and generate a fresh one otherwise. That's gap #5 above.</p></details>
+<details><summary>Logs are 20 servers' worth of files. How do you search them?</summary>
+<p>Centralised logging. Each server ships its JSON lines to one store (Loki, Elasticsearch/OpenSearch, CloudWatch), and you query <i>traceId = "7f64…"</i> across all servers at once. Writing logs as JSON (which we do) is what makes that possible.</p></details>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. If CorrelationIdMiddleware called next() <i>after</i> run() instead of inside it, what would the log file show?</summary><p>Lines with no traceId at all. The rest of the request isn't a child of the run() callback, so getTraceId() finds no backpack.</p></details>
+<details><summary>Q2. Why does the order in app.module.ts (CorrelationId before Tenant) matter?</summary><p>If TenantMiddleware logs anything, or fails, that log should already carry the trace ID. The context has to be created before anything that might log.</p></details>
+<details><summary>Q3. A notification email failed. Can you find the request that triggered it today?</summary><p>Not reliably. The BullMQ worker runs outside the request's backpack (gap #4). You'd have to match by time and user.</p></details>
+
+<p class="key" style="margin-top:40px">Next lessons: 2) the full request lifecycle in NestJS (middleware → guards → interceptors → pipes → controller → filters), 3) the notifications queue: why BullMQ + Redis, and what a queue buys you.</p>
+
+</div>
+
+<script>
+// ---------- 1. log demo ----------
+const logs=[['a','12:25:01 GET /placement/batches'],['b','12:25:01 GET /placement/candidates/91/payments'],['a','12:25:01 tenant=NAVIS user=Varshita'],['b','12:25:01 tenant=NAVIS user=Bipasha'],['b','12:25:02 SQL select payment_records … 18ms'],['a','12:25:02 SQL select batches … 9ms'],['a','12:25:02 ERROR DB query failed: column "status" does not exist'],['b','12:25:02 GET /placement/candidates/91/payments 200 +41ms'],['a','12:25:02 GET /placement/batches 500 +60ms']];
+const id={a:'7f64935c',b:'65b11de7'};
+function renderLogs(){
+  document.getElementById('logNo').innerHTML=logs.map(l=>`<div>${l[1]}</div>`).join('');
+  document.getElementById('logYes').innerHTML=logs.map(l=>`<div class="l${l[0]}" data-k="${l[0]}">[${id[l[0]]}] ${l[1]}</div>`).join('');
+}
+function filterLog(k){document.querySelectorAll('#logYes div').forEach(d=>d.classList.toggle('dim',k&&d.dataset.k!==k));}
+renderLogs();
+
+// ---------- 2. journey ----------
+const S=[
+ ['Browser','Varshita clicks "Batches". The browser sends GET /placement/batches with her login token. No trace ID yet, because the frontend doesn\'t send one (gap #2).'],
+ ['CorrelationIdMiddleware','First code to run on every route (app.module.ts line 110). There\'s no x-request-id header, so it calls randomUUID() → <span class="tag">7f64935c…</span>. It opens the backpack with RequestContextService.run({traceId}) and calls next() INSIDE it. From here on, everything happens inside the backpack.'],
+ ['TenantMiddleware','Works out which company Varshita belongs to. It runs inside the backpack, so anything it logs is tagged automatically. It doesn\'t need to know the trace ID exists.'],
+ ['Guards (JWT + permission + module)','Checks the token is valid, that Varshita has placement permission, and that her company has the Placement module switched on. A 403 logged here still carries the ID.'],
+ ['BatchesController → BatchesService','Your business code. Note that no function receives a traceId argument. The service is completely unaware of it, and that\'s the point.'],
+ ['Postgres (await query)','The service awaits the database. Node PARKS this request and may serve Bipasha\'s request meanwhile. When the result returns, Node restores Varshita\'s backpack before resuming.'],
+ ['LoggingInterceptor → Winston','Writes "GET /placement/batches 200 +24ms". Winston\'s traceFormat step calls getTraceId(), finds <span class="tag">7f64935c…</span> in the current backpack, and adds it to the JSON line in logs/application-2026-12-09.log. It also redacts passwords and tokens.'],
+ ['Response','The response leaves with header x-correlation-id: <span class="tag">7f64935c…</span>. The browser receives it, but the frontend currently ignores it.']
+];
+let j=-1;
+function drawStations(){document.getElementById('stations').innerHTML=S.map((s,i)=>`<div class="st ${i===j?'on':i<j?'done':''}"><div class="num">${i+1}</div><div class="t"><b>${s[0]}</b></div>${i>=1?'<span class="badge tag">traceId 7f64…</span>':''}</div>`).join('');}
+function jStep(){if(j<S.length-1){j++;drawStations();document.getElementById('jExplain').innerHTML=`<b>${j+1}. ${S[j][0]}</b><br>${S[j][1]}`;}document.getElementById('jNext').disabled=j>=S.length-1;}
+function jReset(){j=-1;drawStations();document.getElementById('jExplain').textContent='Press "Next step" to begin.';document.getElementById('jNext').disabled=false;}
+drawStations();
+
+// ---------- 3. simulation ----------
+let timers=[];
+function runSim(mode){
+  timers.forEach(clearTimeout);timers=[];
+  ['laneA','laneB','laneLog'].forEach(i=>document.getElementById(i).innerHTML='');
+  const v=document.getElementById('verdict');v.className='verdict';
+  const store=document.getElementById('simStore');
+  const put=(lane,cls,txt)=>{const e=document.createElement('span');e.className='ev '+cls;e.innerHTML=txt;document.getElementById(lane).appendChild(e);};
+  const showStore=s=>store.innerHTML=mode==='global'?`<span class="key">Shared global variable:</span> <span class="box">currentTraceId = ${s}</span>`:`<span class="key">Backpacks:</span> <span class="box" style="color:#9fbcff">A 🎒 7f64</span> <span class="box" style="color:#ffc58a">B 🎒 65b1</span> <span class="key">(each request keeps its own)</span>`;
+  showStore('—');
+  const steps=[
+   ()=>{put('laneA','eva','A arrives → ID 7f64');showStore(mode==='global'?'<span style="color:#9fbcff">7f64</span>':'');},
+   ()=>put('laneA','eva','await DB (slow, 300 ms)… parked'),
+   ()=>{put('laneB','evb','B arrives → ID 65b1');showStore(mode==='global'?'<span style="color:#ffc58a">65b1</span>  ← overwritten!':'');},
+   ()=>put('laneB','evb','await DB (fast)'),
+   ()=>{put('laneB','evb','B logs');put('laneLog','evok','B line → 65b1 ✓');},
+   ()=>put('laneA','eva','A resumes'),
+   ()=>{put('laneA','eva','A logs "ERROR"');
+        if(mode==='global'){put('laneLog','evbad','A\'s ERROR line → 65b1 ✗');v.className='verdict bad';v.innerHTML='<b>Wrong!</b> Varshita\'s error was logged under Bipasha\'s ID. Someone investigating would blame the wrong request. That\'s why a shared variable can never hold per-request data in Node.';}
+        else{put('laneLog','evok','A\'s ERROR line → 7f64 ✓');v.className='verdict ok';v.innerHTML='<b>Correct.</b> When A resumed, Node gave back A\'s own backpack, so the error is logged under 7f64. This is exactly what RequestContextService does for you.';}}
+  ];
+  steps.forEach((f,i)=>timers.push(setTimeout(f,i*900)));
+}
+</script>
+</body>
+</html>
