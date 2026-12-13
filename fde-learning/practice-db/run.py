@@ -2,6 +2,7 @@
 
 Usage (from the fde-learning folder):
     python practice-db/run.py day1-answers.sql      run every query in a file
+    python practice-db/run.py day1-answers.sql Q3   run only the query under Q3
     python practice-db/run.py --schema              list tables and columns
     python practice-db/run.py --reset               rebuild the database from hr_practice.sql
     python practice-db/run.py                       interactive: type a query, press Enter
@@ -52,6 +53,13 @@ def split_statements(text):
     for raw in text.splitlines():
         m = re.match(r"\s*--\s*((?:Bonus\s+)?[A-Z]+\d+)\.", raw)
         if m:
+            # A new question heading ends the previous query, even without a ;
+            leftover = "\n".join(buf).strip()
+            if leftover:
+                print(f"Note: the query under {label or 'the top'} has no ; at the end. "
+                      "Running it anyway, but add the ; to build the habit.")
+                out.append((label, leftover))
+            buf = []
             label = m.group(1)
         stripped = raw.split("--", 1)[0] if not raw.strip().startswith("--") else ""
         buf.append(stripped)
@@ -89,7 +97,12 @@ def main():
     if args:
         with open(args[0], encoding="utf-8") as f:
             stmts = split_statements(f.read())
-        if not stmts:
+        if len(args) > 1:  # run only one question, e.g. Q3 or B1
+            want = args[1].upper()
+            stmts = [(l, s) for l, s in stmts if l and l.upper().split()[-1] == want]
+            if not stmts:
+                print(f"No query found under {want}. Check it's written under '-- {want}.' and ends with ;")
+        elif not stmts:
             print("No queries found yet. Write one under a question and end it with ;")
         for label, sql in stmts:
             print(f"\n=== {label or 'query'} ===")
@@ -100,16 +113,19 @@ def main():
             except sqlite3.Error as e:
                 print(f"ERROR: {e}")
         return
-    print("Type SQL ending with ;  (blank line + Ctrl+Z/Ctrl+D to quit)")
+    print("Type a query ending with ; and press Enter. Press Ctrl+C to quit.")
     buf = ""
-    for line in sys.stdin:
-        buf += line
-        if buf.strip().endswith(";"):
-            try:
-                show(con, buf)
-            except sqlite3.Error as e:
-                print(f"ERROR: {e}")
-            buf = ""
+    try:
+        for line in sys.stdin:
+            buf += line
+            if buf.strip().endswith(";"):
+                try:
+                    show(con, buf)
+                except sqlite3.Error as e:
+                    print(f"ERROR: {e}")
+                buf = ""
+    except KeyboardInterrupt:
+        print("\nBye")
 
 
 if __name__ == "__main__":

@@ -34,7 +34,7 @@
 <ol>
   <li>Terminal in the <code>fde-learning</code> folder.</li>
   <li><code>python practice-db/run.py --schema</code> shows every table, its columns, and which columns link to other tables.</li>
-  <li>Write answers in <code>day2-answers.sql</code>, then run <code>python practice-db/run.py day2-answers.sql</code>.</li>
+  <li>Write answers in <code>day2-answers.sql</code>, then run <code>python practice-db/run.py day2-answers.sql</code>, or add <code>Q4</code> at the end to run just one question.</li>
 </ol>
 <p class="warn"><b>On a real Postgres client database</b>, the schema command is:<br>
 <code>SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema = 'public' ORDER BY table_name;</code><br>

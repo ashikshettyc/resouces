@@ -32,12 +32,16 @@
 
 <h2>Setup (5 minutes)</h2>
 <p>You'll use a small <b>fake</b> HR database (<code>practice-db/hr_practice.sql</code>). It has the same table and column style as NAVISHR. It needs only Python, with nothing to install.</p>
+<p>You don't write any Python this week. Python only runs a helper script; you write SQL in a text file.</p>
 <ol>
-  <li>Open a terminal in the <code>fde-learning</code> folder.</li>
-  <li>See the tables: <code>python practice-db/run.py --schema</code></li>
-  <li>Try queries interactively: <code>python practice-db/run.py</code>, then type a query ending with <code>;</code> and press Enter.</li>
-  <li>Write your answers in <code>day1-answers.sql</code> under each question number, then run them all: <code>python practice-db/run.py day1-answers.sql</code></li>
+  <li>In VS Code: <b>Terminal → New Terminal</b> (or <code>Ctrl</code> + <code>`</code>).</li>
+  <li>Type <code>cd e:\resouces\fde-learning</code> and press Enter.</li>
+  <li>Type <code>python practice-db/run.py --schema</code> and press Enter. You should see 3 tables listed. If it says "python is not recognized", use <code>py</code> instead of <code>python</code>.</li>
+  <li>Open <code>day1-answers.sql</code>, write a query under a question (ending with <code>;</code>), and save with <code>Ctrl</code> + <code>S</code>.</li>
+  <li>In the terminal, run <code>python practice-db/run.py day1-answers.sql</code>. It prints each result. Fix, save, press <code>↑</code> and Enter to run again.</li>
 </ol>
+<p><b>Test one question at a time:</b> <code>python practice-db/run.py day1-answers.sql Q3</code> runs only the query under Q3 (use <code>B1</code> for the bonus).<br>
+<b>Just experimenting?</b> <code>python practice-db/run.py</code> lets you type a query straight into the terminal (end it with <code>;</code>, press Enter). Press <code>Ctrl</code> + <code>C</code> to quit. Copy any query that works into your answers file.</p>
 <p class="warn"><b>Rule:</b> today you only write <code>SELECT</code>. If you break the data anyway, <code>python practice-db/run.py --reset</code> rebuilds it.</p>
 
 <h2>Three things that trip up everyone (read before starting)</h2>
