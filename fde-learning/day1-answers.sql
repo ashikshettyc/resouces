@@ -1,5 +1,6 @@
 -- FDE track · Week 1 · Day 1 · your answers
--- Paste each working query under its question. End each one with a semicolon.
+-- Write each query under its question. End each one with a semicolon.
+-- Run all of them: python practice-db/run.py day1-answers.sql
 
 -- Q1. What departments does the company have?
 

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FDE track · 12-week plan</title>
+<style>
+  body{font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:920px;margin:40px auto;padding:0 20px;color:#1d1d1f;background:#fbfbf8}
+  h1{font-size:28px;margin-bottom:4px}
+  .sub{color:#666;margin-top:0}
+  h2{margin-top:40px;border-bottom:2px solid #e5e2d8;padding-bottom:4px}
+  h3{margin:0 0 6px;font-size:18px}
+  .card{background:#fff;border:1px solid #e5e2d8;border-radius:10px;padding:16px 20px;margin:14px 0}
+  .wk{display:inline-block;font-size:12px;font-weight:600;background:#eef3ff;color:#2848a8;border-radius:6px;padding:1px 8px;margin-right:6px}
+  .ship{background:#eefaf0;border-left:4px solid #3c9a52;padding:8px 12px;border-radius:6px;margin-top:8px}
+  .stretch{color:#6b5a2a;font-size:14px}
+  .warn{background:#fff6e5;border-left:4px solid #e8a33d;padding:10px 14px;border-radius:6px}
+  code{background:#f1efe8;padding:1px 5px;border-radius:4px;font-size:14px}
+  table{border-collapse:collapse;margin:8px 0;width:100%}
+  td,th{border:1px solid #e5e2d8;padding:6px 10px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:#f4f2eb}
+  ul,ol{margin:6px 0}
+  li{margin:3px 0}
+  a{color:#2848a8}
+  .month{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#8a6d1d;margin:36px 0 0}
+  .ok{color:#2f7a43;font-weight:600}.part{color:#a5701a;font-weight:600}
+</style>
+</head>
+<body>
+
+<h1>Forward Deployed Engineer: 12-week plan</h1>
+<p class="sub">Focus on the 20% of skills that cover 80% of the job, checked against real FDE job postings (see the coverage table below). Roughly 2–3 hours on weekdays plus one 4–5 hour build session each weekend. Start: Mon 14 Dec 2026. Finish: about 7 Mar 2027.</p>
+
+<h2>What an FDE does every week (the 20%)</h2>
+<p>An FDE works with a customer's messy reality and turns it into working software, quickly. Real postings (OpenAI, Palantir, Sarvam, DevRev, Neuron7) describe the same five jobs:</p>
+<table>
+  <tr><th>#</th><th>Job</th><th>Core skills</th><th>Weeks</th></tr>
+  <tr><td>1</td><td><b>Understand the customer's data</b></td><td>SQL, Python + pandas, quick charts</td><td>1–2</td></tr>
+  <tr><td>2</td><td><b>Connect systems</b></td><td>REST/GraphQL APIs, OAuth, webhooks, queues, one-way and two-way syncs, FastAPI</td><td>3</td></tr>
+  <tr><td>3</td><td><b>Ship and debug in real environments</b></td><td>Docker, AWS (containers + Lambda), CI/CD, shell, network debugging, SSO, monitoring</td><td>4, 10</td></tr>
+  <tr><td>4</td><td><b>Build AI features that work</b></td><td>LLM APIs, prompting, RAG / vector search, agents (raw + LangGraph), MCP, evals, cost</td><td>5–8</td></tr>
+  <tr><td>5</td><td><b>Own the customer engagement</b></td><td>Discovery, scope of work, POC plans, demos, docs, reusable playbooks, feedback to product</td><td>9, 11</td></tr>
+</table>
+<p>Two threads run alongside the weeks:</p>
+<ul>
+  <li><b>Coding drills (from W5, 3 × 30 min/week):</b> easy and medium problems on hash maps, sorting, two pointers, BFS/DFS, intervals. Palantir and DevRev list data structures and algorithms; most FDE interviews have a practical coding round. You need easy-to-medium fluency, not competitive programming.</li>
+  <li><b>Full-stack demos:</b> every AI project gets a simple React UI. You already know React from NAVISHR. Three of six postings ask for full-stack work, and customers judge what they can click.</li>
+</ul>
+
+<h2>What to skip (or only learn at concept level)</h2>
+<ul>
+  <li><b>LeetCode hard / competitive programming.</b> Medium is the ceiling.</li>
+  <li><b>ML theory, training, fine-tuning.</b> You use models through APIs. None of the six postings required training models.</li>
+  <li><b>Kubernetes, Kafka, microservices in depth.</b> Appear only as "preferred" in senior postings. Read one explainer each so you can talk about them (W10), but don't build with them.</li>
+  <li><b>Deep frontend:</b> design systems, complex state, animations. A clean form and chat UI is enough.</li>
+  <li><b>MongoDB, GraphQL servers, Java, Go.</b> Each appears in one posting. Learn them on the job if a client needs them.</li>
+</ul>
+
+<h2>How each week works</h2>
+<ul>
+  <li><b>Mon–Thu (2–3h/day):</b> about 20 minutes of reading, then building. One page per day with 4–6 tasks.</li>
+  <li><b>Fri (1h):</b> review. Re-do whatever felt shaky without notes. Write 3 lines in <code>field-notes.md</code>: what was hard, what you'd tell a product team.</li>
+  <li><b>Weekend (4–5h):</b> the week's <b>ship</b> item. Something that runs, saved in Git, with a README.</li>
+  <li><b>Rule:</b> when a week's "done when" check passes, move on. If it fails, don't. <span class="stretch">Items marked "stretch" are optional: do them only when you're ahead.</span></li>
+</ul>
+<p class="warn"><b>Data rule:</b> practise on the fake practice database or generated data. Never send real employee or candidate data to an LLM API or a public repo. Every healthcare and legal FDE posting stresses privacy and governance. Learn the habit now.</p>
+
+<!-- ============ MONTH 1 ============ -->
+<p class="month">Month 1: data, integrations, shipping</p>
+
+<div class="card">
+  <h3><span class="wk">W1</span>SQL that answers business questions</h3>
+  <p>Day 1: single table. Day 2: reading a schema + JOINs. Day 3: GROUP BY / HAVING, NULLs, CASE. Day 4: CTEs and window functions (rank, running totals, latest row per group, % of total).</p>
+  <p><b>Learn:</b> SQLBolt lessons 1–12 · <a href="https://www.postgresqltutorial.com/postgresql-window-function/">PostgreSQL Tutorial: window functions</a></p>
+  <div class="ship"><b>Ship:</b> <code>w1-client-report.sql</code>, 10 queries a manager would actually ask for, each commented with the business question and one data-quality issue you noticed.</div>
+  <p><b>Done when:</b> you can write "latest record per group" and "% of total" without looking anything up.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W2</span>Python for messy data, with tests</h3>
+  <p>Scripts, functions, dicts/lists, files (CSV/Excel/JSON), virtual environments, <code>requests</code>, then pandas (load, clean, merge, group, export), simple charts with matplotlib, writing to a database, and <b>pytest</b>. Your growth roadmap lists testing as your biggest gap, so start it here.</p>
+  <p><b>Learn:</b> <a href="https://docs.python.org/3/tutorial/">Python tutorial</a> ch. 3–5, 7 (skim) · <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> · pytest "Get started"</p>
+  <div class="ship"><b>Ship:</b> <code>import_employees.py</code>. Cleans a deliberately messy spreadsheet (mixed dates, duplicates, blanks, stray spaces), loads clean rows, writes a rejects report, and produces a one-page summary with 2 charts. Five pytest tests on the cleaning functions.</div>
+  <p><b>Done when:</b> an unfamiliar CSV becomes a clean table in under 45 minutes, and your tests catch a bug you introduce deliberately.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W3</span>APIs and integrations</h3>
+  <p>Integration is the most consistent hands-on requirement across the postings. Learn: REST in practice; API keys vs OAuth2; pagination; rate limits and retry with backoff; <b>webhooks</b> (receive, verify signatures, respond fast, process later); a <b>queue</b> between receiving and processing; idempotency; <b>one-way vs two-way sync</b> (which side wins a conflict, <code>updated_at</code> cursors); <b>FastAPI</b> for small Python services; reading a GraphQL API.</p>
+  <p><b>Learn:</b> <a href="https://aaronparecki.com/oauth-2-simplified/">OAuth 2 Simplified</a> · <a href="https://docs.stripe.com/api">Stripe API docs</a> (pagination, idempotency keys, errors) · <a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a> (first 8 sections)</p>
+  <div class="ship"><b>Ship:</b> (1) a sync job that pulls a paginated public API (e.g. GitHub issues) into Postgres or SQLite, is safe to re-run, and retries on 429/5xx. (2) A FastAPI webhook receiver that verifies a signature, puts the event on a queue (a DB table is fine) and returns in under 1 second; a worker processes it.</div>
+  <p class="stretch">Stretch: read Salesforce's or HubSpot's REST docs for 30 minutes and write how you'd sync their "contacts" into our employees table. Enterprise CRMs come up constantly.</p>
+  <p><b>Done when:</b> running the sync twice doesn't change the row count; killing it halfway and re-running finishes correctly; sending the same webhook twice processes it once.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W4</span>Ship it: Docker, cloud, CI/CD, shell, networking</h3>
+  <p>FDEs code "on the customer's infrastructure", so you must be comfortable in a strange terminal. Learn:</p>
+  <ul>
+    <li><b>Docker:</b> Dockerfile, docker compose (app + Postgres).</li>
+    <li><b>AWS:</b> deploy a container (App Runner or ECS Fargate) and one Lambda function, with basic IAM.</li>
+    <li><b>Config:</b> env vars and secrets (never in Git), a health check, structured logs.</li>
+    <li><b>CI/CD:</b> GitHub Actions to run tests, then deploy.</li>
+    <li><b>Shell:</b> ssh, ls/cd/grep/tail -f, environment variables, processes and ports.</li>
+    <li><b>Network debugging:</b> <code>curl -v</code>, DNS lookups, TLS certificate errors, CORS, proxies, "connection refused" vs "timeout".</li>
+  </ul>
+  <p><b>Learn:</b> <a href="https://docs.docker.com/get-started/">Docker: Get started</a> · <a href="https://12factor.net">12factor.net</a> (III, V, VI, X, XI) · Julia Evans' zines at <a href="https://wizardzines.com">wizardzines.com</a> (the DNS and HTTP ones)</p>
+  <div class="ship"><b>Ship:</b> the W3 project, containerised, deployed, running on a schedule, with CI that runs pytest before deploying. README: run locally with <code>docker compose up</code> and a filled-in <code>.env</code>.</div>
+  <p class="stretch">Stretch: write the same deploy's equivalent service names on Azure and GCP (a 10-line table). Postings ask for "AWS, Azure, or GCP": the concepts transfer, only the names differ.</p>
+  <p><b>Done when:</b> a stranger can run your repo from the README, and you can diagnose a deliberately broken env var, wrong port and bad DNS name from logs alone.</p>
+</div>
+
+<!-- ============ MONTH 2 ============ -->
+<p class="month">Month 2: AI engineering (5 of 6 postings require it)</p>
+
+<div class="card">
+  <h3><span class="wk">W5</span>LLM API fundamentals and prompting</h3>
+  <p>The messages API, system prompts, prompting that works (clear instructions, examples, XML-tagged context, letting the model think), structured JSON output, streaming, tokens and cost, prompt caching, errors and retries. Use Python <b>and</b> TypeScript once each. Start the coding-drill thread this week.</p>
+  <p><b>Learn:</b> <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview">Anthropic prompt engineering guide</a> · your provider's API reference for messages, streaming and tool use</p>
+  <div class="ship"><b>Ship:</b> a résumé / job-description extractor: free text in, validated JSON out, schema check with retry, run on 20 <b>fake</b> résumés, cost per call logged.</div>
+  <p><b>Done when:</b> 20 out of 20 outputs pass validation and you can say what one call costs.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W6</span>RAG, semantic search and a demo UI</h3>
+  <p>"Answer questions over our documents" is the most common AI request. Learn: chunking, embeddings, <b>pgvector</b> (you already know Postgres), hybrid search (keyword + vector), metadata filters (tenant!), citations, answering "I don't know", and serving it through FastAPI with a streaming React chat UI. Hosted vector databases (Pinecone, Qdrant, Weaviate) are the same ideas with a different client, so learn one, not all.</p>
+  <p><b>Learn:</b> <a href="https://github.com/pgvector/pgvector">pgvector README</a> · Anthropic's "Contextual Retrieval" post</p>
+  <div class="ship"><b>Ship:</b> an HR-policy Q&amp;A bot over 10–20 fake policy documents. FastAPI backend, React chat UI with streaming, every answer cites its source, retrieval filtered by <code>tenant_id</code>.</div>
+  <p><b>Done when:</b> it refuses questions the documents don't cover, never returns another tenant's document, and a non-engineer can use the UI without help.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W7</span>Agents, tool use, MCP and one framework</h3>
+  <p>The tool-use loop, designing tools a model uses well (clear names, narrow inputs, helpful errors), when a fixed workflow beats an agent, guardrails (read-only tools, confirm before writing, max steps), and <b>MCP</b>. Build it raw first so you understand the loop, then rebuild it in <b>LangGraph</b>: Indian startup postings name LangGraph, LangChain and LlamaIndex, and recognising them matters in interviews.</p>
+  <p><b>Learn:</b> Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">"Building effective agents"</a> · <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> quickstart · LangGraph quickstart</p>
+  <div class="ship"><b>Ship:</b> an "HR ops assistant" with 3–4 read-only tools over the practice database (<code>find_employee</code>, <code>list_overdue_tasks</code>, <code>headcount_by_department</code>), built three ways: raw loop, MCP server, LangGraph. README: which you'd pick for a client and why.</div>
+  <p class="stretch">Stretch (only if targeting voice-AI companies like Sarvam): put the assistant behind a WhatsApp or voice channel using a provider sandbox.</p>
+  <p><b>Done when:</b> it answers a question that needs two tool calls in a row, and refuses or asks before any write.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W8</span>Evals, observability and cost</h3>
+  <p>Evals are what separate a demo from production; OpenAI's FDE posting calls this "eval-driven feedback". Learn: building an eval set (30–50 realistic cases), code checks vs LLM-as-judge, tracking scores across changes, tracing every call (input, output, latency, cost), timeouts and refusals, choosing a model on cost vs quality.</p>
+  <p><b>Learn:</b> Hamel Husain, "Your AI product needs evals" · Anthropic docs: "Define success criteria" and "Create strong empirical evaluations"</p>
+  <div class="ship"><b>Ship:</b> an eval harness for the W6 bot. One command prints accuracy, citation rate, refusal rate and cost per question. Change one thing (chunk size, prompt, model), re-run, and write up the winner with numbers.</div>
+  <p><b>Done when:</b> you can show with numbers that a change made things better or worse, and cut cost per question without losing accuracy.</p>
+</div>
+
+<!-- ============ MONTH 3 ============ -->
+<p class="month">Month 3: owning the engagement</p>
+
+<div class="card">
+  <h3><span class="wk">W9</span>Discovery, scoping, scope of work and demos</h3>
+  <p>Postings ask you to "own discovery, technical scoping" and "write scopes of work and project plans for POCs". Learn: running a discovery call (past behaviour, not opinions), turning a vague ask into a scoped problem with a success metric, a scope of work (deliverables, timeline, assumptions, out of scope, acceptance criteria), a POC plan, scope-creep conversations, weekly status updates (done / next / blocked / risks), and a demo script (problem, one hero workflow, results, next step).</p>
+  <p><b>Learn:</b> <i>The Mom Test</i> (Rob Fitzpatrick, about 130 pages)</p>
+  <div class="ship"><b>Ship:</b> interview one real NAVISHR user about a pain point. Write a one-page problem doc + a scope of work for a 2-week POC + a 5-minute demo script for your W6 bot, and record yourself giving it.</div>
+  <p><b>Done when:</b> someone who wasn't on the call can explain the problem back to you, and your recorded demo has no dead air.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W10</span>Production hardening, enterprise login and unfamiliar code</h3>
+  <ul>
+    <li><b>Reading code you didn't write:</b> entry points, data flow, grep first.</li>
+    <li><b>Reproduce before fixing,</b> and timebox: when to stop digging and escalate.</li>
+    <li><b>Enterprise login:</b> SSO with OIDC vs SAML, at concept level plus one hands-on OIDC login. Enterprise customers always ask "does it work with our Okta / Azure AD?"</li>
+    <li><b>Safety:</b> tenant isolation in AI features, PII handling, monitoring and alerts, a runbook.</li>
+    <li><b>Concepts only, one explainer each:</b> Kubernetes, Kafka / event-driven systems, microservices. Enough to follow a client's architecture call.</li>
+  </ul>
+  <p><b>Learn:</b> your own <a href="../system-design/PRODUCTION-STANDARDS.md">Production Standards</a> and <a href="../system-design/AUDIT-PLAYBOOK.md">Audit Playbook</a> · Okta or Auth0 "OIDC vs SAML" explainer</p>
+  <div class="ship"><b>Ship:</b> (1) audit your W6/W7 projects against your production standards and fix the top 5 issues. (2) Add OIDC login to the W6 UI (free Auth0 or Keycloak). (3) Runbook: deploy, roll back, rotate a key, what to check when it breaks. (4) <b>Starter kit:</b> pull the patterns you repeated in weeks 3–8 (FastAPI skeleton, LLM client with retries + logging, eval runner, Dockerfile, CI) into one template repo. Postings call this "codifying patterns into tools and playbooks".</div>
+  <p><b>Done when:</b> you clone an unfamiliar open-source repo and explain its request flow in 30 minutes, and you can start a new project from your starter kit in 10.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W11</span>Capstone: a full mock engagement</h3>
+  <p>Do everything end to end on a clock, as a real deployment works: brief, discovery, scope of work, build from your starter kit, deploy, evals, demo, handoff, and feedback to product.</p>
+  <div class="ship"><b>Ship:</b> in 5 working days: data import + one integration + AI feature with evals + React UI + SSO + deployed URL + a 10-minute recorded demo + a handoff doc another engineer could maintain from + a one-page "field feedback" memo (what the platform/product should change, based on what you hit).</div>
+  <p><b>Done when:</b> the demo runs live without touching code, and the handoff doc covers setup, architecture, known limits and next steps.</p>
+</div>
+
+<div class="card">
+  <h3><span class="wk">W12</span>Readiness: interviews, gaps, portfolio</h3>
+  <p>Practise the common FDE interview formats with Claude as interviewer:</p>
+  <ol>
+    <li>Practical coding: parse or transform data, call an API, 45 minutes.</li>
+    <li>Data structures and algorithms: easy and medium problems.</li>
+    <li>SQL on an unfamiliar schema.</li>
+    <li>Decomposition: "a hospital wants X, design it".</li>
+    <li>Customer scenario: "the client says the AI is wrong; walk me through what you do".</li>
+    <li>Your project deep-dive and your production story (tenant isolation, audits).</li>
+  </ol>
+  <p>Before applying to a specific company, paste its posting into a session and Claude will map it against this plan.</p>
+  <div class="ship"><b>Ship:</b> portfolio README linking 3 projects (W4 integration, W8 RAG + evals + UI, W11 capstone), each with a demo video, plus 2 passed mock interviews per format.</div>
+</div>
+
+<h2>Coverage: real job requirements to weeks</h2>
+<p>Based on 6 postings read in full in Dec 2026 (OpenAI ×2, Palantir, Sarvam AI, DevRev, Neuron7). The count shows how many mention each item.</p>
+<table>
+  <tr><th>Requirement</th><th>Count</th><th>Covered in</th><th></th></tr>
+  <tr><td>Customer-facing / embedded with customers</td><td>6</td><td>W9, W11, W12</td><td class="ok">covered</td></tr>
+  <tr><td>Python</td><td>5</td><td>W2 onward</td><td class="ok">covered</td></tr>
+  <tr><td>Building LLM / generative AI systems</td><td>5</td><td>W5–W8</td><td class="ok">covered</td></tr>
+  <tr><td>Owning delivery from scoping to production</td><td>5</td><td>W9, W11</td><td class="ok">covered</td></tr>
+  <tr><td>Docs and codifying patterns into reusable tools</td><td>5</td><td>W10 starter kit, W11 handoff</td><td class="ok">covered</td></tr>
+  <tr><td>JavaScript / TypeScript</td><td>3</td><td>your day job + W5, W6 UI</td><td class="ok">covered</td></tr>
+  <tr><td>Full-stack / frontend</td><td>3</td><td>React UIs in W6–W11</td><td class="ok">covered</td></tr>
+  <tr><td>REST APIs, webhooks, integrations</td><td>3</td><td>W3</td><td class="ok">covered</td></tr>
+  <tr><td>Agents / agent frameworks (LangGraph etc.)</td><td>3</td><td>W7</td><td class="ok">covered</td></tr>
+  <tr><td>Data pipelines / ingestion</td><td>3</td><td>W2, W3</td><td class="ok">covered</td></tr>
+  <tr><td>Cloud (AWS / GCP / Azure), serverless</td><td>3</td><td>W4 (AWS), Azure/GCP map as stretch</td><td class="part">AWS only</td></tr>
+  <tr><td>Feeding insights back to product</td><td>3</td><td>weekly field notes, W11 memo</td><td class="ok">covered</td></tr>
+  <tr><td>Data structures &amp; algorithms</td><td>2</td><td>drill thread W5–W12</td><td class="ok">covered (to medium)</td></tr>
+  <tr><td>RAG, vector DB, semantic search</td><td>2</td><td>W6</td><td class="ok">covered</td></tr>
+  <tr><td>Prompt engineering</td><td>2</td><td>W5</td><td class="ok">covered</td></tr>
+  <tr><td>Evals</td><td>2</td><td>W8</td><td class="ok">covered</td></tr>
+  <tr><td>Postgres / relational DBs, SQL</td><td>3</td><td>W1</td><td class="ok">covered</td></tr>
+  <tr><td>Containers, CI/CD, observability</td><td>2</td><td>W4, W8, W10</td><td class="ok">covered</td></tr>
+  <tr><td>Event-driven / queues / pub-sub</td><td>2</td><td>W3 (queue), Kafka concept W10</td><td class="part">basics</td></tr>
+  <tr><td>Demos / pre-sales</td><td>2</td><td>W9, W11</td><td class="ok">covered</td></tr>
+  <tr><td>Two-way sync, data mapping</td><td>1</td><td>W3</td><td class="ok">covered</td></tr>
+  <tr><td>MCP</td><td>1</td><td>W7</td><td class="ok">covered</td></tr>
+  <tr><td>Kubernetes, Kafka, microservices</td><td>1–2 (preferred)</td><td>W10 concepts only</td><td class="part">concepts</td></tr>
+  <tr><td>Salesforce / ServiceNow / SAP</td><td>1 (preferred)</td><td>W3 stretch</td><td class="part">stretch</td></tr>
+  <tr><td>Voice / WhatsApp agents</td><td>1</td><td>W7 stretch</td><td class="part">stretch</td></tr>
+  <tr><td>Java, Go, C++, MongoDB, GraphQL servers</td><td>1 each</td><td>not covered (learn on the job)</td><td class="part">skipped</td></tr>
+  <tr><td>5–7+ years experience, travel 25–50%</td><td>most</td><td>can't be trained: target roles asking 1–5 years</td><td class="part">n/a</td></tr>
+</table>
+<p><b>Honest limits.</b> This covers the large majority of what these postings ask a junior-to-mid FDE to do. Three things it can't give you: (1) years of experience: target roles asking for 1–5 years, and count your NAVISHR production work, because it counts; (2) real client pressure: week 11 simulates it, but a real engagement teaches more; (3) every client's specific tools. The real skill is getting productive on an unfamiliar stack in a week or two, and every weekly ship item trains that.</p>
+
+<h2>"Production-ready" checklist (all true by week 12)</h2>
+<ol>
+  <li>Given a new database, I can answer 5 business questions in 30 minutes.</li>
+  <li>Given a messy CSV or Excel file, I can clean it, load it, chart it and report what was rejected, with tests.</li>
+  <li>I can build a re-runnable, retrying, idempotent sync and a webhook receiver with a queue.</li>
+  <li>I can containerise, deploy and add CI to a service, and debug env, port, DNS and TLS problems from a terminal.</li>
+  <li>I can build an LLM feature with structured output, tool use or RAG, with a usable React UI.</li>
+  <li>I can show with an eval set whether a change made it better, and what it costs.</li>
+  <li>I never leak tenant data or PII, in queries, prompts, logs or Git, and I can add SSO.</li>
+  <li>I can run discovery and write a scope of work with acceptance criteria.</li>
+  <li>I can demo live, write a handoff doc, and turn repeated work into a reusable starter kit.</li>
+  <li>I can solve easy and medium coding problems and find my way around an unfamiliar codebase fast.</li>
+</ol>
+
+<h2>Daily pages</h2>
+<ul>
+  <li><a href="week1-day1-sql.html">W1 · Day 1: single-table SQL</a></li>
+  <li><a href="week1-day2-sql.html">W1 · Day 2: reading a schema + JOINs</a></li>
+  <li>Later days: Claude writes each next page after you pass "check day N", adjusted to what you found hard.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul class="stretch">
+  <li><a href="https://openai.com/careers/forward-deployed-software-engineer-sf/">OpenAI: Forward Deployed Software Engineer (SF)</a></li>
+  <li><a href="https://openai.com/careers/forward-deployed-engineer-(fde)-nyc-new-york-city/">OpenAI: Forward Deployed Engineer (NYC)</a></li>
+  <li><a href="https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37">Palantir: Forward Deployed Software Engineer</a></li>
+  <li><a href="https://careers.kula.ai/sarvam-ai/17986">Sarvam AI: Forward Deployed Software Engineer</a></li>
+  <li><a href="https://jobs.khoslaventures.com/companies/devrev/jobs/59857836-forward-deployed-engineer">DevRev: Forward Deployed Engineer</a> (closed, still useful)</li>
+  <li><a href="https://jobs.lever.co/neuron7/3c8a38fe-00bf-43cd-9622-1b9e4824775f">Neuron7: Senior Forward Deployment Engineer</a></li>
+</ul>
+
+<p class="sub" style="margin-top:40px">Holidays: weeks 2–3 fall over Christmas and New Year. If you lose days, push the whole plan back. Don't skip the weekend ship items to catch up.</p>
+
+</body>
+</html>

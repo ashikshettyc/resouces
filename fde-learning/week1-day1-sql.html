@@ -31,13 +31,14 @@
 <p>Pull exactly the rows and columns you want out of <b>one table</b>: pick columns, filter, sort, limit, and count. In client work this is your first hour with any new dataset.</p>
 
 <h2>Setup (5 minutes)</h2>
+<p>You'll use a small <b>fake</b> HR database (<code>practice-db/hr_practice.sql</code>). It has the same table and column style as NAVISHR. It needs only Python, with nothing to install.</p>
 <ol>
-  <li>Open <b>pgAdmin 4</b>, then Servers → PostgreSQL 18 → Databases → <b>navis_hr_crm</b>. This is your <b>local</b> copy, not live.</li>
-  <li>Right-click the database and choose <b>Query Tool</b>.</li>
-  <li>Type a query and press <b>F5</b> to run it.</li>
-  <li>When a query works, paste it into <code>day1-answers.sql</code> in this folder, under the matching question number.</li>
+  <li>Open a terminal in the <code>fde-learning</code> folder.</li>
+  <li>See the tables: <code>python practice-db/run.py --schema</code></li>
+  <li>Try queries interactively: <code>python practice-db/run.py</code>, then type a query ending with <code>;</code> and press Enter.</li>
+  <li>Write your answers in <code>day1-answers.sql</code> under each question number, then run them all: <code>python practice-db/run.py day1-answers.sql</code></li>
 </ol>
-<p class="warn"><b>Rule:</b> today you only write <code>SELECT</code>. Nothing that changes data (no UPDATE, DELETE or INSERT).</p>
+<p class="warn"><b>Rule:</b> today you only write <code>SELECT</code>. If you break the data anyway, <code>python practice-db/run.py --reset</code> rebuilds it.</p>
 
 <h2>Three things that trip up everyone (read before starting)</h2>
 <ol>
@@ -49,8 +50,7 @@
 <h2>The tables you'll use today</h2>
 <table>
   <tr><th>Table</th><th>What one row is</th><th>Useful columns</th></tr>
-  <tr><td><code>departments</code></td><td>a department</td><td>name, "isDeleted"</td></tr>
-  <tr><td><code>user_info</code></td><td>an employee's profile</td><td>"firstName", "lastName", designation, "employeeCode"</td></tr>
+  <tr><td><code>departments</code></td><td>a department</td><td>name, "isDeleted"</td></tr>  <tr><td><code>user_info</code></td><td>an employee's profile</td><td>"firstName", "lastName", designation, "employeeCode"</td></tr>
   <tr><td><code>tasks</code></td><td>a task</td><td>title, priority, "dueDate", "isDeleted"</td></tr>
 </table>
 <p>Tip: to look at a table before querying it, run <code>SELECT * FROM tasks LIMIT 5;</code></p>
@@ -88,6 +88,7 @@
   <h3>Q5. Which 5 active tasks are due soonest? <span class="tag">ORDER BY · LIMIT</span></h3>
   <p>Show the title and due date of the 5 active tasks with the earliest due dates.</p>
   <details><summary>Hint</summary><p>Filter (WHERE), then sort (ORDER BY), then keep only the first few (LIMIT). Clauses always go in that order.</p></details>
+  <details><summary>Trap: tasks with no due date</summary><p>Some tasks have a NULL due date. Look at what comes first in your result. Is a task with no due date really "due soonest"? Also, SQLite sorts NULLs <b>first</b> and Postgres sorts them <b>last</b>, so the same query can give different answers on different databases. Exclude NULL due dates explicitly: <code>... AND "dueDate" IS NOT NULL</code>.</p></details>
 </div>
 
 <h2>Bonus (only if you finish early) <span class="tag">GROUP BY</span></h2>
