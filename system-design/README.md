@@ -14,6 +14,7 @@ This folder is a self-contained course and toolkit. It doesn't rely on any AI's 
 | `PRODUCTION-STANDARDS.md` | The mentor's handbook: for each of 14 areas, what "good" looks like, why, how Amazon/Google/Stripe/Razorpay do it, and red flags you can spot without reading code. |
 | `AUDIT-PLAYBOOK.md` | How to make any AI check a module properly: rules that force evidence, what to inspect per area, copy-paste prompts, and how to tell a good audit answer from a bad one. |
 | `01-trace-ids.html` | Lesson 1: how trace IDs and AsyncLocalStorage work in our backend, with animations. |
+| `03-rules-as-data.html` | Lesson 3: HR slabs as data, checking it on save, snapshotting rules onto each plan, maths in whole cents, and changing a live column without losing data. |
 | `audits/` | Audit results, one file per module and area, with evidence. These are the truth about the code, not the old roadmap. |
 
 ## How a feature gets built here (the proper way)

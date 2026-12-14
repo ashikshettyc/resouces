@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 3 — Rules as data: slab tables, snapshots and safe schema changes</title>
+<style>
+:root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--ok:#2ecc71;--bad:#ff5c7a;--warn:#f5b942;--line:#2a3050}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 90px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:22px;margin:52px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#d4d8ee}
+.sub,.key{color:var(--mute)}
+.key{font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-size:13.5px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.out{margin-top:10px;padding:12px 14px;border-radius:8px;background:#11152a;border-left:3px solid var(--a);min-height:48px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mute)}
+tr.hit td{background:#1d2a52}
+.mono{font-family:Consolas,monospace;font-size:13px}
+details{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+input[type=range]{width:100%}
+input[type=number]{background:#11152a;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:90px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 3: rules as data</h1>
+<div class="sub">From the HR slab feature (12 Dec 2026). HR wanted to score "Attendance and late login" the way Amogha's KPI sheet does: count the late logins, look up the slab, and cut points. We built it so the business rule is <i>data that HR edits</i>, not code we change. Along the way we had to change a column on a live table without losing anyone's answers.</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. Put the rule in a table, not in an if-chain</h2>
+<p><b>The old way:</b> the criterion had a sentence, "Minus 0.2 per late login", and HR worked the points out in their head. Nothing checked it. Two HR people could score the same 5 late logins differently.</p>
+<p><b>The new way:</b> each criterion can carry a <b>slab table</b>: count ranges and the cut for each range. HR types the count, and the system looks up the slab and works out the points. The table lives in PACE Settings, so HR can change the slabs without a developer or a deploy.</p>
+
+<div class="card">
+<b>Try it.</b> Attendance is worth 3 points. Move the slider to set Varshita's late logins for the month.
+<div style="margin:10px 0">Late logins: <b id="cnt">5</b> <input type="range" min="0" max="25" value="5" id="slider" oninput="calc()"></div>
+<table id="slabTable">
+<tr><th>Late logins</th><th>Cut</th><th>Points left</th></tr>
+</table>
+<div class="out" id="slabOut"></div>
+</div>
+
+<details><summary>Why a 500% cut gives −12, not −15</summary>
+<p>Points = max points × (100 − cut) ÷ 100. With 3 points and a 500% cut: 3 × (100 − 500) ÷ 100 = 3 × −4 = <b>−12</b>. That is 15 points below full marks (3 − 15 = −12). This is how we read "−500%" in the sheet. If Ashik meant "minus 5 × the criterion from the whole score" in a different way, only this one formula changes. That's the point of keeping the rule in one place.</p>
+</details>
+
+<p class="key"><b>Interview line:</b> "When the business keeps changing a rule, I model it as data with a schema: a list of ranges, validated on save. The code only knows how to <i>read</i> a table, not what the table says. That turns a code change and a deploy into a settings change."</p>
+
+<!-- ============ 2 ============ -->
+<h2>2. Check the data the moment it's saved</h2>
+<p>A table that HR edits can be wrong: gaps (0–3 then 5–8: what is 4?), overlaps, a cut that goes <i>down</i> as late logins go up. If we let a bad table in, every score made with it is wrong, and nobody notices until results go out.</p>
+<p>So Settings refuses a bad table with a plain message: the first slab must start at 0, each slab starts one after the last one ends, the last one is open ("16 and more"), and cuts never go down. The screen goes further: it fills in each "From" itself, so a gap can't even be typed.</p>
+
+<div class="card">
+<b>Try it.</b> Each button sends a slab table to the save check.
+<div style="margin-top:8px">
+<button class="btn ghost" onclick="v(0)">Good table</button>
+<button class="btn ghost" onclick="v(1)">Gap: 0–3, then 5+</button>
+<button class="btn ghost" onclick="v(2)">Cut goes down</button>
+<button class="btn ghost" onclick="v(3)">Starts at 1</button>
+<button class="btn ghost" onclick="v(4)">Last row has an end</button>
+</div>
+<div class="out" id="vOut">Pick a table.</div>
+</div>
+
+<p><b>Same rules, two places.</b> The backend check is the one that counts, because anyone can call the API directly. The screen runs the same rules only so HR sees the problem before pressing Save. In an interview, say it this way: <i>"The client check is for the user. The server check is for correctness."</i></p>
+
+<!-- ============ 3 ============ -->
+<h2>3. Snapshot the rules onto each plan</h2>
+<p>If HR changes the slabs in March, what happens to January's plans? If every plan read the <i>current</i> settings, January's scores would quietly change after they were published. That's a disaster for trust, and for disputes too: "my score was 6.6 when I saw it last week".</p>
+<p>So when a plan is created, PACE copies that moment's HR criteria (slabs included) onto the plan: <span class="mono">hrCriteriaSnapshot</span>. The HR scorecard reads the snapshot, not Settings. New settings affect new plans only.</p>
+
+<div class="grid2">
+<div class="card"><b>Read live settings</b><br>✔ One source<br><span class="bad">✘ Old results change when HR edits a rule</span><br><span class="bad">✘ You can't explain an old score</span></div>
+<div class="card"><b>Snapshot at creation</b><br>✔ A result never changes behind your back<br>✔ Every score can be explained<br><span class="warn">~ A few bytes of copied JSON per plan</span></div>
+</div>
+<p class="key"><b>Same idea elsewhere:</b> an order stores the price <i>at the time of purchase</i>, not a link to today's price. Razorpay stores the fee rate on each payment for the same reason.</p>
+
+<!-- ============ 4 ============ -->
+<h2>4. Do the maths in whole cents</h2>
+<p>In JavaScript, <span class="mono">0.1 + 0.2 = 0.30000000000000004</span>. Add a few HR scores like 2.65 and 1.1 and the total can be off by a hair, so "8 of 8" fails the "must add up exactly" check.</p>
+<div class="card">
+<b>Try it.</b>
+<button class="btn ghost" onclick="f(false)">Add 2.65 + 1.1 + 4.25 as decimals</button>
+<button class="btn ghost" onclick="f(true)">Add them as whole cents</button>
+<div class="out" id="fOut"></div>
+</div>
+<p>So every total turns each number into whole hundredths first (2.65 → 265), adds whole numbers, and divides by 100 once at the end. Money systems do the same: amounts are stored in paise, never as a decimal float.</p>
+
+<!-- ============ 5 ============ -->
+<h2>5. Change a live column without losing data</h2>
+<p>Written targets ("Prepare the Q3 hiring plan") need longer answers, so the employee's actual value had to grow from 255 characters to free text: <span class="mono">varchar(255) → text</span>.</p>
+<p><b>The trap we avoided today:</b> on the local database, TypeORM "synchronize" keeps tables in line with the code. For a type change it <b>drops the column and adds it again</b>, which means every saved answer is gone. 31 of the 79 local KPI rows had actual values.</p>
+
+<div class="card">
+<b>Watch it.</b>
+<button class="btn ghost" onclick="m(false)">Let synchronize do it</button>
+<button class="btn ghost" onclick="m(true)">Run the migration's ALTER</button>
+<div class="out" id="mOut">Pick one.</div>
+</div>
+
+<p>The migration uses <span class="mono">ALTER COLUMN … TYPE TEXT</span>. In Postgres, varchar to text needs no rewrite of the table, so it's quick and keeps every value. We backed the database up first, ran exactly that step, and checked the count before and after (31 → 31).</p>
+<p><b>Backward-compatible by design:</b></p>
+<ul>
+<li>New columns are added with safe defaults. <span class="mono">weights_of_overall</span> defaults to <i>false</i>, so every old plan keeps its old meaning. Only new plans get <i>true</i>.</li>
+<li>New API fields are optional for the reader. The screen uses <span class="mono">hrMaxPoints ?? hrBucketWeight</span>, so an older backend still works with the new screen.</li>
+<li>The down step exists too. It cuts text back to 255 characters, so we know exactly what a rollback would lose.</li>
+</ul>
+<p class="key"><b>Interview line:</b> "Schema changes on a live table: additive first, defaults that keep old rows meaning what they meant, no table rewrite under load, a backup and a count check before and after. Never let an ORM auto-sync a production schema."</p>
+
+<!-- ============ quiz ============ -->
+<h2>Check yourself</h2>
+<details><summary>HR changes the 7–10 slab from 50% to 60% in March. What happens to Bipasha's January score?</summary><p>Nothing. Her January plan has its own snapshot of the criteria. Only plans created after the change use 60%.</p></details>
+<details><summary>Why fill in "From" automatically on the screen when the server checks it anyway?</summary><p>To make the mistake impossible instead of reporting it. The server check is still needed, because the API can be called without the screen.</p></details>
+<details><summary>Can the overall score go below 0? Is that a bug?</summary><p>It can, on purpose: a 500% cut takes a criterion to −12. Ashik asked for this. The screens show the number in red, and the bars stay empty instead of drawing a negative width.</p></details>
+<details><summary>Why is grace a number on the profile and not just "max points + 1" on one criterion?</summary><p>Grace is a policy of the profile ("7 HR points plus 1 bonus"). Storing it on the profile lets Settings check that the criteria add up to 7 + 1, and lets the screens say "of 7 + 1 grace" instead of a mysterious 8.</p></details>
+
+</div>
+<script>
+const SLABS=[[0,3,0],[4,6,25],[7,10,50],[11,15,100],[16,null,500]];
+const MAX=3;
+const pts=c=>Math.round(MAX*100*(100-c)/100)/100;
+function calc(){
+  const n=+document.getElementById('slider').value;document.getElementById('cnt').textContent=n;
+  const t=document.getElementById('slabTable');t.querySelectorAll('tr.r').forEach(r=>r.remove());
+  let hit;
+  SLABS.forEach(([a,b,c])=>{const tr=document.createElement('tr');tr.className='r';
+    const inIt=n>=a&&(b===null||n<=b);if(inIt)hit=[a,b,c];if(inIt)tr.classList.add('hit');
+    tr.innerHTML=`<td>${b===null?a+' and more':a+'–'+b}</td><td>${c}%</td><td class="${pts(c)<0?'bad':''}">${pts(c)}</td>`;t.appendChild(tr);});
+  const p=pts(hit[2]);
+  document.getElementById('slabOut').innerHTML=`${n} late logins fall in <b>${hit[1]===null?hit[0]+' and more':hit[0]+'–'+hit[1]}</b> → ${hit[2]}% cut → 3 × (100 − ${hit[2]}) ÷ 100 = <span class="${p<0?'bad':'ok'}">${p} points</span>${p<0?' (below 0: it pulls her overall score down)':''}`;
+}
+calc();
+const TABLES=[
+ [[0,3,0],[4,6,25],[7,null,50]],
+ [[0,3,0],[5,null,25]],
+ [[0,3,50],[4,null,25]],
+ [[1,3,0],[4,null,25]],
+ [[0,3,0],[4,10,25]],
+];
+function check(s){
+  for(let i=0;i<s.length;i++){const [a,b,c]=s[i],last=i===s.length-1;
+    if(i===0&&a!==0)return 'The first slab must start at 0.';
+    if(i>0&&a!==s[i-1][1]+1)return `Slab ${i+1} must start at ${s[i-1][1]+1}, one after the slab before ends.`;
+    if(last&&b!==null)return `The last slab has no end; it covers "${a} and more".`;
+    if(i>0&&c<s[i-1][2])return `Slab ${i+1}: the cut (${c}%) can't be smaller than the slab before (${s[i-1][2]}%).`;}
+  return null;}
+function v(i){const s=TABLES[i];const e=check(s);
+  document.getElementById('vOut').innerHTML=`<span class="mono">${s.map(([a,b,c])=>(b===null?a+'+':a+'–'+b)+' → '+c+'%').join(' | ')}</span><br>`+(e?`<span class="bad">400 Refused:</span> ${e}`:'<span class="ok">Saved.</span>');}
+function f(cents){const xs=[2.65,1.1,4.25];
+  const r=cents?xs.reduce((s,x)=>s+Math.round(x*100),0)/100:xs.reduce((s,x)=>s+x,0);
+  document.getElementById('fOut').innerHTML=`Total: <b>${r}</b> → "must be exactly 8": `+(r===8?'<span class="ok">passes</span>':'<span class="bad">fails</span>');}
+function m(safe){const o=document.getElementById('mOut');
+  const steps=safe?['ALTER TABLE pace_plan_kpi_targets ALTER COLUMN actual_value TYPE TEXT','Postgres: varchar → text needs no table rewrite','<span class="ok">Actual values: 31 before, 31 after ✔</span>']
+  :['synchronize sees varchar(255) ≠ text','DROP COLUMN actual_value','ADD COLUMN actual_value text','<span class="bad">Actual values: 31 before, 0 after ✘</span>'];
+  o.innerHTML='';steps.forEach((s,i)=>setTimeout(()=>{o.innerHTML+=`<div class="mono">${i+1}. ${s}</div>`},i*600));}
+</script>
+</body>
+</html>
