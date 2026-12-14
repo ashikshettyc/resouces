@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SQL: the complete working reference</title>
+<style>
+  *{box-sizing:border-box}
+  body{font:16px/1.6 system-ui,Segoe UI,sans-serif;margin:0;color:#1d1d1f;background:#fbfbf8}
+  .wrap{display:grid;grid-template-columns:250px 1fr;max-width:1200px;margin:0 auto}
+  nav{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 14px;border-right:1px solid #e5e2d8;font-size:14px}
+  nav input{width:100%;font:inherit;padding:6px 10px;border:1px solid #c9c4b4;border-radius:8px;margin-bottom:10px}
+  nav a{display:block;color:#1d1d1f;text-decoration:none;padding:3px 6px;border-radius:5px}
+  nav a:hover{background:#eef3ff}
+  nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#8a6d1d;margin:14px 0 4px}
+  main{padding:32px 40px;max-width:900px}
+  h1{font-size:30px;margin:0 0 4px}
+  .sub{color:#666;margin-top:0}
+  section{border-top:2px solid #e5e2d8;margin-top:36px;padding-top:6px}
+  h2{margin:8px 0 6px;font-size:23px}
+  h3{font-size:17px;margin:20px 0 4px}
+  .f{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:8px;vertical-align:middle;text-transform:uppercase;letter-spacing:.05em}
+  .daily{background:#d9f3df;color:#1f6b35}.weekly{background:#eef3ff;color:#2848a8}.rare{background:#f1efe8;color:#6b6450}
+  .when{background:#fff;border:1px solid #e5e2d8;border-radius:10px;padding:10px 16px;margin:10px 0}
+  .when b{color:#2848a8}
+  .warn{background:#fff6e5;border-left:4px solid #e8a33d;padding:8px 14px;border-radius:6px;margin:10px 0}
+  .pgnote{background:#f3eefe;border-left:4px solid #7b55c7;padding:8px 14px;border-radius:6px;margin:10px 0}
+  code{background:#f1efe8;padding:1px 5px;border-radius:4px;font-size:14px}
+  pre{background:#1f2328;color:#e6edf3;padding:12px 14px;border-radius:8px;overflow:auto;font-size:14px;margin:8px 0;position:relative}
+  pre.pg{background:#2a2140}
+  pre.pg::after{content:"Postgres only";position:absolute;top:6px;right:10px;font-size:11px;color:#c9b6f2}
+  table{border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid #e5e2d8;padding:5px 10px;text-align:left;font-size:14px;vertical-align:top}
+  th{background:#f4f2eb}
+  a{color:#2848a8}
+  .hidden{display:none}
+  @media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;height:auto;border:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <input id="q" placeholder="Search: count, null, date…">
+  <div class="grp">Start here</div>
+  <a href="#how">How to use this page</a>
+  <a href="#order">The order SQL runs in</a>
+  <a href="#approach">Solving any question</a>
+  <a href="#quotes">Quotes</a>
+  <div class="grp">Reading one table</div>
+  <a href="#select">SELECT, AS, DISTINCT</a>
+  <a href="#where">WHERE: filtering</a>
+  <a href="#orderby">ORDER BY, LIMIT</a>
+  <a href="#null">NULL</a>
+  <div class="grp">Summarising</div>
+  <a href="#agg">COUNT, SUM, AVG, MIN, MAX</a>
+  <a href="#groupby">GROUP BY, HAVING</a>
+  <a href="#case">CASE + conditional counts</a>
+  <div class="grp">Combining</div>
+  <a href="#joins">JOINs</a>
+  <a href="#sub">Subqueries, EXISTS</a>
+  <a href="#cte">CTEs (WITH)</a>
+  <a href="#window">Window functions</a>
+  <a href="#set">UNION, EXCEPT</a>
+  <div class="grp">Values</div>
+  <a href="#text">Text functions</a>
+  <a href="#dates">Dates</a>
+  <a href="#cast">Numbers, casting</a>
+  <div class="grp">Changing data</div>
+  <a href="#dml">INSERT, UPDATE, DELETE</a>
+  <a href="#upsert">Upsert</a>
+  <a href="#ddl">Tables, indexes, EXPLAIN</a>
+  <div class="grp">Cheat sheets</div>
+  <a href="#recipes">10 recipes for client work</a>
+  <a href="#pgsqlite">Postgres vs SQLite</a>
+</nav>
+
+<main>
+<h1>SQL: the complete working reference</h1>
+<p class="sub">FDE track · every example runs on the practice database · <a href="00-plan.html">plan</a> · <a href="joins-explained.html">JOINs explained</a></p>
+
+<section id="how">
+<h2>How to use this page</h2>
+<ul>
+  <li>Tags show how often you'll really use something: <span class="f daily">daily</span> <span class="f weekly">weekly</span> <span class="f rare">rare</span>. Learn the daily ones until they're automatic; look up the rest.</li>
+  <li>Dark code blocks run on the practice database. Try any of them with <code>python practice-db/run.py</code> and paste the query in.</li>
+  <li><span style="background:#2a2140;color:#e6edf3;padding:1px 6px;border-radius:4px;font-size:13px">Purple blocks</span> are <b>Postgres only</b>. They're what you'll use on client databases, but they won't run in the practice database.</li>
+  <li>Changed data by accident? <code>python practice-db/run.py --reset</code> rebuilds it.</li>
+  <li>Use the search box (top left) to filter sections.</li>
+</ul>
+</section>
+
+<section id="order">
+<h2>The order SQL actually runs in <span class="f daily">daily</span></h2>
+<p>You <b>write</b> clauses in one order, but the database <b>runs</b> them in another. Once you know the run order, most confusing errors make sense.</p>
+<table>
+  <tr><th>You write</th><th>It runs</th><th>What happens at that step</th></tr>
+  <tr><td>1. SELECT</td><td>6</td><td>pick and compute the output columns</td></tr>
+  <tr><td>2. FROM / JOIN</td><td>1</td><td>get the rows and glue tables together</td></tr>
+  <tr><td>3. WHERE</td><td>2</td><td>throw away rows (before grouping)</td></tr>
+  <tr><td>4. GROUP BY</td><td>3</td><td>make piles</td></tr>
+  <tr><td>5. HAVING</td><td>4</td><td>throw away piles (after grouping)</td></tr>
+  <tr><td>6. ORDER BY</td><td>7</td><td>sort</td></tr>
+  <tr><td>7. LIMIT</td><td>8</td><td>keep the first N</td></tr>
+</table>
+<p>(DISTINCT runs at step 6½, right after SELECT.)</p>
+<div class="when"><b>Why it matters:</b>
+<ul>
+  <li>WHERE runs before SELECT, so WHERE can't use a name you made up with <code>AS</code> in SELECT. Postgres errors; repeat the expression instead.</li>
+  <li>WHERE runs before GROUP BY, so WHERE can't filter on <code>COUNT(*)</code>. That's what HAVING is for.</li>
+  <li>ORDER BY runs after SELECT, so ORDER BY <i>can</i> use your <code>AS</code> names.</li>
+</ul></div>
+</section>
+
+<section id="approach">
+<h2>How to solve any SQL question <span class="f daily">daily</span></h2>
+<ol>
+  <li><b>What is one row of the answer?</b> One employee? One department? One month? This decides FROM and GROUP BY.</li>
+  <li><b>Which tables hold the data?</b> Check the schema; find the linking columns.</li>
+  <li><b>Look at real rows first:</b> <code>SELECT * FROM t LIMIT 5;</code> and <code>SELECT DISTINCT col FROM t;</code> show how values are really written.</li>
+  <li><b>Build step by step:</b> FROM, then JOIN, then WHERE. Run it after each step and check the row count.</li>
+  <li><b>Then</b> GROUP BY / aggregates, then ORDER BY / LIMIT.</li>
+  <li><b>Sanity check:</b> does the total add up? Did a JOIN lose or duplicate rows? Did you filter out deleted rows?</li>
+</ol>
+</section>
+
+<section id="quotes">
+<h2>Quotes: the #1 beginner error <span class="f daily">daily</span></h2>
+<table>
+  <tr><th>Quote</th><th>Means</th><th>Example</th></tr>
+  <tr><td><code>'single'</code></td><td>a <b>value</b> (text, date)</td><td><code>WHERE city = 'Pune'</code></td></tr>
+  <tr><td><code>"double"</code></td><td>a <b>name</b> (column, table)</td><td><code>SELECT "firstName"</code></td></tr>
+</table>
+<pre class="run">SELECT "firstName", "lastName" FROM user_info WHERE city = 'Pune';</pre>
+<div class="warn">Postgres turns unquoted names into lowercase. <code>firstName</code> becomes <code>firstname</code>, which doesn't exist. Any column with a capital letter needs double quotes every time. SQLite forgives this; Postgres won't.</div>
+</section>
+
+<section id="select">
+<h2>SELECT, AS, DISTINCT <span class="f daily">daily</span></h2>
+<div class="when"><b>When:</b> always. It picks which columns come back, and can compute new ones.</div>
+<pre class="run">-- specific columns (prefer this over * in anything you hand over)
+SELECT "firstName", "lastName", salary FROM user_info;
+
+-- rename with AS, compute new columns
+SELECT "firstName" AS first_name, salary / 12 AS monthly_salary FROM user_info;
+
+-- join text together with ||
+SELECT "firstName" || ' ' || "lastName" AS full_name FROM user_info;</pre>
+<div class="warn">If <code>"lastName"</code> is NULL, the whole <code>full_name</code> becomes NULL. Anything combined with NULL is NULL. Fix it with <code>COALESCE("lastName", '')</code> (see <a href="#null">NULL</a>).</div>
+<h3>DISTINCT: remove duplicate rows</h3>
+<pre class="run">-- which cities do we have?
+SELECT DISTINCT city FROM user_info;
+
+-- unique COMBINATIONS of city + designation (applies to the whole row)
+SELECT DISTINCT city, designation FROM user_info;</pre>
+<div class="when"><b>Use DISTINCT</b> to see which values exist (great for exploring). <b>Don't use it</b> to hide duplicates a JOIN created by mistake. Fix the JOIN instead.</div>
+<pre class="pg">-- Postgres: one row per department, the one with the highest salary
+SELECT DISTINCT ON ("departmentId") "departmentId", "firstName", salary
+FROM user_info
+ORDER BY "departmentId", salary DESC;</pre>
+</section>
+
+<section id="where">
+<h2>WHERE: filtering rows <span class="f daily">daily</span></h2>
+<table>
+  <tr><th>Operator</th><th>Meaning</th><th>Example</th></tr>
+  <tr><td><code>=</code> <code>&lt;&gt;</code> (or <code>!=</code>)</td><td>equal / not equal</td><td><code>status &lt;&gt; 'done'</code></td></tr>
+  <tr><td><code>&lt; &gt; &lt;= &gt;=</code></td><td>compare numbers, dates, text</td><td><code>salary &gt;= 50000</code></td></tr>
+  <tr><td><code>BETWEEN a AND b</code></td><td>range, <b>including</b> both ends</td><td><code>salary BETWEEN 50000 AND 80000</code></td></tr>
+  <tr><td><code>IN (…)</code></td><td>matches any value in a list</td><td><code>city IN ('Pune', 'Chennai')</code></td></tr>
+  <tr><td><code>LIKE</code></td><td>pattern: <code>%</code> = any text, <code>_</code> = exactly 1 character</td><td><code>designation LIKE 'JP%'</code></td></tr>
+  <tr><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td>missing / present</td><td><code>"lastName" IS NULL</code></td></tr>
+  <tr><td><code>AND</code> <code>OR</code> <code>NOT</code></td><td>combine conditions</td><td>use parentheses!</td></tr>
+</table>
+<pre class="run">SELECT "firstName", city, salary FROM user_info
+WHERE salary BETWEEN 50000 AND 80000
+  AND city IN ('Pune', 'Chennai', 'Hyderabad')
+  AND "isDeleted" = false;
+
+-- starts with / ends with / contains
+SELECT title FROM tasks WHERE title LIKE 'Prepare%';
+SELECT title FROM tasks WHERE title LIKE '%report';
+SELECT title FROM tasks WHERE title LIKE '%candidate%';</pre>
+<div class="warn"><b>AND binds tighter than OR.</b> <code>city = 'Pune' OR city = 'Chennai' AND salary &gt; 50000</code> means "Pune (any salary), or Chennai over 50k". Always add parentheses: <code>(city = 'Pune' OR city = 'Chennai') AND salary &gt; 50000</code>, or use <code>IN</code>.</div>
+<div class="when"><b><code>=</code> vs <code>LIKE</code>:</b> use <code>=</code> when you mean "exactly this value". Use <code>LIKE</code> only for "starts with / contains" questions. LIKE is slower and can match things you didn't intend.</div>
+<pre class="pg">-- Postgres LIKE is case-sensitive. ILIKE ignores case:
+SELECT title FROM tasks WHERE title ILIKE '%CANDIDATE%';</pre>
+<div class="warn"><b>The NOT IN trap:</b> if the list contains a NULL, <code>NOT IN</code> returns <b>nothing at all</b>. Use <code>NOT EXISTS</code> instead (see <a href="#sub">Subqueries</a>).</div>
+</section>
+
+<section id="orderby">
+<h2>ORDER BY, LIMIT, OFFSET <span class="f daily">daily</span></h2>
+<pre class="run">-- highest salary first; ties broken by name
+SELECT "firstName", salary FROM user_info ORDER BY salary DESC, "firstName";
+
+-- control where NULLs go
+SELECT title, "dueDate" FROM tasks ORDER BY "dueDate" ASC NULLS LAST;
+
+-- top 5
+SELECT "firstName", salary FROM user_info ORDER BY salary DESC LIMIT 5;
+
+-- page 3 of a list, 10 per page (skip 20)
+SELECT id, title FROM tasks ORDER BY id LIMIT 10 OFFSET 20;</pre>
+<div class="when"><b>Rules:</b> ASC (A→Z, small→big, old→new) is the default. Without ORDER BY, row order is <b>not guaranteed</b>, even if it looks stable. Always sort before LIMIT, or "top 5" is just a random 5.</div>
+<div class="warn">NULLs sort <b>first</b> in SQLite and <b>last</b> in Postgres (ascending). Write <code>NULLS LAST</code> or <code>NULLS FIRST</code> when it matters, or filter NULLs out.</div>
+</section>
+
+<section id="null">
+<h2>NULL: "unknown", not zero, not empty <span class="f daily">daily</span></h2>
+<p>NULL means "we don't know". Any comparison with an unknown is also unknown, so the row is treated as "not true".</p>
+<table>
+  <tr><th>Expression</th><th>Result</th><th>Why</th></tr>
+  <tr><td><code>NULL = NULL</code></td><td>NULL (not true!)</td><td>two unknowns aren't known to be equal</td></tr>
+  <tr><td><code>col = NULL</code></td><td>never matches</td><td>use <code>col IS NULL</code></td></tr>
+  <tr><td><code>col &lt;&gt; 'x'</code></td><td>skips NULL rows</td><td>add <code>OR col IS NULL</code> if you want them</td></tr>
+  <tr><td><code>5 + NULL</code>, <code>'a' || NULL</code></td><td>NULL</td><td>anything combined with unknown is unknown</td></tr>
+  <tr><td><code>COUNT(col)</code>, <code>SUM</code>, <code>AVG</code></td><td>ignore NULLs</td><td>AVG of (10, NULL, 20) is 15, not 10</td></tr>
+</table>
+<pre class="run">-- find missing data
+SELECT "firstName" FROM user_info WHERE "lastName" IS NULL;
+
+-- COALESCE: first non-NULL value. Fill in a default.
+SELECT "firstName", COALESCE(city, 'Unknown') AS city FROM user_info;
+SELECT "firstName" || ' ' || COALESCE("lastName", '') AS full_name FROM user_info;
+
+-- NULLIF(a, b): NULL if a = b. Stops divide-by-zero.
+SELECT 100 / NULLIF(0, 0) AS safe_divide;</pre>
+<div class="when"><b>On a client job:</b> always check how many NULLs a column has before trusting it: <code>SELECT COUNT(*) - COUNT(col) FROM t;</code> gives the number of missing values.</div>
+</section>
+
+<section id="agg">
+<h2>COUNT, SUM, AVG, MIN, MAX <span class="f daily">daily</span></h2>
+<p>Aggregates squash many rows into one number. Without GROUP BY: one number for the whole table. With GROUP BY: one per group.</p>
+<h3>Which COUNT do I use?</h3>
+<table>
+  <tr><th>You want</th><th>Use</th><th>Counts NULLs?</th></tr>
+  <tr><td>number of rows</td><td><code>COUNT(*)</code></td><td>yes, every row</td></tr>
+  <tr><td>rows where a column is filled in</td><td><code>COUNT(col)</code></td><td>no</td></tr>
+  <tr><td>number of different values</td><td><code>COUNT(DISTINCT col)</code></td><td>no</td></tr>
+  <tr><td>rows matching a condition, next to other counts</td><td><code>COUNT(*) FILTER (WHERE …)</code> or <code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code></td><td>see <a href="#case">CASE</a></td></tr>
+  <tr><td>matches after a LEFT JOIN (0 for none)</td><td><code>COUNT(right_table.id)</code></td><td>no, which is why it gives 0</td></tr>
+</table>
+<pre class="run">SELECT
+  COUNT(*)                AS employees,
+  COUNT(salary)           AS with_salary,
+  COUNT(DISTINCT city)    AS cities,
+  SUM(salary)             AS payroll,
+  ROUND(AVG(salary), 0)   AS avg_salary,
+  MIN("hireDate")         AS first_hire,
+  MAX("hireDate")         AS latest_hire
+FROM user_info
+WHERE "isDeleted" = false;</pre>
+<div class="warn"><b>AVG ignores NULLs.</b> If salary is missing for some people, AVG is the average of the people who have one. Usually that's what you want. If missing should count as 0, use <code>AVG(COALESCE(salary, 0))</code>, and say which one you chose in the report.</div>
+<div class="when"><b>MIN / MAX</b> work on dates and text too: earliest date, latest date, alphabetically first.</div>
+</section>
+
+<section id="groupby">
+<h2>GROUP BY and HAVING <span class="f daily">daily</span></h2>
+<div class="when"><b>When:</b> any question with "per" or "each" (headcount per department, tasks per person, hires per month). GROUP BY sorts rows into piles; aggregates then count or sum each pile.</div>
+<pre class="run">-- one row per city
+SELECT city, COUNT(*) AS people FROM user_info GROUP BY city ORDER BY people DESC;
+
+-- group by two columns: one row per (department, city) combination
+SELECT "departmentId", city, COUNT(*) AS people
+FROM user_info
+GROUP BY "departmentId", city
+ORDER BY "departmentId";</pre>
+<div class="warn"><b>The GROUP BY rule:</b> every column in SELECT must be either <b>in the GROUP BY</b> or <b>inside an aggregate</b>. <code>SELECT city, "firstName", COUNT(*) … GROUP BY city</code> makes no sense: which first name, of the many in that pile? Postgres gives an error; SQLite silently picks a random one, which is worse.</div>
+<h3>WHERE vs HAVING</h3>
+<table>
+  <tr><th></th><th>WHERE</th><th>HAVING</th></tr>
+  <tr><td>Filters</td><td>rows, <b>before</b> grouping</td><td>groups, <b>after</b> grouping</td></tr>
+  <tr><td>Can use COUNT/SUM?</td><td>no</td><td>yes</td></tr>
+  <tr><td>Example</td><td>only current employees</td><td>only designations with more than 1 person</td></tr>
+</table>
+<pre class="run">SELECT designation, COUNT(*) AS people
+FROM user_info
+WHERE "isDeleted" = false          -- rows: drop people who left
+GROUP BY designation
+HAVING COUNT(*) &gt; 1                 -- piles: keep only piles bigger than 1
+ORDER BY people DESC;</pre>
+</section>
+
+<section id="case">
+<h2>CASE and conditional counting <span class="f weekly">weekly</span></h2>
+<div class="when"><b>When:</b> turning values into labels or buckets ("salary band"), cleaning inconsistent values, and counting several conditions side by side in one query (a pivot).</div>
+<pre class="run">-- labels / buckets: the first WHEN that is true wins
+SELECT "firstName", salary,
+  CASE
+    WHEN salary IS NULL     THEN 'unknown'
+    WHEN salary &gt;= 100000   THEN 'high'
+    WHEN salary &gt;= 60000    THEN 'mid'
+    ELSE 'low'
+  END AS band
+FROM user_info;
+
+-- group by the bucket
+SELECT
+  CASE WHEN salary &gt;= 100000 THEN 'high' WHEN salary &gt;= 60000 THEN 'mid' ELSE 'low or unknown' END AS band,
+  COUNT(*) AS people
+FROM user_info
+GROUP BY band;</pre>
+<h3>Conditional counts: a pivot table in SQL</h3>
+<pre class="run">-- active tasks: one row per status, one column per priority
+SELECT status,
+  COUNT(*)                                          AS total,
+  SUM(CASE WHEN priority = 'high' THEN 1 ELSE 0 END) AS high,
+  COUNT(*) FILTER (WHERE priority = 'medium')        AS medium,
+  COUNT(*) FILTER (WHERE priority = 'low')           AS low
+FROM tasks
+WHERE "isDeleted" = false
+GROUP BY status;</pre>
+<div class="when"><b>Two ways, same result:</b> <code>SUM(CASE WHEN … THEN 1 ELSE 0 END)</code> works in every database. <code>COUNT(*) FILTER (WHERE …)</code> is cleaner and works in Postgres and SQLite, but not MySQL.</div>
+</section>
+
+<section id="joins">
+<h2>JOINs <span class="f daily">daily</span></h2>
+<p>The full explanation, animation and traps are on <a href="joins-explained.html"><b>JOINs, explained once and for all</b></a>. Summary:</p>
+<table>
+  <tr><th>Need</th><th>Use</th></tr>
+  <tr><td>Look up info from another table; drop rows with no match</td><td><code>JOIN … ON</code></td></tr>
+  <tr><td>Keep every left row even without a match</td><td><code>LEFT JOIN … ON</code></td></tr>
+  <tr><td>Find rows with <b>no</b> match</td><td><code>LEFT JOIN … WHERE right.id IS NULL</code></td></tr>
+  <tr><td>A table pointing to itself (manager)</td><td>self-join with two aliases</td></tr>
+  <tr><td>Unmatched rows from both sides</td><td><code>FULL JOIN</code> (rare)</td></tr>
+</table>
+<pre class="run">-- three tables: active tasks with owner name and owner's department
+SELECT t.title, u."firstName", d.name AS department
+FROM tasks t
+JOIN user_info u   ON u.id = t."assigneeId"
+LEFT JOIN departments d ON d.id = u."departmentId"
+WHERE t."isDeleted" = false;</pre>
+<div class="warn">A condition on the right table of a LEFT JOIN goes in <b>ON</b>, not WHERE. Otherwise the NULL rows are thrown away and it behaves like a plain JOIN.</div>
+</section>
+
+<section id="sub">
+<h2>Subqueries and EXISTS <span class="f weekly">weekly</span></h2>
+<div class="when"><b>When:</b> you need the answer to one question in order to ask another, e.g. "people paid above the <i>average</i>", or "departments that have <i>any</i> employee".</div>
+<pre class="run">-- 1. a single value: compare to the average
+SELECT "firstName", salary FROM user_info
+WHERE salary &gt; (SELECT AVG(salary) FROM user_info);
+
+-- 2. a list: IN
+SELECT "firstName" FROM user_info
+WHERE "departmentId" IN (SELECT id FROM departments WHERE name IN ('Sales', 'Training'));
+
+-- 3. EXISTS: "is there at least one?" (stops at the first match, so it's fast)
+SELECT d.name FROM departments d
+WHERE EXISTS (SELECT 1 FROM user_info u WHERE u."departmentId" = d.id AND u."isDeleted" = false);
+
+-- 4. a subquery as a table (must have an alias): average active tasks per person
+SELECT ROUND(AVG(n), 1) AS avg_tasks
+FROM (SELECT "assigneeId", COUNT(*) AS n FROM tasks WHERE "isDeleted" = false GROUP BY "assigneeId") per_person;</pre>
+<h3>NOT IN vs NOT EXISTS: "employees who manage nobody"</h3>
+<pre class="run">-- ❌ returns 0 rows, because "managerId" contains NULLs
+SELECT "firstName" FROM user_info
+WHERE id NOT IN (SELECT "managerId" FROM user_info);
+
+-- ✅ correct
+SELECT e."firstName" FROM user_info e
+WHERE NOT EXISTS (SELECT 1 FROM user_info r WHERE r."managerId" = e.id);</pre>
+<div class="when"><b>Rule:</b> for "not in another table", use <code>NOT EXISTS</code> or <code>LEFT JOIN … IS NULL</code>. Never use <code>NOT IN (subquery)</code>.</div>
+</section>
+
+<section id="cte">
+<h2>CTEs: WITH <span class="f daily">daily</span> once queries get long</h2>
+<div class="when"><b>When:</b> any query with more than one step. A CTE gives each step a name, so you read it top to bottom like a recipe instead of inside-out. You can also run each step on its own to check it.</div>
+<pre class="run">WITH active_tasks AS (
+  SELECT * FROM tasks WHERE "isDeleted" = false
+),
+per_person AS (
+  SELECT "assigneeId", COUNT(*) AS open_tasks
+  FROM active_tasks
+  GROUP BY "assigneeId"
+)
+SELECT u."firstName", p.open_tasks
+FROM per_person p
+JOIN user_info u ON u.id = p."assigneeId"
+ORDER BY p.open_tasks DESC;</pre>
+<div class="when"><b>Subquery or CTE?</b> Same power. Prefer a CTE when there's more than one step or you use the result twice. In client work, readable SQL is SQL someone else can check.</div>
+</section>
+
+<section id="window">
+<h2>Window functions <span class="f weekly">weekly</span> (the big interview topic)</h2>
+<p>GROUP BY <b>squashes</b> rows into one per group. A window function computes across a group but <b>keeps every row</b>. Use it for "rank within", "latest per", "running total", "% of total" and "compared to previous".</p>
+<pre class="run">-- syntax: FUNCTION() OVER (PARTITION BY group ORDER BY sort)
+SELECT "firstName", "departmentId", salary,
+  ROW_NUMBER() OVER (PARTITION BY "departmentId" ORDER BY salary DESC) AS rank_in_dept
+FROM user_info;</pre>
+<p><code>PARTITION BY</code> = "restart for each department". <code>ORDER BY</code> inside OVER = "in this order". Leave out PARTITION BY to treat the whole table as one group.</p>
+<h3>ROW_NUMBER vs RANK vs DENSE_RANK (salaries 90, 80, 80, 70)</h3>
+<table>
+  <tr><th>salary</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr>
+  <tr><td>90</td><td>1</td><td>1</td><td>1</td></tr>
+  <tr><td>80</td><td>2</td><td>2</td><td>2</td></tr>
+  <tr><td>80</td><td>3</td><td>2</td><td>2</td></tr>
+  <tr><td>70</td><td>4</td><td>4</td><td>3</td></tr>
+</table>
+<p>Use <b>ROW_NUMBER</b> for "exactly one per group" (latest record, top 1), <b>RANK</b> for competition-style ranking, <b>DENSE_RANK</b> for "top 3 distinct values".</p>
+<h3>The most-used pattern: latest / top row per group</h3>
+<pre class="run">-- most recent hire in each department
+WITH ranked AS (
+  SELECT "firstName", "departmentId", "hireDate",
+    ROW_NUMBER() OVER (PARTITION BY "departmentId" ORDER BY "hireDate" DESC) AS rn
+  FROM user_info
+  WHERE "isDeleted" = false
+)
+SELECT * FROM ranked WHERE rn = 1;</pre>
+<p>You can't put a window function in WHERE (it runs after WHERE), so wrap it in a CTE and filter outside.</p>
+<h3>% of total, running total, previous row</h3>
+<pre class="run">-- % of total: SUM(...) OVER () = grand total across all rows
+SELECT designation, COUNT(*) AS n,
+  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM user_info
+GROUP BY designation
+ORDER BY n DESC;
+
+-- running total: headcount growing over time
+SELECT "firstName", "hireDate",
+  COUNT(*) OVER (ORDER BY "hireDate") AS headcount_so_far
+FROM user_info
+ORDER BY "hireDate";
+
+-- LAG = previous row's value, LEAD = next row's
+SELECT "firstName", "hireDate",
+  LAG("hireDate") OVER (ORDER BY "hireDate") AS previous_hire
+FROM user_info
+ORDER BY "hireDate";</pre>
+</section>
+
+<section id="set">
+<h2>UNION, EXCEPT, INTERSECT <span class="f rare">rare</span></h2>
+<div class="when"><b>When:</b> stacking or comparing two lists with the same columns, such as "customers in system A but not in system B" during a migration.</div>
+<pre class="run">-- UNION removes duplicates, UNION ALL keeps them (and is faster)
+SELECT city FROM user_info UNION SELECT 'Delhi';
+
+-- EXCEPT: in the first list but not the second (employees with no tasks ever)
+SELECT id FROM user_info
+EXCEPT
+SELECT "assigneeId" FROM tasks;
+
+-- INTERSECT: in both lists
+SELECT id FROM user_info WHERE city = 'Pune'
+INTERSECT
+SELECT "assigneeId" FROM tasks;</pre>
+</section>
+
+<section id="text">
+<h2>Text functions <span class="f weekly">weekly</span> (cleaning client data)</h2>
+<table>
+  <tr><th>Function</th><th>Does</th><th>Typical use</th></tr>
+  <tr><td><code>LOWER(x)</code> / <code>UPPER(x)</code></td><td>change case</td><td>compare ignoring case: <code>LOWER(priority) = 'high'</code></td></tr>
+  <tr><td><code>TRIM(x)</code></td><td>remove spaces at both ends</td><td><code>'Sales '</code> ≠ <code>'Sales'</code>; very common in imported data</td></tr>
+  <tr><td><code>LENGTH(x)</code></td><td>number of characters</td><td>find blank-looking values</td></tr>
+  <tr><td><code>SUBSTR(x, start, len)</code></td><td>part of the text</td><td><code>SUBSTR("employeeCode", 3)</code> → <code>'1001'</code></td></tr>
+  <tr><td><code>REPLACE(x, a, b)</code></td><td>replace text</td><td>strip dashes from phone numbers</td></tr>
+  <tr><td><code>a || b</code></td><td>join text</td><td>full names</td></tr>
+</table>
+<pre class="run">SELECT "employeeCode",
+  SUBSTR("employeeCode", 3) AS number_part,
+  LOWER("firstName")        AS lower_name,
+  LENGTH(title)             AS title_length
+FROM user_info JOIN tasks ON tasks."assigneeId" = user_info.id
+LIMIT 5;
+
+-- find values that only differ by case or spaces (a classic data-quality check)
+SELECT LOWER(TRIM(name)) AS cleaned, COUNT(*) FROM departments GROUP BY cleaned HAVING COUNT(*) &gt; 1;</pre>
+<pre class="pg">SELECT CONCAT_WS(' ', "firstName", "lastName")  -- joins and skips NULLs
+     , INITCAP('hello world')                   -- 'Hello World'
+     , SPLIT_PART('a@b.com', '@', 2)            -- 'b.com'
+     , "firstName" ~ '^[A-Z]'                   -- regex match
+FROM user_info;</pre>
+</section>
+
+<section id="dates">
+<h2>Dates <span class="f daily">daily</span></h2>
+<p>Dates are where SQLite and Postgres differ most. Learn the Postgres versions for client work. Dates written as <code>'YYYY-MM-DD'</code> compare and sort correctly in both.</p>
+<pre class="run">-- comparing: works the same everywhere
+SELECT title, "dueDate" FROM tasks WHERE "dueDate" &lt; '2026-12-01';
+
+-- overdue = due before today, still active
+SELECT title, "dueDate" FROM tasks
+WHERE "dueDate" &lt; CURRENT_DATE AND status &lt;&gt; 'done' AND "isDeleted" = false;
+
+-- SQLite: last 30 days, year, group by month
+SELECT title FROM tasks WHERE "createdAt" &gt;= date('now', '-30 days');
+SELECT strftime('%Y', "hireDate") AS year, COUNT(*) FROM user_info GROUP BY year;
+SELECT strftime('%Y-%m', "createdAt") AS month, COUNT(*) FROM tasks GROUP BY month ORDER BY month;</pre>
+<pre class="pg">-- Postgres versions (use these on client databases)
+SELECT title FROM tasks WHERE "createdAt" &gt;= CURRENT_DATE - INTERVAL '30 days';
+SELECT EXTRACT(YEAR FROM "hireDate") AS year, COUNT(*) FROM user_info GROUP BY year;
+SELECT date_trunc('month', "createdAt") AS month, COUNT(*) FROM tasks GROUP BY month ORDER BY month;
+SELECT "dueDate" - CURRENT_DATE AS days_left FROM tasks;          -- date minus date = number of days
+SELECT AGE(CURRENT_DATE, "hireDate") AS tenure FROM user_info;    -- '3 years 2 mons 5 days'
+SELECT to_char("hireDate", 'DD Mon YYYY') FROM user_info;         -- '05 Mar 2021'
+SELECT "createdAt"::date FROM tasks;                               -- timestamp → date</pre>
+<div class="warn"><b>Timestamps:</b> <code>WHERE "createdAt" = '2026-12-01'</code> misses anything after midnight if the column has a time part. Use a range instead: <code>&gt;= '2026-12-01' AND &lt; '2026-12-02'</code>. Also ask the client which timezone their timestamps are in; it's a classic source of "off by one day" bugs.</div>
+</section>
+
+<section id="cast">
+<h2>Numbers and casting <span class="f weekly">weekly</span></h2>
+<pre class="run">-- ❌ whole-number division drops the decimals: 5 / 2 = 2
+SELECT 5 / 2 AS wrong, 5 / 2.0 AS right, 100.0 * 5 / 8 AS percent;
+
+-- ROUND, CAST
+SELECT ROUND(AVG(salary), 2) AS avg_salary, CAST(AVG(salary) AS INTEGER) AS whole FROM user_info;</pre>
+<div class="warn"><b>Percentages:</b> always write <code>100.0 * part / total</code>. With whole numbers, 3 / 8 is 0, and your report says 0%.</div>
+<pre class="pg">SELECT salary::int, '42'::numeric, '2026-12-01'::date;   -- Postgres shorthand for CAST</pre>
+</section>
+
+<section id="dml">
+<h2>INSERT, UPDATE, DELETE <span class="f weekly">weekly</span> (carefully)</h2>
+<div class="warn"><b>Before changing data on a real system:</b>
+<ol>
+  <li>Run a SELECT with the <b>same WHERE</b> first and check the row count.</li>
+  <li>Wrap it in a transaction: <code>BEGIN;</code> → change → check → <code>COMMIT;</code> (or <code>ROLLBACK;</code> to undo).</li>
+  <li>Never write UPDATE or DELETE without a WHERE. It changes <b>every row</b>.</li>
+  <li>On client systems, get approval first, and prefer soft deletes (<code>"isDeleted" = true</code>).</li>
+</ol></div>
+<pre class="run">-- INSERT
+INSERT INTO departments (id, name, "isDeleted") VALUES (11, 'Legal', false);
+
+-- UPDATE: check first, then change
+SELECT id, status FROM tasks WHERE id = 5;
+UPDATE tasks SET status = 'done' WHERE id = 5;
+
+-- soft delete (what most apps do)
+UPDATE departments SET "isDeleted" = true WHERE id = 11;
+
+-- try a change, then undo it
+BEGIN;
+DELETE FROM tasks WHERE priority = 'low';
+SELECT COUNT(*) FROM tasks;
+ROLLBACK;
+SELECT COUNT(*) FROM tasks;</pre>
+<p>Run <code>python practice-db/run.py --reset</code> afterwards to get the original data back.</p>
+<pre class="pg">-- Postgres: see exactly what you changed
+UPDATE tasks SET status = 'done' WHERE id = 5 RETURNING id, title, status;</pre>
+</section>
+
+<section id="upsert">
+<h2>Upsert: insert or update <span class="f weekly">weekly</span> (every sync job)</h2>
+<div class="when"><b>When:</b> syncing data from another system (week 3). If the row exists, update it; if not, insert it. Running it twice never creates duplicates. Works the same in Postgres and SQLite.</div>
+<pre class="run">INSERT INTO departments (id, name, "isDeleted")
+VALUES (2, 'Sales & Partnerships', false)
+ON CONFLICT (id) DO UPDATE SET name = excluded.name;
+
+SELECT * FROM departments WHERE id = 2;</pre>
+<p><code>excluded</code> means "the row I tried to insert". <code>ON CONFLICT (id) DO NOTHING</code> skips existing rows instead.</p>
+</section>
+
+<section id="ddl">
+<h2>Tables, indexes, EXPLAIN <span class="f rare">rare</span> (but know them)</h2>
+<pre class="run">CREATE TABLE IF NOT EXISTS staging_employees (
+  id          INTEGER PRIMARY KEY,          -- unique id for each row
+  email       TEXT NOT NULL UNIQUE,         -- required, no duplicates
+  "deptId"    INTEGER REFERENCES departments(id),  -- must point to a real department
+  "createdAt" DATE DEFAULT CURRENT_DATE
+);
+
+-- an index makes lookups on a column fast (like a book index)
+CREATE INDEX IF NOT EXISTS idx_tasks_assignee ON tasks ("assigneeId");
+
+-- ask the database how it will run a query
+EXPLAIN QUERY PLAN SELECT * FROM tasks WHERE "assigneeId" = 5;</pre>
+<div class="when"><b>Index</b> columns you filter, join or sort on in big tables, especially link columns. Indexes speed up reads and slightly slow down writes. A query that's slow on 10 million rows is almost always missing one.</div>
+<pre class="pg">EXPLAIN ANALYZE SELECT * FROM tasks WHERE "assigneeId" = 5;   -- real timings; look for "Seq Scan" on big tables
+SELECT table_name, column_name, data_type FROM information_schema.columns
+WHERE table_schema = 'public' ORDER BY table_name;            -- map an unknown database</pre>
+</section>
+
+<section id="recipes">
+<h2>10 recipes for client work</h2>
+
+<h3>1. Profile a table before trusting it</h3>
+<pre class="run">SELECT COUNT(*)                          AS total_rows,
+       COUNT(*) - COUNT("lastName")      AS missing_last_name,
+       COUNT(*) - COUNT(salary)          AS missing_salary,
+       COUNT(DISTINCT "employeeCode")    AS unique_codes,
+       MIN("hireDate") AS earliest, MAX("hireDate") AS latest
+FROM user_info;</pre>
+
+<h3>2. Find duplicates</h3>
+<pre class="run">SELECT title, COUNT(*) AS copies FROM tasks GROUP BY title HAVING COUNT(*) &gt; 1 ORDER BY copies DESC;</pre>
+
+<h3>3. Top N per group</h3>
+<pre class="run">WITH r AS (
+  SELECT "firstName", "departmentId", salary,
+         ROW_NUMBER() OVER (PARTITION BY "departmentId" ORDER BY salary DESC) AS rn
+  FROM user_info WHERE salary IS NOT NULL
+)
+SELECT * FROM r WHERE rn &lt;= 2;</pre>
+
+<h3>4. Latest record per group</h3>
+<p>Same as recipe 3 with <code>ORDER BY date DESC</code> and <code>rn = 1</code>, or <code>DISTINCT ON</code> in Postgres.</p>
+
+<h3>5. % of total</h3>
+<pre class="run">SELECT status, COUNT(*) AS n, ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 1) AS pct
+FROM tasks WHERE "isDeleted" = false GROUP BY status;</pre>
+
+<h3>6. In A but not in B</h3>
+<pre class="run">SELECT u."firstName" FROM user_info u
+WHERE NOT EXISTS (SELECT 1 FROM tasks t WHERE t."assigneeId" = u.id AND t."isDeleted" = false);</pre>
+
+<h3>7. Broken links (orphans)</h3>
+<pre class="run">-- tasks pointing at a person who doesn't exist or has left
+SELECT t.id, t.title, t."assigneeId"
+FROM tasks t LEFT JOIN user_info u ON u.id = t."assigneeId"
+WHERE t."isDeleted" = false AND t."assigneeId" IS NOT NULL AND (u.id IS NULL OR u."isDeleted" = true);</pre>
+
+<h3>8. Counts by month</h3>
+<pre class="run">SELECT strftime('%Y-%m', "createdAt") AS month, COUNT(*) AS created FROM tasks GROUP BY month ORDER BY month;</pre>
+
+<h3>9. Pivot: counts per category as columns</h3>
+<p>See <a href="#case">conditional counting</a>.</p>
+
+<h3>10. Overdue work per person</h3>
+<pre class="run">SELECT u."firstName", COUNT(*) AS overdue
+FROM tasks t JOIN user_info u ON u.id = t."assigneeId"
+WHERE t."isDeleted" = false AND t.status &lt;&gt; 'done' AND t."dueDate" &lt; CURRENT_DATE
+GROUP BY u."firstName"
+ORDER BY overdue DESC;</pre>
+</section>
+
+<section id="pgsqlite">
+<h2>Postgres vs SQLite: what differs</h2>
+<p>The practice database is SQLite. Clients run Postgres (or MySQL / SQL Server). Write Postgres-style habits from day one.</p>
+<table>
+  <tr><th>Thing</th><th>SQLite (practice)</th><th>Postgres (clients)</th></tr>
+  <tr><td><code>"high"</code> as a value</td><td>works by accident</td><td>error: column "high" does not exist</td></tr>
+  <tr><td>unquoted <code>firstName</code></td><td>works</td><td>error: column "firstname" does not exist</td></tr>
+  <tr><td><code>LIKE</code> case</td><td>ignores case</td><td>case-sensitive; use <code>ILIKE</code></td></tr>
+  <tr><td>NULLs in ascending sort</td><td>first</td><td>last</td></tr>
+  <tr><td>non-grouped column in SELECT</td><td>random value, no error</td><td>error</td></tr>
+  <tr><td>SELECT alias used in WHERE</td><td>works</td><td>error</td></tr>
+  <tr><td>booleans</td><td>0 / 1</td><td>true / false</td></tr>
+  <tr><td>dates</td><td>text + <code>date()</code>, <code>strftime()</code></td><td>real types + <code>INTERVAL</code>, <code>date_trunc</code>, <code>EXTRACT</code></td></tr>
+  <tr><td>list tables</td><td><code>run.py --schema</code></td><td><code>information_schema.columns</code> or <code>\d</code> in psql</td></tr>
+  <tr><td>Postgres extras</td><td>none</td><td><code>DISTINCT ON</code>, <code>::</code> casts, <code>RETURNING</code>, <code>generate_series</code>, JSON operators, regex <code>~</code></td></tr>
+</table>
+</section>
+
+<p class="sub" style="margin:48px 0">Missing something? Ask Claude to add it here. This page should be the only SQL reference you need.</p>
+</main>
+</div>
+
+<script>
+const q = document.getElementById('q');
+q.addEventListener('input', () => {
+  const term = q.value.trim().toLowerCase();
+  document.querySelectorAll('main section').forEach(s => {
+    s.classList.toggle('hidden', term && !s.textContent.toLowerCase().includes(term));
+  });
+  document.querySelectorAll('nav a').forEach(a => {
+    const s = document.querySelector(a.getAttribute('href'));
+    a.style.opacity = s && s.classList.contains('hidden') ? .3 : 1;
+  });
+});
+</script>
+</body>
+</html>

@@ -21,7 +21,9 @@ def connect(reset=False):
     if reset and os.path.exists(DB):
         os.remove(DB)
     fresh = not os.path.exists(DB)
-    con = sqlite3.connect(DB)
+    # isolation_level=None: each change saves immediately, unless you start one
+    # with BEGIN, in which case COMMIT saves it and ROLLBACK undoes it
+    con = sqlite3.connect(DB, isolation_level=None)
     if fresh:
         with open(SEED, encoding="utf-8") as f:
             con.executescript(f.read())
@@ -32,8 +34,7 @@ def connect(reset=False):
 def show(con, sql):
     cur = con.execute(sql)
     if cur.description is None:
-        con.commit()
-        print(f"OK ({cur.rowcount} rows changed)")
+        print(f"OK ({cur.rowcount} rows changed)" if cur.rowcount >= 0 else "OK")
         return
     cols = [d[0] for d in cur.description]
     rows = cur.fetchall()
@@ -86,6 +87,8 @@ def schema(con):
 
 
 def main():
+    # Windows terminals can't print some characters (emoji) by default; don't crash on them
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     args = sys.argv[1:]
     con = connect(reset="--reset" in args)
     if "--reset" in args:
