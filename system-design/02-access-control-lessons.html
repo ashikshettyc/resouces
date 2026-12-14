@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 2 — Access control: five lessons from fixing our own system</title>
+<style>
+:root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--ok:#2ecc71;--bad:#ff5c7a;--warn:#f5b942;--line:#2a3050}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 90px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:22px;margin:52px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#d4d8ee}
+.sub,.key{color:var(--mute)}
+.key{font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-size:13.5px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.on{outline:2px solid #fff}
+.out{margin-top:10px;padding:12px 14px;border-radius:8px;background:#11152a;border-left:3px solid var(--a);min-height:60px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mute)}
+.mono{font-family:Consolas,monospace;font-size:13px}
+details{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px;background:#141830}
+.tl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.tl div{display:grid;grid-template-columns:150px 1fr 1fr;gap:8px;font-size:13.5px;padding:6px 8px;border-radius:6px;background:#141830;opacity:.25;transition:.3s}
+.tl div.show{opacity:1}
+.tl b{color:#fff}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-family:Consolas,monospace}
+.cold{background:#5c1a29;color:#ffc2cd}.cnew{background:#143d27;color:#bff5d4}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 2: access control</h1>
+<div class="sub">Five lessons from fixing our own system on 9 Dec 2026. Each one is a real bug we found and fixed, the principle behind it, and how to explain it in an interview.</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. Deny by default</h2>
+<p><b>The bug:</b> our permission check had one rule: "if the route names a permission, check it; <i>if it names none, let everyone in</i>." 38 Assessment staff routes forgot to name one. So any employee could publish exam results or allow retakes.</p>
+<p><b>The principle:</b> a security check must fail <i>closed</i>. When something is missing or unknown, the answer is "no". A forgotten rule should break a feature loudly (someone reports "I get 403"), never open it silently (nobody notices for months).</p>
+
+<div class="card">
+<b>Try it.</b> Pick a route, then see what the old guard and the new guard do when Bipasha (an Employee) calls it.
+<div style="margin-top:8px">
+<button class="btn ghost" onclick="g(0)">Publish result (named nothing)</button>
+<button class="btn ghost" onclick="g(1)">Publish result (now names "evaluation update")</button>
+<button class="btn ghost" onclick="g(2)">My notifications (marked signed-in only)</button>
+<button class="btn ghost" onclick="g(3)">A brand-new route someone forgot to label</button>
+</div>
+<div class="out" id="gOut">Pick a route.</div>
+</div>
+
+<p><b>Make the rule impossible to forget:</b> deny-by-default stops a forgotten label from opening a route. We also added a test that loads <i>every</i> controller and fails the build if any signed-in route has no rule. Google calls this "make the right thing the easy thing": don't rely on people remembering; make the build refuse.</p>
+
+<!-- ============ 2 ============ -->
+<h2>2. Platform data vs company data</h2>
+<p><b>The bug:</b> the list of permission names is one table shared by every company. But every company's Admin could rename or delete rows in it. The demo company's Admin could quietly change what NAVIS HR's employees can do.</p>
+<div class="grid2">
+<div class="box">
+<b>Platform data</b>: one copy, owned by us (Super Admin)<br>
+<span class="key">The permission catalogue, the module list, plans and pricing. Each permission is a name the <i>code</i> checks (e.g. <span class="mono">placement:batch:update</span>), so a company can't usefully invent new ones.</span>
+</div>
+<div class="box">
+<b>Company data</b>: one copy per company, owned by that company<br>
+<span class="key">Roles, users, departments, tasks, candidates. Each company tailors access by building its <i>own roles</i> from the shared catalogue: "Placement Asst Manager = these 23 permissions".</span>
+</div>
+</div>
+<p class="key">Your question was "shouldn't permissions be per company? Some companies need more." The flexibility you want lives in <b>roles</b> (per company) and <b>modules</b> (switched on per company). A truly new power, like "approve refunds", needs new <i>code</i> that checks it, so it's added by us for everyone and then given to roles by each company.</p>
+
+<!-- ============ 3 ============ -->
+<h2>3. Hashing vs encryption vs not storing at all</h2>
+<table>
+<tr><th style="width:18%">Tool</th><th>What it does</th><th style="width:34%">Use it for</th></tr>
+<tr><td><b>Hashing</b></td><td>One-way. "123456" becomes <span class="mono">$2b$10$Xk…</span>, and you can't go back. You can only check whether a guess produces the same hash.</td><td>Passwords, reset codes: things you only need to <i>check</i>.</td></tr>
+<tr><td><b>Encryption</b></td><td>Two-way, with a key. Anyone holding the key can read it back.</td><td>Things you must <i>read again</i>: bank details, API tokens to call Zoom.</td></tr>
+<tr><td><b>Not storing</b></td><td>The safest secret is one you never keep.</td><td>Temporary passwords: send a one-time link instead.</td></tr>
+</table>
+<div class="card">
+<b>Why a leaked hash is still dangerous.</b> Our login allows 5 wrong tries, then locks. But someone holding the <i>hash</i> doesn't use our login. They guess on their own computer, with no lockout:
+<table style="margin-top:8px">
+<tr><th>Password</th><th>Guesses needed (worst case)</th><th>Time at ~10,000 bcrypt guesses/second (one gaming GPU)</th></tr>
+<tr><td>123456 (top-10 list)</td><td>~10</td><td class="bad">instant</td></tr>
+<tr><td>8 lowercase letters</td><td>~200 billion</td><td class="warn">about 7 months</td></tr>
+<tr><td>12 mixed characters</td><td>~10<sup>23</sup></td><td class="ok">longer than the universe has existed</td></tr>
+</table>
+<p class="key">That's why we 1) never send hashes out (fixed: the password field is excluded from every response), 2) use a <i>slow</i> hash (bcrypt) so each guess costs time, and 3) still need strong password rules (next on the list).</p>
+</div>
+
+<!-- ============ 4 ============ -->
+<h2>4. One source of truth</h2>
+<p><b>The bug:</b> the browser kept the login token in <i>two</i> places: the app's memory (the store) and browser storage. The silent refresh updated only browser storage. Minutes later the store saved its <i>old</i> copy back over the new one, and the user was logged out.</p>
+<div class="card">
+<button class="btn" onclick="t()">Play the timeline ▶</button> <button class="btn ghost" onclick="tr()">Reset</button>
+<div class="tl" id="tl">
+<div><b>10:00 sign in</b><span>Store: <span class="chip cnew">token A</span></span><span>Storage: <span class="chip cnew">token A</span></span></div>
+<div><b>11:00 token A expires</b><span>Store: <span class="chip cold">token A</span></span><span>Storage: refresh writes <span class="chip cnew">token B</span></span></div>
+<div><b>11:03 access check</b><span>Store saves its copy…</span><span>Storage: <span class="chip cold">token A</span> ← overwritten!</span></div>
+<div><b>11:04 next click</b><span colspan="2">Sends dead token A → refresh with old refresh token → rejected → <span class="bad">logged out</span></span><span></span></div>
+<div><b>The fix</b><span>The refresh writes <i>through the store</i></span><span>Both always hold <span class="chip cnew">token B</span></span></div>
+</div>
+</div>
+<p><b>The principle:</b> every piece of data has exactly one owner. Others read from it or ask it to change, and never keep their own copy to write back. The same idea at scale is a <b>cache</b>: a copy for speed, never the truth, with a clear rule for when it's thrown away.</p>
+<p class="key">Bonus lesson: this bug hid behind another one. The access route always crashed, so the overwrite never happened. Fixing only the crash would have started logging people out. When two bugs touch the same flow, fix and test them together.</p>
+
+<!-- ============ 5 ============ -->
+<h2>5. Check every ID against the company</h2>
+<p><b>The bug, 4 times in Placement:</b> a list read rows by status or by batch ID, but forgot "…and only this company". The rule big multi-company products (Slack, Shopify, Atlassian) live by:</p>
+<div class="card">
+<b>Every query that reads company data must include the company, and every ID that comes from the user must be proven to belong to the caller's company <i>before</i> it's used.</b>
+<ul>
+<li><b>Batch Students tab:</b> read students by batch ID, never checking the batch was ours. <span class="ok">Fixed: ownership check first.</span></li>
+<li><b>Onboarding list:</b> filtered by status only. <span class="ok">Fixed: company filter.</span></li>
+<li><b>Settings, departments and people:</b> received the company ID and ignored it. <span class="ok">Fixed.</span></li>
+<li><b>PG accommodations:</b> the table had no company column at all. <span class="ok">Fixed: new column, filled from existing data, every query scoped.</span></li>
+</ul>
+<p class="key">The next level, for the rebuild: the database itself enforces it (Postgres <b>row-level security</b>), so a forgotten filter returns nothing instead of everything. That's deny-by-default again, one layer down.</p>
+</div>
+
+<!-- ============ Interview ============ -->
+<h2>Interview: the story to tell</h2>
+<div class="card">
+<b>"Tell me about a security issue you found and fixed."</b>
+<p>"I ran an evidence-based audit of our multi-tenant HR platform. The biggest systemic issue was that our authorisation guard <i>failed open</i>: a route with no declared permission was allowed for any signed-in user, and 38 staff routes had none. I changed the guard to deny by default, and added an explicit 'signed-in only' marker for genuinely personal routes. Each of the 38 routes got the permission its users' roles already held, so nobody lost access they used. I verified that against role data first. Then I added a test that reflects over every controller and fails the build if any route has no access rule, so the class of bug can't come back. The full suite of 2,840 tests passed."</p>
+</div>
+<details><summary>Why not just add the 38 missing permissions and leave the guard alone?</summary><p>That fixes today's 38, but the next forgotten route opens again. Deny-by-default plus a build check fixes the <i>class</i> of bug, not just the instances. Interviewers look for exactly that difference.</p></details>
+<details><summary>How did you avoid locking people out?</summary><p>Before naming permissions, I queried which roles held which Assessment permissions (e.g. Sales Employees hold "evaluation update" because they grade). Each route got the permission matching the action its users already perform. The remaining risk, a screen calling a route its user lacks, is checked by a browser test before deploy.</p></details>
+<details><summary>What's the difference between authentication and authorisation?</summary><p><b>Authentication</b> = who are you (login, token). <b>Authorisation</b> = what may you do (permissions, company boundary). Our access-route bug was authentication (no login guard); the 38 routes were authorisation.</p></details>
+<details><summary>Hashing vs encryption, in one breath?</summary><p>Hashing is one-way, used to check (passwords). Encryption is two-way with a key, used to read back (tokens for other services). And the best secret is one you never store.</p></details>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. A new teammate adds a route for "export all candidates" and forgets @Permissions. What happens now?</summary><p>The guard refuses it for everyone (403), and the access-rules test fails the build before it can even merge. Before 9 Dec, every employee could have exported all candidates.</p></details>
+<details><summary>Q2. Why make news writes "Super Admin only" instead of creating news permissions?</summary><p>No screen uses news today, so the simplest safe choice is to close it. If a company needs to post news later, we add news permissions then. Don't build access rules for features nobody uses.</p></details>
+<details><summary>Q3. A PG row has no company. Who sees it?</summary><p>Nobody. Lists only return rows whose company matches the caller, and an empty company matches no one. Fail closed again.</p></details>
+
+</div>
+<script>
+const G=[
+ ['Old guard: <span class="bad">ALLOWED</span>. No permission named, so it lets everyone in. Bipasha can publish anyone\'s result.','New guard: <span class="ok">REFUSED (403)</span>. No rule means no.'],
+ ['Old guard: checked, <span class="ok">REFUSED</span> (she lacks evaluation update).','New guard: same, <span class="ok">REFUSED</span>. Sales Employees, who hold it, are still allowed.'],
+ ['Old guard: <span class="ok">ALLOWED</span>.','New guard: <span class="ok">ALLOWED</span>. Marked signed-in only on purpose: her own notifications.'],
+ ['Old guard: <span class="bad">ALLOWED for everyone</span>, silently, maybe for months.','New guard: <span class="ok">REFUSED</span>, and the build fails first: the access-rules test lists the unlabelled route.']
+];
+function g(i){document.getElementById('gOut').innerHTML=G[i][0]+'<br>'+G[i][1];}
+let tt=[];function t(){tr();document.querySelectorAll('#tl div').forEach((d,i)=>tt.push(setTimeout(()=>d.classList.add('show'),i*900)));}
+function tr(){tt.forEach(clearTimeout);tt=[];document.querySelectorAll('#tl div').forEach(d=>d.classList.remove('show'));}
+</script>
+</body>
+</html>
