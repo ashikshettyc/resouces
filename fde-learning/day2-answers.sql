@@ -8,16 +8,16 @@
 
 
 -- Q2. Every current employee with their department name
-SELECT "firstName", name FROM user_info INNER JOIN departments ON user_info.departmentId = departments.id
+SELECT "firstName","lastName", name FROM user_info INNER JOIN departments ON user_info.departmentId = departments.id WHERE user_info."isDeleted" = false
 
 -- Q3. Which current employees have no department?
-
-
+-- SELECT "firstName","lastName" FROM user_info INNER JOIN departments ON user_info.departmentId = departments.id WHERE user_info."isDeleted" = true;
+SELECT "firstName","lastName" FROM user_info LEFT JOIN departments ON user_info.departmentId = departments.id WHERE user_info."isDeleted" = false;
 -- Q4. Open work with owners
-
+SELECT "firstName", title, "dueDate" FROM user_info INNER JOIN tasks ON user_info.id = tasks."assigneeId" WHERE tasks."isDeleted" = false AND tasks."dueDate" IS NOT NULL ORDER BY tasks."createdAt" desc ;
 
 -- Q5. Who reports to whom?
-
+SELECT e."firstName" as employees, m."firstName" as manager FROM user_info AS e INNER JOIN user_info AS m ON m.id = e."managerId" WHERE e."isDeleted" = false;
 
 -- Q6. Headcount per department, including empty ones
 
