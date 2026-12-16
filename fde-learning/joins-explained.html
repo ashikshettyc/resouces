@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>JOINs, explained once and for all</title>
+<style>
+  body{font:16px/1.6 system-ui,Segoe UI,sans-serif;max-width:980px;margin:40px auto;padding:0 20px;color:#1d1d1f;background:#fbfbf8}
+  h1{font-size:28px;margin-bottom:4px}
+  .sub{color:#666;margin-top:0}
+  h2{margin-top:40px;border-bottom:2px solid #e5e2d8;padding-bottom:4px}
+  .big{font-size:20px;background:#fff;border:2px solid #2848a8;border-radius:12px;padding:16px 20px;margin:16px 0}
+  .card{background:#fff;border:1px solid #e5e2d8;border-radius:10px;padding:16px 20px;margin:14px 0}
+  .warn{background:#fff6e5;border-left:4px solid #e8a33d;padding:10px 14px;border-radius:6px;margin:12px 0}
+  code{background:#f1efe8;padding:1px 5px;border-radius:4px;font-size:14px}
+  pre{background:#1f2328;color:#e6edf3;padding:12px 14px;border-radius:8px;overflow:auto;font-size:14px;margin:8px 0}
+  table{border-collapse:collapse;margin:6px 0}
+  td,th{border:1px solid #e5e2d8;padding:5px 10px;text-align:left;font-size:14px}
+  th{background:#f4f2eb}
+  a{color:#2848a8}
+
+  /* simulator */
+  .tabs button{font:inherit;font-size:14px;border:1px solid #c9c4b4;background:#fff;border-radius:8px;padding:6px 12px;margin:0 6px 8px 0;cursor:pointer}
+  .tabs button.on{background:#2848a8;color:#fff;border-color:#2848a8}
+  .ctrl button{font:inherit;font-size:14px;border:0;border-radius:8px;padding:7px 14px;margin-right:6px;cursor:pointer;background:#1f2328;color:#fff}
+  .ctrl button.ghost{background:#e9e6dc;color:#1d1d1f}
+  .ctrl button:disabled{opacity:.4;cursor:default}
+  .panes{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:16px;margin-top:12px}
+  .pane h4{margin:0 0 4px;font-size:14px;color:#555}
+  .pane table{width:100%}
+  tr.cur td{background:#dfe8ff;font-weight:600}
+  tr.match td{background:#d9f3df}
+  tr.drop td{background:#f1f1f1;color:#999;text-decoration:line-through}
+  tr.nullrow td{background:#fff3d6}
+  tr.newrow td{animation:pop .5s ease}
+  @keyframes pop{from{background:#b9e8c4}to{background:transparent}}
+  td.null{color:#b06a00;font-style:italic}
+  .narr{min-height:52px;background:#fff;border:1px dashed #c9c4b4;border-radius:8px;padding:10px 14px;margin-top:12px;font-size:15px}
+  .legend span{display:inline-block;font-size:12px;padding:1px 8px;border-radius:5px;margin-right:6px}
+  @media (max-width:760px){.panes{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<h1>JOINs, explained once and for all</h1>
+<p class="sub">FDE track · reference page · real rows from the practice database · <a href="00-plan.html">back to plan</a> · <a href="sql-reference.html">full SQL reference</a></p>
+
+<div class="big">
+  <b>A JOIN is a lookup.</b> For each row on the left, find the rows on the right where the <code>ON</code> rule is true, and glue them side by side.<br>
+  <b>Every JOIN question comes down to one thing: what happens to rows whose lookup finds nothing?</b>
+</div>
+
+<h2>The analogy to remember: your phone's call log</h2>
+<div class="card">
+  <p>Your <b>call log</b> only stores phone numbers. Your <b>contacts</b> store number → name. Yet the call log shows <i>"Mom, 2 missed calls"</i>. Your phone is doing a JOIN:</p>
+  <pre>SELECT calls.time, contacts.name
+FROM calls
+JOIN contacts ON contacts.number = calls.number</pre>
+  <table>
+    <tr><th>Phone behaviour</th><th>SQL</th></tr>
+    <tr><td>Call log shows <b>names</b> instead of numbers</td><td><code>JOIN</code>: look up each number in contacts</td></tr>
+    <tr><td>A call from an <b>unknown number</b> still appears, just without a name</td><td><code>LEFT JOIN</code>: keep the call even if no contact matched (name = NULL)</td></tr>
+    <tr><td>Filter "<b>calls from unknown numbers</b>" to spot spam</td><td><code>LEFT JOIN … WHERE contacts.number IS NULL</code></td></tr>
+    <tr><td>Your mum called 5 times, so "Mom" appears <b>5 times</b></td><td>One contact matched many calls, so it repeats. JOINs can <b>multiply</b> rows.</td></tr>
+    <tr><td>Contacts you <b>never called</b> don't show up in the log at all</td><td>Rows only in the right table never appear, unless you start FROM that table</td></tr>
+  </table>
+  <p>If you're ever confused, ask yourself: <b>"In my call log, what's the call and what's the contact?"</b> The table you're listing goes first (FROM). The table you're looking things up in goes second (JOIN).</p>
+</div>
+
+<h2>Watch it happen, one row at a time</h2>
+<p>Real rows from <code>user_info</code> and <code>departments</code>. Pick a JOIN type, then press <b>Next row</b> and read the narration.</p>
+
+<div class="tabs" id="tabs"></div>
+<pre id="sql"></pre>
+<div class="ctrl">
+  <button id="next">Next row ▶</button>
+  <button id="all" class="ghost">Run all</button>
+  <button id="reset" class="ghost">Reset</button>
+</div>
+<div class="narr" id="narr"></div>
+<div class="legend" style="margin-top:8px">
+  <span style="background:#dfe8ff">row being looked up</span>
+  <span style="background:#d9f3df">match found</span>
+  <span style="background:#fff3d6">kept with NULLs</span>
+  <span style="background:#f1f1f1;color:#999;text-decoration:line-through">dropped</span>
+</div>
+<div class="panes">
+  <div class="pane"><h4 id="lt"></h4><table id="left"></table></div>
+  <div class="pane"><h4 id="rt"></h4><table id="right"></table></div>
+  <div class="pane"><h4>Result</h4><table id="out"></table><div id="count" class="sub"></div></div>
+</div>
+
+<h2>The four patterns (99% of real JOINs)</h2>
+<div class="card">
+  <p><b>1. Look up a name: <code>JOIN</code></b>. Only rows with a match survive.</p>
+  <pre>SELECT u."firstName", d.name
+FROM user_info u
+JOIN departments d ON d.id = u."departmentId";</pre>
+  <p><b>2. Keep everything on the left: <code>LEFT JOIN</code></b>. No match? Kept anyway, right side is NULL.</p>
+  <pre>SELECT u."firstName", d.name
+FROM user_info u
+LEFT JOIN departments d ON d.id = u."departmentId";</pre>
+  <p><b>3. Find what's missing: <code>LEFT JOIN</code> + <code>IS NULL</code></b>. Shows employees with no department, tasks with no owner, orders with no payment.</p>
+  <pre>SELECT u."firstName"
+FROM user_info u
+LEFT JOIN departments d ON d.id = u."departmentId"
+WHERE d.id IS NULL;</pre>
+  <p><b>4. A table that points to itself: self-join</b>. A manager is also an employee, so use the same table twice with two nicknames.</p>
+  <pre>SELECT e."firstName" AS employee, m."firstName" AS manager
+FROM user_info e
+LEFT JOIN user_info m ON m.id = e."managerId";</pre>
+</div>
+
+<h2>Ask these 4 questions before every JOIN</h2>
+<ol>
+  <li><b>What is one row of my result?</b> One employee? One department? Whatever it is goes in <code>FROM</code>.</li>
+  <li><b>Which column links them?</b> Usually <code>other_table.id = this_table."otherTableId"</code>. Check the schema; never guess.</li>
+  <li><b>Should rows with no match disappear?</b> Yes: <code>JOIN</code>. No: <code>LEFT JOIN</code>. A wrong answer here silently loses rows from your report.</li>
+  <li><b>Can one row match many?</b> If yes, rows will repeat (Training appears once per trainer). Fine for lists; wrong if you then <code>SUM</code> something from the repeated side.</li>
+</ol>
+
+<h2>Three traps that catch everyone</h2>
+<div class="warn"><b>Trap 1: a WHERE on the right table quietly turns a LEFT JOIN into a JOIN.</b> NULL rows fail every WHERE comparison, so they get thrown away. Put conditions on the right table in <code>ON</code>:
+<pre>-- ❌ Compliance (0 people) disappears
+FROM departments d LEFT JOIN user_info u ON u."departmentId" = d.id
+WHERE u."isDeleted" = false
+
+-- ✅ Compliance stays, with 0
+FROM departments d LEFT JOIN user_info u ON u."departmentId" = d.id AND u."isDeleted" = false</pre></div>
+<div class="warn"><b>Trap 2: <code>COUNT(*)</code> counts the NULL row, <code>COUNT(u.id)</code> doesn't.</b> After a LEFT JOIN, an empty department still has one row (full of NULLs). <code>COUNT(*)</code> says 1; <code>COUNT(u.id)</code> correctly says 0.</div>
+<div class="warn"><b>Trap 3: same column name in both tables.</b> <code>id</code> and <code>"isDeleted"</code> exist in both. Always prefix: <code>u.id</code>, <code>d."isDeleted"</code>. Otherwise you get "ambiguous column", or worse, the wrong one.</div>
+
+<h2>Other JOIN types (you'll rarely need them)</h2>
+<ul>
+  <li><code>RIGHT JOIN</code>: a LEFT JOIN written backwards. Swap the table order and use LEFT JOIN instead; everyone reads it more easily.</li>
+  <li><code>FULL JOIN</code>: keep unmatched rows from <i>both</i> sides. Useful when comparing two lists ("which records are in system A but not B, and vice versa").</li>
+  <li><code>CROSS JOIN</code>: every row with every row, with no ON. Almost always a mistake, except for generating combinations.</li>
+</ul>
+
+<script>
+const EMP = {name:'user_info  u', cols:['id','firstName','departmentId'], rows:[
+  {id:3, firstName:'Rahul', departmentId:2},
+  {id:4, firstName:'Sneha', departmentId:3},
+  {id:10, firstName:'Meera', departmentId:3},
+  {id:33, firstName:'Varun', departmentId:null}]};
+const DEP = {name:'departments  d', cols:['id','name'], rows:[
+  {id:2, name:'Sales'}, {id:3, name:'Training'}, {id:10, name:'Compliance'}]};
+
+const MODES = [
+  {key:'join', label:'JOIN', left:EMP, right:DEP, lk:'departmentId', rk:'id', type:'inner',
+   sql:'SELECT u."firstName", d.name\nFROM user_info u\nJOIN departments d ON d.id = u."departmentId";',
+   end:'Varun had no match, so he was dropped. Compliance was never looked up by anyone, so it never appears. Training appears twice because two people matched it.'},
+  {key:'left', label:'LEFT JOIN', left:EMP, right:DEP, lk:'departmentId', rk:'id', type:'left',
+   sql:'SELECT u."firstName", d.name\nFROM user_info u\nLEFT JOIN departments d ON d.id = u."departmentId";',
+   end:'Same as JOIN, except Varun is kept, with NULL where the department would be. LEFT JOIN never loses a left row.'},
+  {key:'missing', label:'Find missing (LEFT JOIN + IS NULL)', left:EMP, right:DEP, lk:'departmentId', rk:'id', type:'left', onlyNull:true,
+   sql:'SELECT u."firstName"\nFROM user_info u\nLEFT JOIN departments d ON d.id = u."departmentId"\nWHERE d.id IS NULL;',
+   end:'Only rows where the lookup failed survive. This answers "who has no department?"'},
+  {key:'flip', label:'Flipped: departments LEFT JOIN employees', left:DEP, right:EMP, lk:'id', rk:'departmentId', type:'left',
+   sql:'SELECT d.name, u."firstName"\nFROM departments d\nLEFT JOIN user_info u ON u."departmentId" = d.id;',
+   end:'Now departments are the "calls" and employees are the "contacts". Training matched 2 people so it repeats; Compliance matched nobody so it is kept with NULL. Varun never appears: no department looked him up. Add GROUP BY d.name with COUNT(u.id) and you get a headcount where Compliance = 0.'}
+];
+
+let mode = MODES[0], step = 0, results = [], status = {};
+const $ = id => document.getElementById(id);
+const v = x => x === null ? '<td class="null">NULL</td>' : `<td>${x}</td>`;
+
+function drawTable(el, t, cls){
+  el.innerHTML = '<tr>' + t.cols.map(c => `<th>${c}</th>`).join('') + '</tr>' +
+    t.rows.map((r,i) => `<tr class="${cls(i)||''}">` + t.cols.map(c => v(r[c])).join('') + '</tr>').join('');
+}
+
+function draw(curLeft, matchedRight){
+  $('lt').textContent = 'Left (FROM): ' + mode.left.name;
+  $('rt').textContent = 'Right (JOIN): ' + mode.right.name;
+  drawTable($('left'), mode.left, i => i === curLeft ? 'cur' : (status[i] || ''));
+  drawTable($('right'), mode.right, i => (matchedRight || []).includes(i) ? 'match' : '');
+  const cols = [...mode.left.cols.map(c => mode.left.name.split(' ').pop() + '.' + c),
+                ...mode.right.cols.map(c => mode.right.name.split(' ').pop() + '.' + c)];
+  $('out').innerHTML = '<tr>' + cols.map(c => `<th>${c}</th>`).join('') + '</tr>' +
+    results.map(r => `<tr class="${r.cls}">` + r.vals.map(v).join('') + '</tr>').join('');
+  $('count').textContent = results.length + ' row' + (results.length === 1 ? '' : 's');
+  $('next').disabled = $('all').disabled = step >= mode.left.rows.length;
+}
+
+function next(){
+  if (step >= mode.left.rows.length) return;
+  results.forEach(r => r.cls = r.cls.replace('newrow', '').trim());
+  const L = mode.left.rows[step], key = L[mode.lk];
+  const lname = L.firstName || L.name;
+  const hits = mode.right.rows.map((r,i) => [r,i]).filter(([r]) => key !== null && r[mode.rk] === key);
+  let msg = `<b>${lname}</b>: ${mode.lk} = <b>${key === null ? 'NULL' : key}</b>. Look in the right table for ${mode.rk} = ${key === null ? 'NULL' : key}… `;
+  const nulls = mode.right.cols.map(() => null);
+  if (hits.length) {
+    msg += `found <b>${hits.length}</b> match${hits.length > 1 ? 'es' : ''}`;
+    if (mode.onlyNull) { status[step] = 'drop'; msg += ', so the right side is not NULL and <code>WHERE d.id IS NULL</code> removes it.'; }
+    else {
+      hits.forEach(([r]) => results.push({vals:[...mode.left.cols.map(c => L[c]), ...mode.right.cols.map(c => r[c])], cls:'newrow'}));
+      status[step] = 'match';
+      msg += hits.length > 1 ? `, glued <b>${hits.length} rows</b>: the left row is <b>repeated</b> once per match.` : ', glued side by side.';
+    }
+  } else {
+    msg += key === null ? 'NULL never equals anything, not even NULL, so <b>no match</b>' : '<b>no match</b>';
+    if (mode.type === 'inner') { status[step] = 'drop'; msg += '. Plain JOIN <b>drops</b> the row.'; }
+    else {
+      results.push({vals:[...mode.left.cols.map(c => L[c]), ...nulls], cls:'nullrow newrow'});
+      status[step] = 'nullrow';
+      msg += '. LEFT JOIN <b>keeps</b> it and fills the right side with NULL.';
+    }
+  }
+  step++;
+  if (step >= mode.left.rows.length) msg += `<br><br>✅ <b>Done.</b> ${mode.end}`;
+  $('narr').innerHTML = msg;
+  draw(step - 1, hits.map(([,i]) => i));
+}
+
+function reset(){
+  step = 0; results = []; status = {};
+  $('sql').textContent = mode.sql;
+  $('narr').innerHTML = 'Press <b>Next row</b>. The database walks down the left table one row at a time and does a lookup in the right table.';
+  draw(-1, []);
+}
+
+$('tabs').innerHTML = MODES.map(m => `<button data-k="${m.key}">${m.label}</button>`).join('');
+$('tabs').onclick = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  mode = MODES.find(m => m.key === k);
+  [...$('tabs').children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  reset();
+};
+$('next').onclick = next;
+$('all').onclick = () => { while (step < mode.left.rows.length) next(); };
+$('reset').onclick = reset;
+$('tabs').children[0].classList.add('on');
+reset();
+</script>
+</body>
+</html>

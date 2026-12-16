@@ -2,13 +2,13 @@
 -- Run all of them: python practice-db/run.py day2-answers.sql
 
 -- Q1. Map the schema (comments only)
--- (a) employee -> department:
--- (b) task -> assignee:
--- (c) employee -> manager:
+-- (a) employee -> department: user_info."departmentId" links to departments.id
+-- (b) task -> assignee: tasks."assigneeId" links to user_info.id
+-- (c) employee -> manager: user_info."managerId" links to user_info."firstName"
 
 
 -- Q2. Every current employee with their department name
-
+SELECT "firstName", name FROM user_info INNER JOIN departments ON user_info.departmentId = departments.id
 
 -- Q3. Which current employees have no department?
 
