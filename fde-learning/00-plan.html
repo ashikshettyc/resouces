@@ -23,6 +23,7 @@
   a{color:#2848a8}
   .month{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#8a6d1d;margin:36px 0 0}
   .ok{color:#2f7a43;font-weight:600}.part{color:#a5701a;font-weight:600}
+  .listen{background:#f5f0ff;border-left:4px solid #8a6bd1;padding:8px 12px;border-radius:6px;margin-top:8px;font-size:15px}
 </style>
 </head>
 <body>
@@ -60,6 +61,7 @@
   <li><b>Mon–Thu (2–3h/day):</b> about 20 minutes of reading, then building. One page per day with 4–6 tasks.</li>
   <li><b>Fri (1h):</b> review. Re-do whatever felt shaky without notes. Write 3 lines in <code>field-notes.md</code>: what was hard, what you'd tell a product team.</li>
   <li><b>Weekend (4–5h):</b> the week's <b>ship</b> item. Something that runs, saved in Git, with a README.</li>
+  <li><b>Listen (while you work, any day):</b> each week has a purple <b>Listen</b> box with talks and videos in order. Go top to bottom; don't run ahead of your current week. If a video uses a word you don't know, add it to <code>field-notes.md</code> and look it up on Friday. Listening adds context; it never replaces the "done when" check. Titles were checked as of mid-2026: if a newer version exists, use that.</li>
   <li><b>Rule:</b> when a week's "done when" check passes, move on. If it fails, don't. <span class="stretch">Items marked "stretch" are optional: do them only when you're ahead.</span></li>
 </ul>
 <p class="warn"><b>Data rule:</b> practise on the fake practice database or generated data. Never send real employee or candidate data to an LLM API or a public repo. Every healthcare and legal FDE posting stresses privacy and governance. Learn the habit now.</p>
@@ -71,6 +73,7 @@
   <h3><span class="wk">W1</span>SQL that answers business questions</h3>
   <p>Day 1: single table. Day 2: reading a schema + JOINs. Day 3: GROUP BY / HAVING, NULLs, CASE. Day 4: CTEs and window functions (rank, running totals, latest row per group, % of total).</p>
   <p><b>Learn:</b> SQLBolt lessons 1–12 · <a href="https://www.postgresqltutorial.com/postgresql-window-function/">PostgreSQL Tutorial: window functions</a></p>
+  <div class="listen"><b>Listen (in order):</b><ol start="1"><li><a href="https://www.youtube.com/results?search_query=Karpathy+Intro+to+Large+Language+Models">Karpathy: "Intro to Large Language Models"</a> (1 hr). The whole picture of what an LLM is.</li><li><a href="https://www.youtube.com/results?search_query=Hussein+Nasser+database+indexing">Hussein Nasser: database indexing</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+ACID+transactions">ACID transactions</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+connection+pooling">connection pooling</a>. The why behind the SQL you're writing.</li></ol></div>
   <div class="ship"><b>Ship:</b> <code>w1-client-report.sql</code>, 10 queries a manager would actually ask for, each commented with the business question and one data-quality issue you noticed.</div>
   <p><b>Done when:</b> you can write "latest record per group" and "% of total" without looking anything up.</p>
 </div>
@@ -79,6 +82,7 @@
   <h3><span class="wk">W2</span>Python for messy data, with tests</h3>
   <p>Scripts, functions, dicts/lists, files (CSV/Excel/JSON), virtual environments, <code>requests</code>, then pandas (load, clean, merge, group, export), simple charts with matplotlib, writing to a database, and <b>pytest</b>. Your growth roadmap lists testing as your biggest gap, so start it here.</p>
   <p><b>Learn:</b> <a href="https://docs.python.org/3/tutorial/">Python tutorial</a> ch. 3–5, 7 (skim) · <a href="https://pandas.pydata.org/docs/user_guide/10min.html">10 minutes to pandas</a> · pytest "Get started"</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="3"><li><a href="https://www.youtube.com/results?search_query=Karpathy+Deep+Dive+into+LLMs+like+ChatGPT">Karpathy: "Deep Dive into LLMs like ChatGPT"</a> (about 3.5 hrs). Split it over several days.</li></ol></div>
   <div class="ship"><b>Ship:</b> <code>import_employees.py</code>. Cleans a deliberately messy spreadsheet (mixed dates, duplicates, blanks, stray spaces), loads clean rows, writes a rejects report, and produces a one-page summary with 2 charts. Five pytest tests on the cleaning functions.</div>
   <p><b>Done when:</b> an unfamiliar CSV becomes a clean table in under 45 minutes, and your tests catch a bug you introduce deliberately.</p>
 </div>
@@ -87,6 +91,7 @@
   <h3><span class="wk">W3</span>APIs and integrations</h3>
   <p>Integration is the most consistent hands-on requirement across the postings. Learn: REST in practice; API keys vs OAuth2; pagination; rate limits and retry with backoff; <b>webhooks</b> (receive, verify signatures, respond fast, process later); a <b>queue</b> between receiving and processing; idempotency; <b>one-way vs two-way sync</b> (which side wins a conflict, <code>updated_at</code> cursors); <b>FastAPI</b> for small Python services; reading a GraphQL API.</p>
   <p><b>Learn:</b> <a href="https://aaronparecki.com/oauth-2-simplified/">OAuth 2 Simplified</a> · <a href="https://docs.stripe.com/api">Stripe API docs</a> (pagination, idempotency keys, errors) · <a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a> (first 8 sections)</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="4"><li>Hussein Nasser: <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+HTTP%2F1.1+vs+HTTP%2F2+vs+HTTP%2F3">HTTP/1 vs 2 vs 3</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+REST+API">REST</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+webhooks+polling">webhooks vs polling</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+idempotency">idempotency</a>.</li></ol></div>
   <div class="ship"><b>Ship:</b> (1) a sync job that pulls a paginated public API (e.g. GitHub issues) into Postgres or SQLite, is safe to re-run, and retries on 429/5xx. (2) A FastAPI webhook receiver that verifies a signature, puts the event on a queue (a DB table is fine) and returns in under 1 second; a worker processes it.</div>
   <p class="stretch">Stretch: read Salesforce's or HubSpot's REST docs for 30 minutes and write how you'd sync their "contacts" into our employees table. Enterprise CRMs come up constantly.</p>
   <p><b>Done when:</b> running the sync twice doesn't change the row count; killing it halfway and re-running finishes correctly; sending the same webhook twice processes it once.</p>
@@ -104,6 +109,7 @@
     <li><b>Network debugging:</b> <code>curl -v</code>, DNS lookups, TLS certificate errors, CORS, proxies, "connection refused" vs "timeout".</li>
   </ul>
   <p><b>Learn:</b> <a href="https://docs.docker.com/get-started/">Docker: Get started</a> · <a href="https://12factor.net">12factor.net</a> (III, V, VI, X, XI) · Julia Evans' zines at <a href="https://wizardzines.com">wizardzines.com</a> (the DNS and HTTP ones)</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="5"><li>Hussein Nasser: <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+DNS">DNS</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+TLS">TLS / HTTPS</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+proxy+vs+reverse+proxy">proxy vs reverse proxy</a>, <a href="https://www.youtube.com/results?search_query=Hussein+Nasser+load+balancer">load balancers</a>.</li></ol></div>
   <div class="ship"><b>Ship:</b> the W3 project, containerised, deployed, running on a schedule, with CI that runs pytest before deploying. README: run locally with <code>docker compose up</code> and a filled-in <code>.env</code>.</div>
   <p class="stretch">Stretch: write the same deploy's equivalent service names on Azure and GCP (a 10-line table). Postings ask for "AWS, Azure, or GCP": the concepts transfer, only the names differ.</p>
   <p><b>Done when:</b> a stranger can run your repo from the README, and you can diagnose a deliberately broken env var, wrong port and bad DNS name from logs alone.</p>
@@ -116,6 +122,7 @@
   <h3><span class="wk">W5</span>LLM API fundamentals and prompting</h3>
   <p>The messages API, system prompts, prompting that works (clear instructions, examples, XML-tagged context, letting the model think), structured JSON output, streaming, tokens and cost, prompt caching, errors and retries. Use Python <b>and</b> TypeScript once each. Start the coding-drill thread this week.</p>
   <p><b>Learn:</b> <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview">Anthropic prompt engineering guide</a> · your provider's API reference for messages, streaming and tool use</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="6"><li><a href="https://www.youtube.com/results?search_query=Karpathy+How+I+use+LLMs">Karpathy: "How I use LLMs"</a>.</li><li><a href="https://www.youtube.com/results?search_query=Karpathy+Software+Is+Changing+Again">Karpathy: "Software Is Changing (Again)"</a> (his YC talk). How AI changes the way software gets built.</li></ol></div>
   <div class="ship"><b>Ship:</b> a résumé / job-description extractor: free text in, validated JSON out, schema check with retry, run on 20 <b>fake</b> résumés, cost per call logged.</div>
   <p><b>Done when:</b> 20 out of 20 outputs pass validation and you can say what one call costs.</p>
 </div>
@@ -124,6 +131,7 @@
   <h3><span class="wk">W6</span>RAG, semantic search and a demo UI</h3>
   <p>"Answer questions over our documents" is the most common AI request. Learn: chunking, embeddings, <b>pgvector</b> (you already know Postgres), hybrid search (keyword + vector), metadata filters (tenant!), citations, answering "I don't know", and serving it through FastAPI with a streaming React chat UI. Hosted vector databases (Pinecone, Qdrant, Weaviate) are the same ideas with a different client, so learn one, not all.</p>
   <p><b>Learn:</b> <a href="https://github.com/pgvector/pgvector">pgvector README</a> · Anthropic's "Contextual Retrieval" post</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="8"><li><a href="https://www.youtube.com/results?search_query=AI+Engineer+RAG+in+production">AI Engineer channel: RAG in production</a>. Pick 2–3 talks from the last year.</li><li><a href="https://www.youtube.com/results?search_query=Jason+Liu+RAG">Jason Liu on RAG</a> (podcast appearances). RAG from a client-delivery point of view.</li></ol></div>
   <div class="ship"><b>Ship:</b> an HR-policy Q&amp;A bot over 10–20 fake policy documents. FastAPI backend, React chat UI with streaming, every answer cites its source, retrieval filtered by <code>tenant_id</code>.</div>
   <p><b>Done when:</b> it refuses questions the documents don't cover, never returns another tenant's document, and a non-engineer can use the UI without help.</p>
 </div>
@@ -132,6 +140,7 @@
   <h3><span class="wk">W7</span>Agents, tool use, MCP and one framework</h3>
   <p>The tool-use loop, designing tools a model uses well (clear names, narrow inputs, helpful errors), when a fixed workflow beats an agent, guardrails (read-only tools, confirm before writing, max steps), and <b>MCP</b>. Build it raw first so you understand the loop, then rebuild it in <b>LangGraph</b>: Indian startup postings name LangGraph, LangChain and LlamaIndex, and recognising them matters in interviews.</p>
   <p><b>Learn:</b> Anthropic's <a href="https://www.anthropic.com/engineering/building-effective-agents">"Building effective agents"</a> · <a href="https://modelcontextprotocol.io">modelcontextprotocol.io</a> quickstart · LangGraph quickstart</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="10"><li><a href="https://www.youtube.com/results?search_query=Barry+Zhang+How+We+Build+Effective+Agents+AI+Engineer">Barry Zhang (Anthropic): "How We Build Effective Agents"</a> (AI Engineer channel).</li><li><a href="https://www.youtube.com/results?search_query=AI+Engineer+MCP+talk">AI Engineer channel: MCP</a>. Pick 1–2 talks.</li></ol></div>
   <div class="ship"><b>Ship:</b> an "HR ops assistant" with 3–4 read-only tools over the practice database (<code>find_employee</code>, <code>list_overdue_tasks</code>, <code>headcount_by_department</code>), built three ways: raw loop, MCP server, LangGraph. README: which you'd pick for a client and why.</div>
   <p class="stretch">Stretch (only if targeting voice-AI companies like Sarvam): put the assistant behind a WhatsApp or voice channel using a provider sandbox.</p>
   <p><b>Done when:</b> it answers a question that needs two tool calls in a row, and refuses or asks before any write.</p>
@@ -141,6 +150,7 @@
   <h3><span class="wk">W8</span>Evals, observability and cost</h3>
   <p>Evals are what separate a demo from production; OpenAI's FDE posting calls this "eval-driven feedback". Learn: building an eval set (30–50 realistic cases), code checks vs LLM-as-judge, tracking scores across changes, tracing every call (input, output, latency, cost), timeouts and refusals, choosing a model on cost vs quality.</p>
   <p><b>Learn:</b> Hamel Husain, "Your AI product needs evals" · Anthropic docs: "Define success criteria" and "Create strong empirical evaluations"</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="12"><li><a href="https://www.youtube.com/results?search_query=Lenny%27s+Podcast+Hamel+Husain+Shreya+Shankar+evals">Hamel Husain and Shreya Shankar on Lenny's Podcast</a>, about AI evals.</li></ol></div>
   <div class="ship"><b>Ship:</b> an eval harness for the W6 bot. One command prints accuracy, citation rate, refusal rate and cost per question. Change one thing (chunk size, prompt, model), re-run, and write up the winner with numbers.</div>
   <p><b>Done when:</b> you can show with numbers that a change made things better or worse, and cut cost per question without losing accuracy.</p>
 </div>
@@ -152,6 +162,7 @@
   <h3><span class="wk">W9</span>Discovery, scoping, scope of work and demos</h3>
   <p>Postings ask you to "own discovery, technical scoping" and "write scopes of work and project plans for POCs". Learn: running a discovery call (past behaviour, not opinions), turning a vague ask into a scoped problem with a success metric, a scope of work (deliverables, timeline, assumptions, out of scope, acceptance criteria), a POC plan, scope-creep conversations, weekly status updates (done / next / blocked / risks), and a demo script (problem, one hero workflow, results, next step).</p>
   <p><b>Learn:</b> <i>The Mom Test</i> (Rob Fitzpatrick, about 130 pages)</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="13"><li><i>The Mom Test</i> as an audiobook (about 4–5 hrs) if you'd rather listen than read.</li><li><a href="https://www.youtube.com/results?search_query=forward+deployed+engineer">"Forward deployed engineer" talks and interviews</a>. Listen to 2–3 on what the job is really like.</li></ol></div>
   <div class="ship"><b>Ship:</b> interview one real NAVISHR user about a pain point. Write a one-page problem doc + a scope of work for a 2-week POC + a 5-minute demo script for your W6 bot, and record yourself giving it.</div>
   <p><b>Done when:</b> someone who wasn't on the call can explain the problem back to you, and your recorded demo has no dead air.</p>
 </div>
@@ -166,6 +177,7 @@
     <li><b>Concepts only, one explainer each:</b> Kubernetes, Kafka / event-driven systems, microservices. Enough to follow a client's architecture call.</li>
   </ul>
   <p><b>Learn:</b> your own <a href="../system-design/PRODUCTION-STANDARDS.md">Production Standards</a> and <a href="../system-design/AUDIT-PLAYBOOK.md">Audit Playbook</a> · Okta or Auth0 "OIDC vs SAML" explainer</p>
+  <div class="listen"><b>Listen (in order):</b><ol start="15"><li><a href="https://www.latent.space">Latent Space</a> (podcast): the newest episodes, through W12. By now you'll follow most of it, and it keeps you current for interviews.</li><li><a href="https://simonwillison.net">Simon Willison's blog</a>: 10 minutes a few times a week for model news, tested hands-on.</li></ol></div>
   <div class="ship"><b>Ship:</b> (1) audit your W6/W7 projects against your production standards and fix the top 5 issues. (2) Add OIDC login to the W6 UI (free Auth0 or Keycloak). (3) Runbook: deploy, roll back, rotate a key, what to check when it breaks. (4) <b>Starter kit:</b> pull the patterns you repeated in weeks 3–8 (FastAPI skeleton, LLM client with retries + logging, eval runner, Dockerfile, CI) into one template repo. Postings call this "codifying patterns into tools and playbooks".</div>
   <p><b>Done when:</b> you clone an unfamiliar open-source repo and explain its request flow in 30 minutes, and you can start a new project from your starter kit in 10.</p>
 </div>
