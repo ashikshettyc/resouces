@@ -15,6 +15,7 @@ This folder is a self-contained course and toolkit. It doesn't rely on any AI's 
 | `AUDIT-PLAYBOOK.md` | How to make any AI check a module properly: rules that force evidence, what to inspect per area, copy-paste prompts, and how to tell a good audit answer from a bad one. |
 | `01-trace-ids.html` | Lesson 1: how trace IDs and AsyncLocalStorage work in our backend, with animations. |
 | `03-rules-as-data.html` | Lesson 3: HR slabs as data, checking it on save, snapshotting rules onto each plan, maths in whole cents, and changing a live column without losing data. |
+| `04-several-reviewers-one-score.html` | Lesson 4: several department reviewers on one KPI. A child table, a summary kept by one function, privacy enforced in the query, a row lock against lost updates, comparing lists instead of wiping them, and an additive rollout. |
 | `audits/` | Audit results, one file per module and area, with evidence. These are the truth about the code, not the old roadmap. |
 
 ## How a feature gets built here (the proper way)

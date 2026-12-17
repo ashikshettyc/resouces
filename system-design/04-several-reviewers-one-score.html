@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lesson 4 — Several reviewers, one score: child rows, a kept summary, and who sees what</title>
+<style>
+:root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--ok:#2ecc71;--bad:#ff5c7a;--warn:#f5b942;--line:#2a3050}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1000px;margin:0 auto;padding:32px 20px 90px}
+h1{font-size:30px;margin:0 0 4px}
+h2{font-size:22px;margin:52px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+h3{font-size:17px;margin:18px 0 6px}
+p,li{color:#d4d8ee}
+.sub,.key{color:var(--mute)}
+.key{font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0;font-size:13.5px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.on{background:#24305a;border-color:var(--a)}
+.out{margin-top:10px;padding:12px 14px;border-radius:8px;background:#11152a;border-left:3px solid var(--a);min-height:48px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}.warn{color:var(--warn);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{color:var(--mute)}
+tr.hit td{background:#1d2a52}
+.mono{font-family:Consolas,monospace;font-size:13px}
+details{background:#141830;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0}
+summary{cursor:pointer;font-weight:600}
+input[type=number]{background:#11152a;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:4px 8px;width:80px}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:700}
+.tag.g{background:#173d2a;color:var(--ok)}.tag.y{background:#3d3317;color:var(--warn)}.tag.r{background:#3d1722;color:var(--bad)}
+.lane{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;font-size:13.5px}
+.lane div{padding:6px 8px;border-radius:6px;background:#11152a}
+.lane .h{background:none;color:var(--mute);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 4: several reviewers, one score</h1>
+<div class="sub">From the "several department reviewers" feature in PACE (14 Dec 2026). Until now, one KPI could have one reviewer from another department. Now Hemanth can ask both Naresh (Creative &amp; Branding) and Rajeshwari (Admin) to score Ashik's "Design hand-offs on time" KPI. He either splits the weight equally or types a share for each person. Each reviewer sees only their own score box. The system takes the share-weighted average. Hemanth and HR can see who still hasn't scored.</div>
+
+<div class="card">
+<b>The analogy: a board exam paper marked by two examiners.</b> Each examiner gets the answer sheet and a blank mark box. Neither knows who the other examiner is or what they gave. The exam office has a ledger with one line per examiner. When both lines are filled, it writes the final mark on the cover sheet. The student only ever sees the cover sheet.
+<ul style="margin:8px 0 0">
+<li><b>The ledger lines</b> = the new table <span class="mono">pace_kpi_feedback_reviewers</span>, one row per reviewer.</li>
+<li><b>The cover sheet</b> = the summary fields on the KPI row, which the rest of PACE already reads.</li>
+<li><b>The exam office</b> = one function, <span class="mono">syncFeedbackSummary</span>. It is the only thing that writes the cover sheet.</li>
+</ul>
+</div>
+
+<!-- ============ 1 ============ -->
+<h2>1. One-to-many: move the reviewer into its own table</h2>
+<p><b>Before:</b> the KPI row had one column, <i>external reviewer</i>, plus one rating, one comment and one "rated at" time. That shape can only hold one person. You could add columns like reviewer_2 and rating_2, but then the limit is baked into the table, every query has to check five sets of columns, and "who hasn't scored?" turns into a long OR.</p>
+<p><b>After:</b> the textbook fix for "one thing has many of something" is a <b>child table</b>. Each reviewer gets a row holding their own share, score, comment, time and change request. "Who hasn't scored?" becomes a single condition: <i>rows where rated_at is empty</i>.</p>
+
+<div class="card">
+<b>Try it.</b> Pick how many reviewers, then how the weight is split. Equal splits are worked out in whole hundredths, and the leftover hundredth goes to the first person, so the shares always add up to exactly 100.
+<div style="margin:8px 0">
+Reviewers: <span id="nBtns"></span><br>
+Split: <button class="btn ghost on" id="mEq" onclick="setMode('EQUAL')">Split equally</button><button class="btn ghost" id="mCu" onclick="setMode('CUSTOM')">Type each share</button>
+</div>
+<table id="shareTable"></table>
+<div class="out" id="shareOut"></div>
+</div>
+
+<details><summary>Why 33.34 + 33.33 + 33.33, and not 33.33 three times?</summary>
+<p>100 ÷ 3 = 33.333… If you round each share on its own, you get 33.33 × 3 = 99.99. That one missing hundredth means the average is weighted out of 99.99, and a check like "the shares total 100" fails on data the system itself made. So we work in hundredths (10,000 ÷ 3 = 3,333 remainder 1), give everyone 3,333, and hand the 1 left over to the first person. It's the same trick as in Lesson 3 (maths in whole cents), and it's how a bill gets split among friends without losing a paisa.</p>
+</details>
+
+<p class="key"><b>Interview line:</b> "As soon as a 'one' becomes 'many', I give it its own table with a foreign key and a unique (parent, person) index. Numbered columns like reviewer_1 and reviewer_2 bake the limit into the schema. They also make 'who is missing' a long OR instead of one condition."</p>
+
+<!-- ============ 2 ============ -->
+<h2>2. Keep a summary on the parent, so nothing else has to change</h2>
+<p>About a dozen places already read the KPI row's reviewer fields: the publish check ("department feedback still missing"), the score maths, exports, reports, the sidebar counts and the SQL readiness checks. Rewriting all of them to read a new table would be a big, risky change on a live system.</p>
+<p>So the KPI row keeps its old fields, and they now hold a <b>summary</b> of the child rows:</p>
+<table>
+<tr><th>Old field on the KPI row</th><th>What it means now</th></tr>
+<tr><td>external reviewer</td><td>The first reviewer. Its only job now is to mean "this KPI has department feedback".</td></tr>
+<tr><td>department rating</td><td>The share-weighted average of the scores given so far.</td></tr>
+<tr><td>rated at</td><td>Filled in <b>only when every reviewer has scored</b>. So the publish check, which looks for an empty "rated at", still blocks correctly without any change.</td></tr>
+<tr><td>change request</td><td>An open or approved change request if any reviewer has one.</td></tr>
+</table>
+<p>This is called a <b>denormalised read model</b>: the child rows are the truth, and the summary is a copy shaped for the readers. The cost is that it must never drift from the truth. That's why every path that changes a reviewer row calls one function, <span class="mono">syncFeedbackSummary</span>, which recalculates the summary from all the rows inside the same transaction. It never adds to the old value.</p>
+
+<div class="card">
+<b>Try it.</b> Ashik's KPI is reviewed by Naresh (60%) and Rajeshwari (40%). Press the buttons in any order and watch the rows (the truth) and the cover sheet (the summary).
+<div style="margin:8px 0">
+<button class="btn ghost" onclick="act('n')">Naresh scores 80</button>
+<button class="btn ghost" onclick="act('r')">Rajeshwari scores 70</button>
+<button class="btn ghost" onclick="act('x')">HR removes Rajeshwari</button>
+<button class="btn ghost" id="reqBtn" onclick="act('req')">Feedback: required</button>
+<button class="btn ghost" onclick="act('reset')">Start again</button>
+</div>
+<div class="grid2">
+<div><h3>Reviewer rows (truth)</h3><table id="rowsT"></table></div>
+<div><h3>KPI row summary (cover sheet)</h3><table id="sumT"></table></div>
+</div>
+<div class="out" id="simOut"></div>
+</div>
+
+<details><summary>Required vs optional: why the maths differs</summary>
+<p><b>Required</b> feedback blocks publishing until everyone has scored, so the final average always uses every share. If someone never answers, HR removes them and the plan is released.</p>
+<p><b>Optional</b> feedback never blocks. The average uses only the people who scored, with their shares scaled back up to 100. If Naresh (60%) scored 80 and Rajeshwari never answered, the department score is 80, not 80 × 0.6 = 48. Counting a missing score as zero would punish Ashik for Rajeshwari's silence.</p>
+</details>
+
+<p class="key"><b>Interview line:</b> "I kept the old columns as a summary so the dozen readers didn't change, and gave writes a single path that recalculates it from the child rows inside the same transaction. The child rows are the truth, and the summary is a projection. The risk is drift, so there's exactly one writer."</p>
+
+<!-- ============ 3 ============ -->
+<h2>3. Who sees what: filter on the server, not on the screen</h2>
+<p>The rule: each reviewer must not know that others were asked. The tempting way is to send the full list and hide the other names in React. That leaks anyway: anyone can open the browser's Network tab and read the response. <b>Anything the browser receives, the user can see.</b> So the API leaves the data out before it is sent.</p>
+
+<div class="card">
+<b>Try it.</b> Pick who is asking. This is roughly what the API sends back for Ashik's KPI.
+<div style="margin:8px 0" id="whoBtns"></div>
+<div class="out mono" id="whoOut" style="white-space:pre-wrap">Pick a person.</div>
+</div>
+
+<p>Two smaller leaks we closed as well:</p>
+<ul>
+<li><b>The combined score.</b> After Naresh scores, the response used to include the KPI's new department score. If it differs from what he typed, he can tell that someone else scored too. So a reviewer on a shared KPI gets <i>no</i> combined score back, only his own.</li>
+<li><b>Counts and attachments.</b> Attachment counts and files are keyed per reviewer. A total like "3 files" when Naresh uploaded one would give the game away.</li>
+</ul>
+
+<p class="key"><b>Interview line:</b> "Authorisation is done in the query, not the UI. The reviewer's queue selects only rows where reviewer = me. I also check side channels such as totals, counts and recalculated values, because they leak just as well as names do."</p>
+
+<!-- ============ 4 ============ -->
+<h2>4. Two people press Submit at the same second</h2>
+<p>Naresh and Rajeshwari both score at 10:00:00. Each save does three things: write my row, read all rows, write the summary. Without care, this is the classic <b>lost update</b>:</p>
+
+<div class="card">
+<button class="btn ghost" onclick="race(false)">Play it without a lock</button>
+<button class="btn ghost" onclick="race(true)">Play it with the plan row locked</button>
+<div class="lane" style="margin-top:10px" id="raceLane"></div>
+<div class="out" id="raceOut"></div>
+</div>
+
+<p>Our score save first locks the plan row (<span class="mono">SELECT … FOR UPDATE</span>, which TypeORM calls <i>pessimistic_write</i>). The second save waits a few milliseconds until the first one commits, then reads both rows. Manager scoring already used the same lock, so all score writes on one plan line up one after another. It's cheap here because only two to five people ever write to the same plan.</p>
+
+<p class="key"><b>Interview line:</b> "Read-modify-write on shared state needs either a lock or a version check. Contention on one plan is tiny, so a short row lock is the simplest correct answer. On a hot row with thousands of writers, I'd use optimistic versioning or a queue instead."</p>
+
+<!-- ============ 5 ============ -->
+<h2>5. Editing the list: compare, don't wipe and rewrite</h2>
+<p>Hemanth opens the reviewer box again and changes it. The lazy way is to delete every row and insert the new list. That throws away Naresh's score just because Hemanth changed his share from 60 to 50, and it notifies everyone again. So the save compares the old list with the new one:</p>
+<table>
+<tr><th>Person</th><th>Before</th><th>After</th><th>What happens</th></tr>
+<tr><td>Naresh</td><td>60%, scored 80</td><td>50%</td><td><span class="tag g">kept</span> score stays, share updated, no notice</td></tr>
+<tr><td>Rajeshwari</td><td>40%, not scored</td><td>removed</td><td><span class="tag r">removed</span> row deleted, files hidden, the removal goes in the activity log</td></tr>
+<tr><td>Varshita</td><td>none</td><td>50%</td><td><span class="tag y">added</span> new row, only she gets a notice</td></tr>
+</table>
+<p>The same idea runs in React's list rendering and in Kubernetes: compare the current state with the desired state and apply only the difference. In an interview, call it <b>reconciliation</b>.</p>
+
+<!-- ============ 6 ============ -->
+<h2>6. Shipping it to a live system without breaking anyone</h2>
+<ol>
+<li><b>Additive migration only.</b> A new table and one new nullable column. Nothing is renamed or dropped, so the old code still works against the new database.</li>
+<li><b>Backfill in the same migration.</b> Every KPI that already has a reviewer gets one row with share 100%, carrying over the existing score, comment and change request. From day one, "the truth is in the child rows" is actually true.</li>
+<li><b>The old request still works.</b> The backend accepts both the new body (a list of reviewers plus a split mode) and the old one (a single reviewer). Drafts saved in the browser before the change are read the old way too.</li>
+<li><b>Backend first, then frontend.</b> The new backend understands both bodies. An old backend would reject the new body. So the order is backend, then frontend. The reverse would break the reviewer box for a few minutes.</li>
+</ol>
+<p class="key"><b>Interview line:</b> "Expand, migrate, contract. Add the new shape next to the old one, backfill it, move writers over, keep readers working, and only remove the old shape once nothing uses it. Deploy the side that accepts both formats first."</p>
+
+<!-- ============ gaps ============ -->
+<h2>Honest gaps</h2>
+<table>
+<tr><th>Gap</th><th>Why it's acceptable now</th><th>What a bigger company would do</th></tr>
+<tr><td>Only app code keeps the summary in step with the rows. Nothing in the database enforces it.</td><td>There is one writer function, and every path calls it. Tests cover each path.</td><td>A database trigger, or a nightly check that recalculates and alerts on any difference.</td></tr>
+<tr><td>Optional feedback: if four of five never answer, one person decides the department score.</td><td>Optional means "nice to have". The manager can mark it required.</td><td>A minimum number of answers before a score counts, as peer review at large companies often requires.</td></tr>
+<tr><td>The limit of 5 reviewers is fixed in code, not a Setting.</td><td>Nobody has asked for more. A limit stops someone adding the whole company.</td><td>A per-company setting with a hard ceiling.</td></tr>
+<tr><td>A removed reviewer's score lives only in the activity log. There's no one-click restore.</td><td>Removing someone is deliberate, and it's rare.</td><td>Soft-delete the row, so "undo" brings it back as it was.</td></tr>
+<tr><td>Manager and HR see every reviewer's score and name.</td><td>By design: they need to chase people and check fairness.</td><td>Same, but each view of someone else's score is logged for audit.</td></tr>
+</table>
+
+<!-- ============ big company ============ -->
+<h2>How big companies do the same thing</h2>
+<p>Peer feedback in large performance systems has the same core: one record per reviewer, combined into one number. At their scale they add:</p>
+<ul>
+<li><b>Events instead of in-place updates.</b> "Naresh scored 80" is stored as an event. The combined score is a projection rebuilt from events, so any past state can be replayed.</li>
+<li><b>An outbox for notices.</b> The "you've been asked to review" message is written in the same transaction as the row and sent by a worker. A crash can't save the row and lose the notice.</li>
+<li><b>Calibration on top.</b> Raw averages are adjusted for harsh and lenient reviewers before anyone sees them. In PACE, that's the later HR calibration step.</li>
+</ul>
+
+<!-- ============ 30s ============ -->
+<h2>The 30-second answer</h2>
+<div class="card">"A KPI went from one external reviewer to up to five, each with a weight. I moved reviewers into a child table, one row per person with their own share, score and change request, with a unique index on KPI plus person. Equal splits are done in hundredths so they always total 100. A dozen readers already used the old columns, so I kept those as a summary that one function recalculates from the rows inside the same transaction, under a row lock on the plan to avoid lost updates. Privacy is enforced in the queries: a reviewer only ever receives their own row, and no combined score that could reveal the others. It shipped as an additive migration with a backfill, and the API accepts both the old and new request bodies, deployed backend first."</div>
+
+<!-- ============ follow-ups ============ -->
+<h2>Follow-up questions</h2>
+<details><summary>Why not store only the average on the KPI and skip the child table?</summary><p>You'd lose who scored what. Then you can't show "Rajeshwari hasn't given yet", can't remind only the people who owe a score, can't handle a change request from one person, and can't recalculate when someone is removed. An average is a lossy summary, and you can't get the inputs back from it.</p></details>
+<details><summary>Why a unique index on (KPI, reviewer)?</summary><p>So the same person can't be added twice, even if two saves race. The code checks for duplicates too, but the index is the guarantee: the database refuses the second row whatever the code does.</p></details>
+<details><summary>How do the reminders know whom to chase?</summary><p>They read the reviewer rows with no "rated at" yet. Before this change they read the single reviewer on the KPI. Now Naresh stops getting reminders the moment he scores, while Rajeshwari keeps getting them.</p></details>
+<details><summary>A reviewer asks to change their score after submitting. How does that work with several people?</summary><p>The change request lives on that reviewer's row. Hemanth approves or rejects that one person's request. The other reviewers' scores are untouched. The summary shows "change request approved" if any one reviewer has an approved request, so the old publish check still waits for it.</p></details>
+<details><summary>What if the shares were 70/30 and both scored? Show the maths.</summary><p>Naresh 80 at 70% and Rajeshwari 60 at 30%: 80 × 0.7 + 60 × 0.3 = 56 + 18 = <b>74</b>.</p></details>
+
+<!-- ============ check ============ -->
+<h2>Check yourself</h2>
+<div class="card" id="quiz"></div>
+
+</div>
+<script>
+/* ---------- 1: shares ---------- */
+const NAMES=['Naresh','Rajeshwari','Varshita','Bipasha','Amogha'];
+let n=3, mode='EQUAL', custom=[50,30,20,0,0];
+function equalShares(k){const base=Math.floor(10000/k),left=10000-base*k;return Array.from({length:k},(_,i)=>(base+(i<left?1:0))/100);}
+function nBtns(){document.getElementById('nBtns').innerHTML=[1,2,3,4,5,6].map(k=>`<button class="btn ghost ${k===n?'on':''}" onclick="setN(${k})">${k}</button>`).join('');}
+function setN(k){n=k;nBtns();renderShares();}
+function setMode(m){mode=m;document.getElementById('mEq').classList.toggle('on',m==='EQUAL');document.getElementById('mCu').classList.toggle('on',m==='CUSTOM');renderShares();}
+function renderShares(){
+  const t=document.getElementById('shareTable'),o=document.getElementById('shareOut');
+  if(n>5){t.innerHTML='';o.innerHTML='<span class="bad">Refused (400):</span> at most 5 reviewers per KPI.';return;}
+  const sh=mode==='EQUAL'?equalShares(n):custom.slice(0,n);
+  t.innerHTML='<tr><th>Reviewer</th><th>Share</th></tr>'+sh.map((s,i)=>`<tr><td>${NAMES[i]}</td><td>${mode==='EQUAL'?s.toFixed(2)+'%':`<input type="number" value="${s}" oninput="custom[${i}]=Number(this.value);check()">%`}</td></tr>`).join('');
+  check();
+}
+function check(){
+  const o=document.getElementById('shareOut');
+  const sh=mode==='EQUAL'?equalShares(n):custom.slice(0,n);
+  const total=Math.round(sh.reduce((a,b)=>a+b,0)*100)/100;
+  if(mode==='CUSTOM'&&sh.some(s=>!(s>0)))return o.innerHTML='<span class="bad">Refused (400):</span> every share must be more than 0.';
+  if(Math.abs(total-100)>0.001)return o.innerHTML=`<span class="bad">Refused (400):</span> the shares add up to ${total}%. They must add up to 100%.`;
+  o.innerHTML=`<span class="ok">Accepted.</span> Total ${total.toFixed(2)}%. Saved as ${n} reviewer row${n>1?'s':''}, one per person.`;
+}
+nBtns();renderShares();
+
+/* ---------- 2: scoring sim ---------- */
+let S;
+function reset(){S={required:true,rows:[{who:'Naresh',share:60,score:null},{who:'Rajeshwari',share:40,score:null}],msg:'Both rows are empty. The cover sheet says: has feedback, no score, not complete.'};}
+function summary(){
+  const given=S.rows.filter(r=>r.score!==null);
+  const tot=given.reduce((a,r)=>a+r.share,0);
+  const rating=given.length?Math.round(given.reduce((a,r)=>a+r.score*r.share,0)/tot*100)/100:null;
+  const all=S.rows.length>0&&given.length===S.rows.length;
+  return {has:S.rows.length>0,rating,all,given:given.length};
+}
+function act(k){
+  if(k==='reset')reset();
+  if(k==='n'){const r=S.rows.find(r=>r.who==='Naresh');if(!r)S.msg='Naresh is not a reviewer.';else if(r.score!==null)S.msg='<span class="bad">409:</span> Naresh already scored. To change it, he raises a change request.';else{r.score=80;S.msg='Naresh saves his own row. Then the summary is recalculated from <i>all</i> rows. Naresh gets back only his own 80, no combined score.';}}
+  if(k==='r'){const r=S.rows.find(r=>r.who==='Rajeshwari');if(!r)S.msg='Rajeshwari was removed, so she has nothing to score.';else if(r.score!==null)S.msg='<span class="bad">409:</span> Rajeshwari already scored.';else{r.score=70;S.msg='Rajeshwari saves her row. The summary is recalculated again.';}}
+  if(k==='x'){const had=S.rows.find(r=>r.who==='Rajeshwari');S.rows=S.rows.filter(r=>r.who!=='Rajeshwari');S.rows.forEach(r=>r.share=100);S.msg=had?`Rajeshwari's row is deleted${had.score!==null?' (her '+had.score+' stays in the activity log)':''}. Naresh is now 100%, and his score is kept.`:'Already removed.';}
+  if(k==='req'){S.required=!S.required;S.msg=S.required?'Required: publishing waits for every reviewer.':'Optional: publishing never waits, and the average uses only those who scored.';}
+  document.getElementById('reqBtn').textContent='Feedback: '+(S.required?'required':'optional');
+  draw();
+}
+function draw(){
+  document.getElementById('rowsT').innerHTML='<tr><th>Reviewer</th><th>Share</th><th>Score</th></tr>'+(S.rows.map(r=>`<tr><td>${r.who}</td><td>${r.share}%</td><td>${r.score===null?'<span class="tag y">Not given yet</span>':'<span class="tag g">'+r.score+'</span>'}</td></tr>`).join('')||'<tr><td colspan=3>none</td></tr>');
+  const s=summary();
+  const blocked=S.required&&s.has&&!s.all;
+  document.getElementById('sumT').innerHTML=`<tr><td>has feedback</td><td>${s.has?'yes':'no'}</td></tr><tr><td>department rating</td><td>${s.rating??'empty'}</td></tr><tr><td>rated at</td><td>${s.all?'<span class="ok">filled</span>':'empty'}</td></tr><tr><td>given</td><td>${s.given} of ${S.rows.length}</td></tr><tr class="hit"><td>publish</td><td>${blocked?'<span class="bad">blocked: '+S.rows.find(r=>r.score===null).who+' still owes feedback</span>':'<span class="ok">not blocked by feedback</span>'}</td></tr>`;
+  document.getElementById('simOut').innerHTML=S.msg;
+}
+reset();draw();
+
+/* ---------- 3: who sees what ---------- */
+const VIEWS={
+ 'Naresh (reviewer)':'Queue: 1 row\n  Ashik · Design hand-offs on time\n  Your score: not given yet\n\n(Rajeshwari, the shares and the combined score are not in the response at all.)',
+ 'Rajeshwari (reviewer)':'Queue: 1 row\n  Ashik · Design hand-offs on time\n  Your score: not given yet\n\n(No mention of Naresh.)',
+ 'Hemanth (manager)':'Department score · 1 of 2 given\n  Naresh · Creative & Branding · 60%   Given · 80%\n  Rajeshwari · Admin · 40%             Not given yet',
+ 'HR':'Same list as Hemanth, plus the HR queue shows one line per reviewer:\n  Ashik · Design hand-offs · Reviewer: Naresh      given\n  Ashik · Design hand-offs · Reviewer: Rajeshwari  not given\nHR can remove Rajeshwari to release the plan.',
+ 'Ashik before publish':'2 reviewers from other departments\n(no names, no scores, reviewers: null)',
+ 'Ashik after publish':'Department score: 76\n(the combined number only; still no names)'
+};
+document.getElementById('whoBtns').innerHTML=Object.keys(VIEWS).map(k=>`<button class="btn ghost" onclick="who(this,'${k}')">${k}</button>`).join('');
+function who(b,k){document.querySelectorAll('#whoBtns .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.getElementById('whoOut').textContent=VIEWS[k];}
+
+/* ---------- 4: race ---------- */
+function race(lock){
+  const L=document.getElementById('raceLane'),O=document.getElementById('raceOut');
+  const steps=lock?[
+   ['10:00:00.000','lock plan ✔','lock plan… waiting'],
+   ['.010','write my row: 80',''],
+   ['.020','read rows: 80, empty',''],
+   ['.030','summary = 80, commit, unlock',''],
+   ['.031','','lock plan ✔'],
+   ['.040','','write my row: 70'],
+   ['.050','','read rows: 80, 70'],
+   ['.060','','summary = 76, complete ✔']
+  ]:[
+   ['10:00:00.000','write my row: 80','write my row: 70'],
+   ['.010','read rows: 80, empty','read rows: empty, 70'],
+   ['.020','summary = 80','summary = 70'],
+   ['.030','commit','commit (overwrites)']
+  ];
+  L.innerHTML='<div class="h">time</div><div class="h">Naresh</div><div class="h">Rajeshwari</div>';O.innerHTML='';
+  steps.forEach((s,i)=>setTimeout(()=>{L.innerHTML+=s.map(c=>`<div>${c||'&nbsp;'}</div>`).join('');if(i===steps.length-1)O.innerHTML=lock?'<span class="ok">Correct.</span> Both scores are in the summary: 80 × 60% + 70 × 40% = 76, marked complete.':'<span class="bad">Lost update.</span> Each save read the rows before the other committed. The summary says 70 and "not complete", even though both people scored. The publish check now blocks for ever.';},i*450));
+}
+
+/* ---------- quiz ---------- */
+const Q=[
+ ['Three reviewers, equal split. What does each get?','33.34, 33.33 and 33.33. Work in hundredths so the total is exactly 100.'],
+ ['Optional feedback. Naresh (60%) gave 90, and Rajeshwari (40%) never answered. What is the department score?','90. Optional averages only those who scored, with their shares scaled back to 100.'],
+ ['Why does the reviewer get no combined score back after saving?','If it differed from what they typed, they would know someone else had scored. That leaks the other reviewers.'],
+ ['Hemanth changes Naresh from 60% to 50%. What happens to Naresh\'s 80?','It is kept. Only the share changes. The save compares lists instead of wiping them.'],
+ ['Which deploys first, backend or frontend? Why?','Backend. It accepts both the old and new request bodies. An old backend would reject the new frontend\'s body.'],
+ ['What stops a lost update when two reviewers save at once?','A row lock on the plan (SELECT … FOR UPDATE) for the whole save, so the second save reads the first one\'s row.']
+];
+document.getElementById('quiz').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+</script>
+</body>
+</html>

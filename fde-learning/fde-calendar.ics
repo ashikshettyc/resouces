@@ -1,0 +1,4006 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//fde-plan//EN
+CALSCALE:GREGORIAN
+X-WR-CALNAME:FDE plan
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VTIMEZONE
+TZID:Asia/Kolkata
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0530
+TZOFFSETTO:+0530
+TZNAME:IST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fde-20261218-0@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261218T140000
+DTEND;TZID=Asia/Kolkata:20261218T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261218-1@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261218T160000
+DTEND;TZID=Asia/Kolkata:20261218T180000
+SUMMARY:📘 W1 · Check Day 2 (JOINs) with Claude\, redo anything wrong
+DESCRIPTION:Check Day 2 (JOINs) with Claude\, redo anything wrong\n\nWork o
+ n track this week? If yes: open today's page and do task 1 first. If not: 
+ skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan:
+  fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Check Day 2 (JOINs) with Claude\, redo anything wron
+ g
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Check Day 2 (JOINs) with Claude\, redo anything wron
+ g
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261219-2@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261220-3@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261220T150000
+DTEND;TZID=Asia/Kolkata:20261220T173000
+SUMMARY:🛠 W1 project · Ship w1-client-report.sql: queries 1-5 (single t
+ able + JOINs)\, each with its business question
+DESCRIPTION:Ship w1-client-report.sql: queries 1-5 (single table + JOINs)\,
+  each with its business question\n\nSomething that runs\, saved in Git\, w
+ ith a README.\nWorking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W1 project · Ship w1-client-report.sql: queries 1-5 (sing
+ le table + JOINs)\, each with its business question
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W1 project · Ship w1-client-report.sql: queries 1-5 (sing
+ le table + JOINs)\, each with its business question
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261221-4@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261221T091500
+DTEND;TZID=Asia/Kolkata:20261221T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261221-5@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261221T134000
+DTEND;TZID=Asia/Kolkata:20261221T135500
+SUMMARY:💬 Message FDE friend: 4 questions
+DESCRIPTION:1. What does a normal week look like?\n2. What do the interview
+ s test? Is there a coding round?\n3. What should I build in the first mont
+ h\, and how many hours a week?\n4. Are you offering a referral\, mentoring
+ \, or both?
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:💬 Message FDE friend: 4 questions
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261221-6@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261221T140000
+DTEND;TZID=Asia/Kolkata:20261221T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261221-7@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261221T160000
+DTEND;TZID=Asia/Kolkata:20261221T180000
+SUMMARY:📘 W1 · Day 3a: GROUP BY + HAVING
+DESCRIPTION:Day 3a: GROUP BY + HAVING\n\nWork on track this week? If yes: o
+ pen today's page and do task 1 first. If not: skip it\, no guilt.\nNo page
+  yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 3a: GROUP BY + HAVING
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 3a: GROUP BY + HAVING
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261222-8@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261222T160000
+DTEND;TZID=Asia/Kolkata:20261222T180000
+SUMMARY:📘 W1 · Day 3b: NULLs + CASE
+DESCRIPTION:Day 3b: NULLs + CASE\n\nWork on track this week? If yes: open t
+ oday's page and do task 1 first. If not: skip it\, no guilt.\nNo page yet?
+  Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 3b: NULLs + CASE
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 3b: NULLs + CASE
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261223-9@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261223T140000
+DTEND;TZID=Asia/Kolkata:20261223T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261223-10@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261223T160000
+DTEND;TZID=Asia/Kolkata:20261223T180000
+SUMMARY:📘 W1 · Day 4a: CTEs
+DESCRIPTION:Day 4a: CTEs\n\nWork on track this week? If yes: open today's p
+ age and do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Cla
+ ude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 4a: CTEs
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 4a: CTEs
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261224-11@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261224T160000
+DTEND;TZID=Asia/Kolkata:20261224T180000
+SUMMARY:📘 W1 · Day 4b: window functions (rank\, running total\, latest 
+ row per group\, % of total)
+DESCRIPTION:Day 4b: window functions (rank\, running total\, latest row per
+  group\, % of total)\n\nWork on track this week? If yes: open today's page
+  and do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude
+ : "write today's page".\nPlan: fde-learning/00-plan.html\n\nLast weekday o
+ f W1: also redo anything shaky without notes\, write 3 lines in field-note
+ s.md.\nDone when: write "latest row per group" and "% of total" without lo
+ oking anything up
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 4b: window functions (rank\, running total\, lat
+ est row per group\, % of total)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W1 · Day 4b: window functions (rank\, running total\, lat
+ est row per group\, % of total)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261226-12@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261226T160000
+DTEND;TZID=Asia/Kolkata:20261226T180000
+SUMMARY:🛠 W1 project · Ship w1-client-report.sql: queries 6-10 (GROUP B
+ Y\, windows) + review + done-when check
+DESCRIPTION:Ship w1-client-report.sql: queries 6-10 (GROUP BY\, windows) + 
+ review + done-when check\n\nSomething that runs\, saved in Git\, with a RE
+ ADME.\nWorking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W1 project · Ship w1-client-report.sql: queries 6-10 (GRO
+ UP BY\, windows) + review + done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W1 project · Ship w1-client-report.sql: queries 6-10 (GRO
+ UP BY\, windows) + review + done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261227-13@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20261227
+DTEND;VALUE=DATE:20261228
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261228-14@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261228T091500
+DTEND;TZID=Asia/Kolkata:20261228T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261228-15@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261228T140000
+DTEND;TZID=Asia/Kolkata:20261228T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261228-16@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261228T160000
+DTEND;TZID=Asia/Kolkata:20261228T180000
+SUMMARY:📘 W2 · Python setup: venv\, scripts\, functions\, lists and dic
+ ts
+DESCRIPTION:Python setup: venv\, scripts\, functions\, lists and dicts\n\nW
+ ork on track this week? If yes: open today's page and do task 1 first. If 
+ not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\n
+ Plan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Python setup: venv\, scripts\, functions\, lists and
+  dicts
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Python setup: venv\, scripts\, functions\, lists and
+  dicts
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261229-17@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261229T160000
+DTEND;TZID=Asia/Kolkata:20261229T180000
+SUMMARY:📘 W2 · Files: read and write CSV\, JSON\, Excel\; handle errors
+DESCRIPTION:Files: read and write CSV\, JSON\, Excel\; handle errors\n\nWor
+ k on track this week? If yes: open today's page and do task 1 first. If no
+ t: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPl
+ an: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Files: read and write CSV\, JSON\, Excel\; handle er
+ rors
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Files: read and write CSV\, JSON\, Excel\; handle er
+ rors
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261230-18@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261230T140000
+DTEND;TZID=Asia/Kolkata:20261230T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261230-19@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261230T160000
+DTEND;TZID=Asia/Kolkata:20261230T180000
+SUMMARY:📘 W2 · requests: call a public API\, handle errors\, save the J
+ SON
+DESCRIPTION:requests: call a public API\, handle errors\, save the JSON\n\n
+ Work on track this week? If yes: open today's page and do task 1 first. If
+  not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\
+ nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · requests: call a public API\, handle errors\, save t
+ he JSON
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · requests: call a public API\, handle errors\, save t
+ he JSON
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20261231-20@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20261231T160000
+DTEND;TZID=Asia/Kolkata:20261231T180000
+SUMMARY:📘 W2 · pandas: load\, inspect\, clean (types\, blanks\, spaces\
+ , dates)
+DESCRIPTION:pandas: load\, inspect\, clean (types\, blanks\, spaces\, dates
+ )\n\nWork on track this week? If yes: open today's page and do task 1 firs
+ t. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's pa
+ ge".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pandas: load\, inspect\, clean (types\, blanks\, spa
+ ces\, dates)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pandas: load\, inspect\, clean (types\, blanks\, spa
+ ces\, dates)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270102-21@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270103-22@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270103T150000
+DTEND;TZID=Asia/Kolkata:20270103T173000
+SUMMARY:🛠 W2 project · Ship import_employees.py part 1: make a messy CS
+ V\, write the cleaning functions
+DESCRIPTION:Ship import_employees.py part 1: make a messy CSV\, write the c
+ leaning functions\n\nSomething that runs\, saved in Git\, with a README.\n
+ Working Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W2 project · Ship import_employees.py part 1: make a mess
+ y CSV\, write the cleaning functions
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W2 project · Ship import_employees.py part 1: make a mess
+ y CSV\, write the cleaning functions
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270104-23@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270104T091500
+DTEND;TZID=Asia/Kolkata:20270104T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270104-24@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270104T140000
+DTEND;TZID=Asia/Kolkata:20270104T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270104-25@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270104T160000
+DTEND;TZID=Asia/Kolkata:20270104T180000
+SUMMARY:📘 W2 · pandas: duplicates\, merge\, groupby\, export
+DESCRIPTION:pandas: duplicates\, merge\, groupby\, export\n\nWork on track 
+ this week? If yes: open today's page and do task 1 first. If not: skip it\
+ , no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-lea
+ rning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pandas: duplicates\, merge\, groupby\, export
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pandas: duplicates\, merge\, groupby\, export
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270105-26@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270105T160000
+DTEND;TZID=Asia/Kolkata:20270105T180000
+SUMMARY:📘 W2 · Load pandas data into a database + 2 matplotlib charts
+DESCRIPTION:Load pandas data into a database + 2 matplotlib charts\n\nWork 
+ on track this week? If yes: open today's page and do task 1 first. If not:
+  skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan
+ : fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Load pandas data into a database + 2 matplotlib char
+ ts
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Load pandas data into a database + 2 matplotlib char
+ ts
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270106-27@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270106T140000
+DTEND;TZID=Asia/Kolkata:20270106T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270106-28@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270106T160000
+DTEND;TZID=Asia/Kolkata:20270106T180000
+SUMMARY:📘 W2 · pytest: first tests\, fixtures\, parametrize
+DESCRIPTION:pytest: first tests\, fixtures\, parametrize\n\nWork on track t
+ his week? If yes: open today's page and do task 1 first. If not: skip it\,
+  no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-lear
+ ning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pytest: first tests\, fixtures\, parametrize
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pytest: first tests\, fixtures\, parametrize
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270107-29@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270107T160000
+DTEND;TZID=Asia/Kolkata:20270107T180000
+SUMMARY:📘 W2 · pytest on cleaning functions\; break one on purpose and 
+ watch the test catch it
+DESCRIPTION:pytest on cleaning functions\; break one on purpose and watch t
+ he test catch it\n\nWork on track this week? If yes: open today's page and
+  do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "w
+ rite today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pytest on cleaning functions\; break one on purpose 
+ and watch the test catch it
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · pytest on cleaning functions\; break one on purpose 
+ and watch the test catch it
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270108-30@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270108T140000
+DTEND;TZID=Asia/Kolkata:20270108T143000
+SUMMARY:🧩 DSA 30 min · linked lists
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Reverse Linked List\, Merge Two Sorted Lists\, Linked List Cycl
+ e\, Middle of the List
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · linked lists
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270108-31@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270108T160000
+DTEND;TZID=Asia/Kolkata:20270108T180000
+SUMMARY:📘 W2 · Review + done-when check + ONE-MONTH CHECKPOINT: commit 
+ to the switch or not? (use your FDE friend's answers)
+DESCRIPTION:Review + done-when check + ONE-MONTH CHECKPOINT: commit to the 
+ switch or not? (use your FDE friend's answers)\n\nWork on track this week?
+  If yes: open today's page and do task 1 first. If not: skip it\, no guilt
+ .\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-p
+ lan.html\n\nLast weekday of W2: also redo anything shaky without notes\, w
+ rite 3 lines in field-notes.md.\nDone when: an unfamiliar CSV becomes a cl
+ ean table in under 45 min\, and your tests catch a bug you add on purpose
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Review + done-when check + ONE-MONTH CHECKPOINT: com
+ mit to the switch or not? (use your FDE friend's answers)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W2 · Review + done-when check + ONE-MONTH CHECKPOINT: com
+ mit to the switch or not? (use your FDE friend's answers)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270109-32@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270109T160000
+DTEND;TZID=Asia/Kolkata:20270109T180000
+SUMMARY:🛠 W2 project · Ship import_employees.py part 2: rejects report\
+ , 2-chart summary\, 5 pytest tests\, README
+DESCRIPTION:Ship import_employees.py part 2: rejects report\, 2-chart summa
+ ry\, 5 pytest tests\, README\n\nSomething that runs\, saved in Git\, with 
+ a README.\nWorking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W2 project · Ship import_employees.py part 2: rejects rep
+ ort\, 2-chart summary\, 5 pytest tests\, README
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W2 project · Ship import_employees.py part 2: rejects rep
+ ort\, 2-chart summary\, 5 pytest tests\, README
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270110-33@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270111-34@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270111T091500
+DTEND;TZID=Asia/Kolkata:20270111T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270111-35@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270111T140000
+DTEND;TZID=Asia/Kolkata:20270111T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270111-36@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270111T160000
+DTEND;TZID=Asia/Kolkata:20270111T180000
+SUMMARY:📘 W3 · REST in practice (status codes\, curl) + API keys vs OAu
+ th2 (OAuth 2 Simplified)
+DESCRIPTION:REST in practice (status codes\, curl) + API keys vs OAuth2 (OA
+ uth 2 Simplified)\n\nWork on track this week? If yes: open today's page an
+ d do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "
+ write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · REST in practice (status codes\, curl) + API keys vs
+  OAuth2 (OAuth 2 Simplified)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · REST in practice (status codes\, curl) + API keys vs
+  OAuth2 (OAuth 2 Simplified)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270112-37@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270112T160000
+DTEND;TZID=Asia/Kolkata:20270112T180000
+SUMMARY:📘 W3 · Pagination + rate limits: page through GitHub issues
+DESCRIPTION:Pagination + rate limits: page through GitHub issues\n\nWork on
+  track this week? If yes: open today's page and do task 1 first. If not: s
+ kip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: 
+ fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Pagination + rate limits: page through GitHub issues
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Pagination + rate limits: page through GitHub issues
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270113-38@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270113T140000
+DTEND;TZID=Asia/Kolkata:20270113T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270113-39@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270113T160000
+DTEND;TZID=Asia/Kolkata:20270113T180000
+SUMMARY:📘 W3 · Retry with backoff on 429/5xx\; idempotency keys (Stripe
+  docs)
+DESCRIPTION:Retry with backoff on 429/5xx\; idempotency keys (Stripe docs)\
+ n\nWork on track this week? If yes: open today's page and do task 1 first.
+  If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page
+ ".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Retry with backoff on 429/5xx\; idempotency keys (St
+ ripe docs)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Retry with backoff on 429/5xx\; idempotency keys (St
+ ripe docs)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270114-40@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270114T160000
+DTEND;TZID=Asia/Kolkata:20270114T180000
+SUMMARY:📘 W3 · Sync design: one-way vs two-way\, updated_at cursor\, up
+ serts
+DESCRIPTION:Sync design: one-way vs two-way\, updated_at cursor\, upserts\n
+ \nWork on track this week? If yes: open today's page and do task 1 first. 
+ If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page"
+ .\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Sync design: one-way vs two-way\, updated_at cursor\
+ , upserts
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Sync design: one-way vs two-way\, updated_at cursor\
+ , upserts
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270116-41@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270117-42@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270117T150000
+DTEND;TZID=Asia/Kolkata:20270117T173000
+SUMMARY:🛠 W3 project · Ship: sync job (GitHub issues to DB)\, safe to r
+ e-run\, retries on 429/5xx
+DESCRIPTION:Ship: sync job (GitHub issues to DB)\, safe to re-run\, retries
+  on 429/5xx\n\nSomething that runs\, saved in Git\, with a README.\nWorkin
+ g Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W3 project · Ship: sync job (GitHub issues to DB)\, safe 
+ to re-run\, retries on 429/5xx
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W3 project · Ship: sync job (GitHub issues to DB)\, safe 
+ to re-run\, retries on 429/5xx
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270118-43@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270118T091500
+DTEND;TZID=Asia/Kolkata:20270118T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270118-44@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270118T140000
+DTEND;TZID=Asia/Kolkata:20270118T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270118-45@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270118T160000
+DTEND;TZID=Asia/Kolkata:20270118T180000
+SUMMARY:📘 W3 · FastAPI basics: routes + validation (tutorial sections 1
+ -4)
+DESCRIPTION:FastAPI basics: routes + validation (tutorial sections 1-4)\n\n
+ Work on track this week? If yes: open today's page and do task 1 first. If
+  not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\
+ nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · FastAPI basics: routes + validation (tutorial sectio
+ ns 1-4)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · FastAPI basics: routes + validation (tutorial sectio
+ ns 1-4)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270119-46@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270119T160000
+DTEND;TZID=Asia/Kolkata:20270119T180000
+SUMMARY:📘 W3 · FastAPI + database (tutorial sections 5-8)
+DESCRIPTION:FastAPI + database (tutorial sections 5-8)\n\nWork on track thi
+ s week? If yes: open today's page and do task 1 first. If not: skip it\, n
+ o guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learni
+ ng/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · FastAPI + database (tutorial sections 5-8)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · FastAPI + database (tutorial sections 5-8)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270120-47@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270120T140000
+DTEND;TZID=Asia/Kolkata:20270120T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270120-48@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270120T160000
+DTEND;TZID=Asia/Kolkata:20270120T180000
+SUMMARY:📘 W3 · Webhooks: receive\, verify the signature\, respond fast
+DESCRIPTION:Webhooks: receive\, verify the signature\, respond fast\n\nWork
+  on track this week? If yes: open today's page and do task 1 first. If not
+ : skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPla
+ n: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Webhooks: receive\, verify the signature\, respond f
+ ast
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Webhooks: receive\, verify the signature\, respond f
+ ast
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270121-49@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270121T160000
+DTEND;TZID=Asia/Kolkata:20270121T180000
+SUMMARY:📘 W3 · Queue table + worker\; process each event exactly once
+DESCRIPTION:Queue table + worker\; process each event exactly once\n\nWork 
+ on track this week? If yes: open today's page and do task 1 first. If not:
+  skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan
+ : fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Queue table + worker\; process each event exactly on
+ ce
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Queue table + worker\; process each event exactly on
+ ce
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270122-50@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270122T140000
+DTEND;TZID=Asia/Kolkata:20270122T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270122-51@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270122T160000
+DTEND;TZID=Asia/Kolkata:20270122T180000
+SUMMARY:📘 W3 · Review + W3 done-when check
+DESCRIPTION:Review + W3 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W3: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: running the sync twice doesn't change 
+ the row count\, a killed run finishes on re-run\, a duplicate webhook is p
+ rocessed once
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Review + W3 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W3 · Review + W3 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270123-52@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270123T160000
+DTEND;TZID=Asia/Kolkata:20270123T180000
+SUMMARY:🛠 W3 project · Ship: FastAPI webhook receiver + queue + worker\
+ ; run the done-when tests
+DESCRIPTION:Ship: FastAPI webhook receiver + queue + worker\; run the done-
+ when tests\n\nSomething that runs\, saved in Git\, with a README.\nWorking
+  Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W3 project · Ship: FastAPI webhook receiver + queue + wor
+ ker\; run the done-when tests
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W3 project · Ship: FastAPI webhook receiver + queue + wor
+ ker\; run the done-when tests
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270124-53@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270125-54@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270125T091500
+DTEND;TZID=Asia/Kolkata:20270125T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270125-55@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270125T140000
+DTEND;TZID=Asia/Kolkata:20270125T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270125-56@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270125T160000
+DTEND;TZID=Asia/Kolkata:20270125T180000
+SUMMARY:📘 W4 · Shell: ssh\, grep\, tail -f\, env vars\, processes and p
+ orts
+DESCRIPTION:Shell: ssh\, grep\, tail -f\, env vars\, processes and ports\n\
+ nWork on track this week? If yes: open today's page and do task 1 first. I
+ f not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".
+ \nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Shell: ssh\, grep\, tail -f\, env vars\, processes a
+ nd ports
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Shell: ssh\, grep\, tail -f\, env vars\, processes a
+ nd ports
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270127-57@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270127T140000
+DTEND;TZID=Asia/Kolkata:20270127T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270127-58@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270127T160000
+DTEND;TZID=Asia/Kolkata:20270127T180000
+SUMMARY:📘 W4 · Docker: Dockerfile for the W3 sync job
+DESCRIPTION:Docker: Dockerfile for the W3 sync job\n\nWork on track this we
+ ek? If yes: open today's page and do task 1 first. If not: skip it\, no gu
+ ilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/0
+ 0-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Docker: Dockerfile for the W3 sync job
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Docker: Dockerfile for the W3 sync job
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270128-59@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270128T160000
+DTEND;TZID=Asia/Kolkata:20270128T180000
+SUMMARY:📘 W4 · docker compose: app + Postgres\; secrets in .env\, never
+  in Git
+DESCRIPTION:docker compose: app + Postgres\; secrets in .env\, never in Git
+ \n\nWork on track this week? If yes: open today's page and do task 1 first
+ . If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's pag
+ e".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · docker compose: app + Postgres\; secrets in .env\, n
+ ever in Git
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · docker compose: app + Postgres\; secrets in .env\, n
+ ever in Git
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270129-60@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270129T140000
+DTEND;TZID=Asia/Kolkata:20270129T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270129-61@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270129T160000
+DTEND;TZID=Asia/Kolkata:20270129T180000
+SUMMARY:📘 W4 · 12-factor (III\, V\, VI\, X\, XI)\, health check\, struc
+ tured logs
+DESCRIPTION:12-factor (III\, V\, VI\, X\, XI)\, health check\, structured l
+ ogs\n\nWork on track this week? If yes: open today's page and do task 1 fi
+ rst. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's 
+ page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · 12-factor (III\, V\, VI\, X\, XI)\, health check\, s
+ tructured logs
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · 12-factor (III\, V\, VI\, X\, XI)\, health check\, s
+ tructured logs
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270130-62@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270130T160000
+DTEND;TZID=Asia/Kolkata:20270130T180000
+SUMMARY:🛠 W4 project · Ship: containerise W3 with docker compose + READ
+ ME
+DESCRIPTION:Ship: containerise W3 with docker compose + README\n\nSomething
+  that runs\, saved in Git\, with a README.\nWorking Saturday and work is b
+ usy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W4 project · Ship: containerise W3 with docker compose + 
+ README
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W4 project · Ship: containerise W3 with docker compose + 
+ README
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270131-63@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270201
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270201-64@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270201T091500
+DTEND;TZID=Asia/Kolkata:20270201T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270201-65@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270201T140000
+DTEND;TZID=Asia/Kolkata:20270201T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270201-66@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270201T160000
+DTEND;TZID=Asia/Kolkata:20270201T180000
+SUMMARY:📘 W4 · AWS: IAM basics\, deploy the container (App Runner or EC
+ S Fargate)
+DESCRIPTION:AWS: IAM basics\, deploy the container (App Runner or ECS Farga
+ te)\n\nWork on track this week? If yes: open today's page and do task 1 fi
+ rst. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's 
+ page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · AWS: IAM basics\, deploy the container (App Runner o
+ r ECS Fargate)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · AWS: IAM basics\, deploy the container (App Runner o
+ r ECS Fargate)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270202-67@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270202T160000
+DTEND;TZID=Asia/Kolkata:20270202T180000
+SUMMARY:📘 W4 · AWS Lambda: one function on a schedule
+DESCRIPTION:AWS Lambda: one function on a schedule\n\nWork on track this we
+ ek? If yes: open today's page and do task 1 first. If not: skip it\, no gu
+ ilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/0
+ 0-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · AWS Lambda: one function on a schedule
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · AWS Lambda: one function on a schedule
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270203-68@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270203T140000
+DTEND;TZID=Asia/Kolkata:20270203T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270203-69@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270203T160000
+DTEND;TZID=Asia/Kolkata:20270203T180000
+SUMMARY:📘 W4 · GitHub Actions: run pytest on push\, then deploy
+DESCRIPTION:GitHub Actions: run pytest on push\, then deploy\n\nWork on tra
+ ck this week? If yes: open today's page and do task 1 first. If not: skip 
+ it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-
+ learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · GitHub Actions: run pytest on push\, then deploy
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · GitHub Actions: run pytest on push\, then deploy
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270204-70@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270204T160000
+DTEND;TZID=Asia/Kolkata:20270204T180000
+SUMMARY:📘 W4 · Network debugging: curl -v\, DNS\, TLS errors\, CORS\, r
+ efused vs timeout
+DESCRIPTION:Network debugging: curl -v\, DNS\, TLS errors\, CORS\, refused 
+ vs timeout\n\nWork on track this week? If yes: open today's page and do ta
+ sk 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write t
+ oday's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Network debugging: curl -v\, DNS\, TLS errors\, CORS
+ \, refused vs timeout
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Network debugging: curl -v\, DNS\, TLS errors\, CORS
+ \, refused vs timeout
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270205-71@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270205T140000
+DTEND;TZID=Asia/Kolkata:20270205T143000
+SUMMARY:🧩 DSA 30 min · hash maps + arrays
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Two Sum\, Valid Anagram\, Group Anagrams\, Top K Frequent
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · hash maps + arrays
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270205-72@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270205T160000
+DTEND;TZID=Asia/Kolkata:20270205T180000
+SUMMARY:📘 W4 · Review + W4 done-when check
+DESCRIPTION:Review + W4 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W4: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: a stranger runs your repo from the REA
+ DME\; you diagnose a broken env var\, wrong port and bad DNS name from log
+ s
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Review + W4 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W4 · Review + W4 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270206-73@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270207-74@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270207T150000
+DTEND;TZID=Asia/Kolkata:20270207T173000
+SUMMARY:🛠 W4 project · Ship: deployed\, on a schedule\, CI runs pytest 
+ before deploy
+DESCRIPTION:Ship: deployed\, on a schedule\, CI runs pytest before deploy\n
+ \nSomething that runs\, saved in Git\, with a README.\nWorking Saturday an
+ d work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W4 project · Ship: deployed\, on a schedule\, CI runs pyt
+ est before deploy
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W4 project · Ship: deployed\, on a schedule\, CI runs pyt
+ est before deploy
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270208-75@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270208T091500
+DTEND;TZID=Asia/Kolkata:20270208T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270208-76@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270208T140000
+DTEND;TZID=Asia/Kolkata:20270208T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270208-77@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270208T160000
+DTEND;TZID=Asia/Kolkata:20270208T180000
+SUMMARY:📘 W5 · Messages API: first call\, system prompt\, tokens and co
+ st (Python)
+DESCRIPTION:Messages API: first call\, system prompt\, tokens and cost (Pyt
+ hon)\n\nWork on track this week? If yes: open today's page and do task 1 f
+ irst. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's
+  page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Messages API: first call\, system prompt\, tokens an
+ d cost (Python)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Messages API: first call\, system prompt\, tokens an
+ d cost (Python)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270209-78@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270209T160000
+DTEND;TZID=Asia/Kolkata:20270209T180000
+SUMMARY:📘 W5 · Prompting: clear instructions\, examples\, XML tags\; JS
+ ON output
+DESCRIPTION:Prompting: clear instructions\, examples\, XML tags\; JSON outp
+ ut\n\nWork on track this week? If yes: open today's page and do task 1 fir
+ st. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's p
+ age".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Prompting: clear instructions\, examples\, XML tags\
+ ; JSON output
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Prompting: clear instructions\, examples\, XML tags\
+ ; JSON output
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270210-79@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270210T140000
+DTEND;TZID=Asia/Kolkata:20270210T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270210-80@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270210T160000
+DTEND;TZID=Asia/Kolkata:20270210T180000
+SUMMARY:📘 W5 · Streaming\, errors and retries\, prompt caching\; one ca
+ ll in TypeScript
+DESCRIPTION:Streaming\, errors and retries\, prompt caching\; one call in T
+ ypeScript\n\nWork on track this week? If yes: open today's page and do tas
+ k 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write to
+ day's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Streaming\, errors and retries\, prompt caching\; on
+ e call in TypeScript
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Streaming\, errors and retries\, prompt caching\; on
+ e call in TypeScript
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270211-81@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270211T160000
+DTEND;TZID=Asia/Kolkata:20270211T180000
+SUMMARY:📘 W5 · Start ship: extractor schema + 20 fake résumés
+DESCRIPTION:Start ship: extractor schema + 20 fake résumés\n\nWork on tra
+ ck this week? If yes: open today's page and do task 1 first. If not: skip 
+ it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-
+ learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Start ship: extractor schema + 20 fake résumés
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Start ship: extractor schema + 20 fake résumés
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270212-82@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270212T140000
+DTEND;TZID=Asia/Kolkata:20270212T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270212-83@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270212T160000
+DTEND;TZID=Asia/Kolkata:20270212T180000
+SUMMARY:📘 W5 · Review + W5 done-when check
+DESCRIPTION:Review + W5 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W5: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: 20 of 20 outputs pass validation and y
+ ou can say what one call costs
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Review + W5 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W5 · Review + W5 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270213-84@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270213T160000
+DTEND;TZID=Asia/Kolkata:20270213T180000
+SUMMARY:🛠 W5 project · Ship résumé extractor: validation + retry\, co
+ st log\, README
+DESCRIPTION:Ship résumé extractor: validation + retry\, cost log\, README
+ \n\nSomething that runs\, saved in Git\, with a README.\nWorking Saturday 
+ and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W5 project · Ship résumé extractor: validation + retry\
+ , cost log\, README
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W5 project · Ship résumé extractor: validation + retry\
+ , cost log\, README
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270214-85@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270215-86@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270215T091500
+DTEND;TZID=Asia/Kolkata:20270215T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270215-87@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270215T140000
+DTEND;TZID=Asia/Kolkata:20270215T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270215-88@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270215T160000
+DTEND;TZID=Asia/Kolkata:20270215T180000
+SUMMARY:📘 W6 · Embeddings + chunking on fake policy docs
+DESCRIPTION:Embeddings + chunking on fake policy docs\n\nWork on track this
+  week? If yes: open today's page and do task 1 first. If not: skip it\, no
+  guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learnin
+ g/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Embeddings + chunking on fake policy docs
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Embeddings + chunking on fake policy docs
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270216-89@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270216T160000
+DTEND;TZID=Asia/Kolkata:20270216T180000
+SUMMARY:📘 W6 · pgvector: store vectors\, nearest-neighbour search
+DESCRIPTION:pgvector: store vectors\, nearest-neighbour search\n\nWork on t
+ rack this week? If yes: open today's page and do task 1 first. If not: ski
+ p it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fd
+ e-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · pgvector: store vectors\, nearest-neighbour search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · pgvector: store vectors\, nearest-neighbour search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270217-90@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270217T140000
+DTEND;TZID=Asia/Kolkata:20270217T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270217-91@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270217T160000
+DTEND;TZID=Asia/Kolkata:20270217T180000
+SUMMARY:📘 W6 · Hybrid search (keyword + vector) + tenant_id filter
+DESCRIPTION:Hybrid search (keyword + vector) + tenant_id filter\n\nWork on 
+ track this week? If yes: open today's page and do task 1 first. If not: sk
+ ip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: f
+ de-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Hybrid search (keyword + vector) + tenant_id filter
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Hybrid search (keyword + vector) + tenant_id filter
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270218-92@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270218T160000
+DTEND;TZID=Asia/Kolkata:20270218T180000
+SUMMARY:📘 W6 · Answers with citations\; say "I don't know" when not cov
+ ered
+DESCRIPTION:Answers with citations\; say "I don't know" when not covered\n\
+ nWork on track this week? If yes: open today's page and do task 1 first. I
+ f not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".
+ \nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Answers with citations\; say "I don't know" when not
+  covered
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Answers with citations\; say "I don't know" when not
+  covered
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270219-93@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270219T140000
+DTEND;TZID=Asia/Kolkata:20270219T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270219-94@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270219T160000
+DTEND;TZID=Asia/Kolkata:20270219T180000
+SUMMARY:📘 W6 · Read Contextual Retrieval\; improve chunking
+DESCRIPTION:Read Contextual Retrieval\; improve chunking\n\nWork on track t
+ his week? If yes: open today's page and do task 1 first. If not: skip it\,
+  no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-lear
+ ning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Read Contextual Retrieval\; improve chunking
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Read Contextual Retrieval\; improve chunking
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270220-95@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270221-96@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270221T150000
+DTEND;TZID=Asia/Kolkata:20270221T173000
+SUMMARY:🛠 W6 project · Ship: write 10-20 fake HR policy docs + ingestio
+ n
+DESCRIPTION:Ship: write 10-20 fake HR policy docs + ingestion\n\nSomething 
+ that runs\, saved in Git\, with a README.\nWorking Saturday and work is bu
+ sy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W6 project · Ship: write 10-20 fake HR policy docs + inge
+ stion
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W6 project · Ship: write 10-20 fake HR policy docs + inge
+ stion
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270222-97@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270222T091500
+DTEND;TZID=Asia/Kolkata:20270222T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270222-98@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270222T140000
+DTEND;TZID=Asia/Kolkata:20270222T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270222-99@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270222T160000
+DTEND;TZID=Asia/Kolkata:20270222T180000
+SUMMARY:📘 W6 · FastAPI Q&A endpoint with streaming
+DESCRIPTION:FastAPI Q&A endpoint with streaming\n\nWork on track this week?
+  If yes: open today's page and do task 1 first. If not: skip it\, no guilt
+ .\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-p
+ lan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · FastAPI Q&A endpoint with streaming
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · FastAPI Q&A endpoint with streaming
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270223-100@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270223T160000
+DTEND;TZID=Asia/Kolkata:20270223T180000
+SUMMARY:📘 W6 · React chat UI: input + message list
+DESCRIPTION:React chat UI: input + message list\n\nWork on track this week?
+  If yes: open today's page and do task 1 first. If not: skip it\, no guilt
+ .\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-p
+ lan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · React chat UI: input + message list
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · React chat UI: input + message list
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270224-101@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270224T140000
+DTEND;TZID=Asia/Kolkata:20270224T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270224-102@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270224T160000
+DTEND;TZID=Asia/Kolkata:20270224T180000
+SUMMARY:📘 W6 · React: stream tokens + show citations
+DESCRIPTION:React: stream tokens + show citations\n\nWork on track this wee
+ k? If yes: open today's page and do task 1 first. If not: skip it\, no gui
+ lt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00
+ -plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · React: stream tokens + show citations
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · React: stream tokens + show citations
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270225-103@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270225T160000
+DTEND;TZID=Asia/Kolkata:20270225T180000
+SUMMARY:📘 W6 · Tenant isolation test: never return another tenant's doc
+ ument
+DESCRIPTION:Tenant isolation test: never return another tenant's document\n
+ \nWork on track this week? If yes: open today's page and do task 1 first. 
+ If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page"
+ .\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Tenant isolation test: never return another tenant's
+  document
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Tenant isolation test: never return another tenant's
+  document
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270226-104@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270226T140000
+DTEND;TZID=Asia/Kolkata:20270226T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270226-105@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270226T160000
+DTEND;TZID=Asia/Kolkata:20270226T180000
+SUMMARY:📘 W6 · Review + W6 done-when check
+DESCRIPTION:Review + W6 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W6: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: it refuses uncovered questions\, never
+  leaks another tenant's document\, and a non-engineer uses it without help
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Review + W6 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W6 · Review + W6 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270227-106@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270227T160000
+DTEND;TZID=Asia/Kolkata:20270227T180000
+SUMMARY:🛠 W6 project · Ship: wire backend + UI\; let a non-engineer try
+  it
+DESCRIPTION:Ship: wire backend + UI\; let a non-engineer try it\n\nSomethin
+ g that runs\, saved in Git\, with a README.\nWorking Saturday and work is 
+ busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W6 project · Ship: wire backend + UI\; let a non-engineer
+  try it
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W6 project · Ship: wire backend + UI\; let a non-engineer
+  try it
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270228-107@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270301-108@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270301T091500
+DTEND;TZID=Asia/Kolkata:20270301T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270301-109@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270301T140000
+DTEND;TZID=Asia/Kolkata:20270301T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270301-110@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270301T160000
+DTEND;TZID=Asia/Kolkata:20270301T180000
+SUMMARY:📘 W7 · Read Building effective agents: workflow vs agent
+DESCRIPTION:Read Building effective agents: workflow vs agent\n\nWork on tr
+ ack this week? If yes: open today's page and do task 1 first. If not: skip
+  it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde
+ -learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Read Building effective agents: workflow vs agent
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Read Building effective agents: workflow vs agent
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270302-111@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270302T160000
+DTEND;TZID=Asia/Kolkata:20270302T180000
+SUMMARY:📘 W7 · Tool-use loop with one tool\, raw API
+DESCRIPTION:Tool-use loop with one tool\, raw API\n\nWork on track this wee
+ k? If yes: open today's page and do task 1 first. If not: skip it\, no gui
+ lt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00
+ -plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Tool-use loop with one tool\, raw API
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Tool-use loop with one tool\, raw API
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270303-112@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270303T140000
+DTEND;TZID=Asia/Kolkata:20270303T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270303-113@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270303T160000
+DTEND;TZID=Asia/Kolkata:20270303T180000
+SUMMARY:📘 W7 · Design tools: find_employee\, list_overdue_tasks\, headc
+ ount_by_department
+DESCRIPTION:Design tools: find_employee\, list_overdue_tasks\, headcount_by
+ _department\n\nWork on track this week? If yes: open today's page and do t
+ ask 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write 
+ today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Design tools: find_employee\, list_overdue_tasks\, h
+ eadcount_by_department
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Design tools: find_employee\, list_overdue_tasks\, h
+ eadcount_by_department
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270304-114@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270304T160000
+DTEND;TZID=Asia/Kolkata:20270304T180000
+SUMMARY:📘 W7 · Two tool calls in a row\; max steps
+DESCRIPTION:Two tool calls in a row\; max steps\n\nWork on track this week?
+  If yes: open today's page and do task 1 first. If not: skip it\, no guilt
+ .\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-p
+ lan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Two tool calls in a row\; max steps
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Two tool calls in a row\; max steps
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270305-115@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270305T140000
+DTEND;TZID=Asia/Kolkata:20270305T143000
+SUMMARY:🧩 DSA 30 min · two pointers + sliding window
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Palindrome\, 3Sum\, Best Time to Buy Stock\, Longest Subs
+ tring Without Repeats
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · two pointers + sliding window
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270305-116@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270305T160000
+DTEND;TZID=Asia/Kolkata:20270305T180000
+SUMMARY:📘 W7 · Guardrails: read-only tools\, confirm before write
+DESCRIPTION:Guardrails: read-only tools\, confirm before write\n\nWork on t
+ rack this week? If yes: open today's page and do task 1 first. If not: ski
+ p it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fd
+ e-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Guardrails: read-only tools\, confirm before write
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Guardrails: read-only tools\, confirm before write
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270306-117@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270307-118@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270307T150000
+DTEND;TZID=Asia/Kolkata:20270307T173000
+SUMMARY:🛠 W7 project · Ship: HR ops assistant\, raw loop version
+DESCRIPTION:Ship: HR ops assistant\, raw loop version\n\nSomething that run
+ s\, saved in Git\, with a README.\nWorking Saturday and work is busy? Skip
+  it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W7 project · Ship: HR ops assistant\, raw loop version
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W7 project · Ship: HR ops assistant\, raw loop version
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270308-119@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270308T091500
+DTEND;TZID=Asia/Kolkata:20270308T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270308-120@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270308T140000
+DTEND;TZID=Asia/Kolkata:20270308T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270308-121@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270308T160000
+DTEND;TZID=Asia/Kolkata:20270308T180000
+SUMMARY:📘 W7 · MCP quickstart: servers\, tools\, resources
+DESCRIPTION:MCP quickstart: servers\, tools\, resources\n\nWork on track th
+ is week? If yes: open today's page and do task 1 first. If not: skip it\, 
+ no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learn
+ ing/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · MCP quickstart: servers\, tools\, resources
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · MCP quickstart: servers\, tools\, resources
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270309-122@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270309T160000
+DTEND;TZID=Asia/Kolkata:20270309T180000
+SUMMARY:📘 W7 · Expose the 3 tools as an MCP server
+DESCRIPTION:Expose the 3 tools as an MCP server\n\nWork on track this week?
+  If yes: open today's page and do task 1 first. If not: skip it\, no guilt
+ .\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-p
+ lan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Expose the 3 tools as an MCP server
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Expose the 3 tools as an MCP server
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270310-123@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270310T140000
+DTEND;TZID=Asia/Kolkata:20270310T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270310-124@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270310T160000
+DTEND;TZID=Asia/Kolkata:20270310T180000
+SUMMARY:📘 W7 · LangGraph quickstart: graph\, nodes\, state
+DESCRIPTION:LangGraph quickstart: graph\, nodes\, state\n\nWork on track th
+ is week? If yes: open today's page and do task 1 first. If not: skip it\, 
+ no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learn
+ ing/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · LangGraph quickstart: graph\, nodes\, state
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · LangGraph quickstart: graph\, nodes\, state
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270311-125@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270311T160000
+DTEND;TZID=Asia/Kolkata:20270311T180000
+SUMMARY:📘 W7 · Rebuild the assistant in LangGraph
+DESCRIPTION:Rebuild the assistant in LangGraph\n\nWork on track this week? 
+ If yes: open today's page and do task 1 first. If not: skip it\, no guilt.
+ \nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-pl
+ an.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Rebuild the assistant in LangGraph
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Rebuild the assistant in LangGraph
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270312-126@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270312T140000
+DTEND;TZID=Asia/Kolkata:20270312T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270312-127@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270312T160000
+DTEND;TZID=Asia/Kolkata:20270312T180000
+SUMMARY:📘 W7 · Review + W7 done-when check
+DESCRIPTION:Review + W7 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W7: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: it answers a question needing two tool
+  calls in a row\, and refuses or asks before any write
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Review + W7 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W7 · Review + W7 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270313-128@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270313T160000
+DTEND;TZID=Asia/Kolkata:20270313T180000
+SUMMARY:🛠 W7 project · Ship: MCP + LangGraph versions + README: which y
+ ou'd pick for a client and why
+DESCRIPTION:Ship: MCP + LangGraph versions + README: which you'd pick for a
+  client and why\n\nSomething that runs\, saved in Git\, with a README.\nWo
+ rking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W7 project · Ship: MCP + LangGraph versions + README: whi
+ ch you'd pick for a client and why
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W7 project · Ship: MCP + LangGraph versions + README: whi
+ ch you'd pick for a client and why
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270314-129@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270315-130@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270315T091500
+DTEND;TZID=Asia/Kolkata:20270315T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270315-131@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270315T140000
+DTEND;TZID=Asia/Kolkata:20270315T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270315-132@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270315T160000
+DTEND;TZID=Asia/Kolkata:20270315T180000
+SUMMARY:📘 W8 · Read Your AI product needs evals\; write 30 eval cases f
+ or the W6 bot
+DESCRIPTION:Read Your AI product needs evals\; write 30 eval cases for the 
+ W6 bot\n\nWork on track this week? If yes: open today's page and do task 1
+  first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today
+ 's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Read Your AI product needs evals\; write 30 eval cas
+ es for the W6 bot
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Read Your AI product needs evals\; write 30 eval cas
+ es for the W6 bot
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270316-133@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270316T160000
+DTEND;TZID=Asia/Kolkata:20270316T180000
+SUMMARY:📘 W8 · Code checks (citation\, refusal) + LLM-as-judge
+DESCRIPTION:Code checks (citation\, refusal) + LLM-as-judge\n\nWork on trac
+ k this week? If yes: open today's page and do task 1 first. If not: skip i
+ t\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-l
+ earning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Code checks (citation\, refusal) + LLM-as-judge
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Code checks (citation\, refusal) + LLM-as-judge
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270317-134@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270317T140000
+DTEND;TZID=Asia/Kolkata:20270317T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270317-135@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270317T160000
+DTEND;TZID=Asia/Kolkata:20270317T180000
+SUMMARY:📘 W8 · Tracing: input\, output\, latency\, cost per call
+DESCRIPTION:Tracing: input\, output\, latency\, cost per call\n\nWork on tr
+ ack this week? If yes: open today's page and do task 1 first. If not: skip
+  it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde
+ -learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Tracing: input\, output\, latency\, cost per call
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Tracing: input\, output\, latency\, cost per call
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270318-136@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270318T160000
+DTEND;TZID=Asia/Kolkata:20270318T180000
+SUMMARY:📘 W8 · Start ship: one command prints accuracy\, citation rate\
+ , refusal rate\, cost
+DESCRIPTION:Start ship: one command prints accuracy\, citation rate\, refus
+ al rate\, cost\n\nWork on track this week? If yes: open today's page and d
+ o task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "wri
+ te today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Start ship: one command prints accuracy\, citation r
+ ate\, refusal rate\, cost
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Start ship: one command prints accuracy\, citation r
+ ate\, refusal rate\, cost
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270319-137@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270319T140000
+DTEND;TZID=Asia/Kolkata:20270319T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270319-138@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270319T160000
+DTEND;TZID=Asia/Kolkata:20270319T180000
+SUMMARY:📘 W8 · Review + W8 done-when check
+DESCRIPTION:Review + W8 done-when check\n\nWork on track this week? If yes:
+  open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pa
+ ge yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+ \n\nLast weekday of W8: also redo anything shaky without notes\, write 3 l
+ ines in field-notes.md.\nDone when: you show with numbers that a change ma
+ de things better or worse\, and cut cost without losing accuracy
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Review + W8 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W8 · Review + W8 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270320-139@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270321-140@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270321T150000
+DTEND;TZID=Asia/Kolkata:20270321T173000
+SUMMARY:🛠 W8 project · Ship: change one thing (chunk size\, prompt or m
+ odel)\, re-run\, write up the winner with numbers
+DESCRIPTION:Ship: change one thing (chunk size\, prompt or model)\, re-run\
+ , write up the winner with numbers\n\nSomething that runs\, saved in Git\,
+  with a README.\nWorking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W8 project · Ship: change one thing (chunk size\, prompt 
+ or model)\, re-run\, write up the winner with numbers
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W8 project · Ship: change one thing (chunk size\, prompt 
+ or model)\, re-run\, write up the winner with numbers
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270322-141@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270322T091500
+DTEND;TZID=Asia/Kolkata:20270322T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270322-142@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270322T140000
+DTEND;TZID=Asia/Kolkata:20270322T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270322-143@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270322T160000
+DTEND;TZID=Asia/Kolkata:20270322T180000
+SUMMARY:📘 W9 · The Mom Test ch. 1-3\; write discovery questions
+DESCRIPTION:The Mom Test ch. 1-3\; write discovery questions\n\nWork on tra
+ ck this week? If yes: open today's page and do task 1 first. If not: skip 
+ it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-
+ learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · The Mom Test ch. 1-3\; write discovery questions
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · The Mom Test ch. 1-3\; write discovery questions
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270323-144@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270323T160000
+DTEND;TZID=Asia/Kolkata:20270323T180000
+SUMMARY:📘 W9 · Interview one NAVISHR user about a pain point (30 min)
+DESCRIPTION:Interview one NAVISHR user about a pain point (30 min)\n\nWork 
+ on track this week? If yes: open today's page and do task 1 first. If not:
+  skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan
+ : fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Interview one NAVISHR user about a pain point (30 mi
+ n)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Interview one NAVISHR user about a pain point (30 mi
+ n)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270324-145@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270324T140000
+DTEND;TZID=Asia/Kolkata:20270324T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270324-146@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270324T160000
+DTEND;TZID=Asia/Kolkata:20270324T180000
+SUMMARY:📘 W9 · One-page problem doc with a success metric
+DESCRIPTION:One-page problem doc with a success metric\n\nWork on track thi
+ s week? If yes: open today's page and do task 1 first. If not: skip it\, n
+ o guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learni
+ ng/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · One-page problem doc with a success metric
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · One-page problem doc with a success metric
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270325-147@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270325T160000
+DTEND;TZID=Asia/Kolkata:20270325T180000
+SUMMARY:📘 W9 · Scope of work for a 2-week POC
+DESCRIPTION:Scope of work for a 2-week POC\n\nWork on track this week? If y
+ es: open today's page and do task 1 first. If not: skip it\, no guilt.\nNo
+  page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.h
+ tml
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Scope of work for a 2-week POC
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Scope of work for a 2-week POC
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270326-148@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270326T140000
+DTEND;TZID=Asia/Kolkata:20270326T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270326-149@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270326T160000
+DTEND;TZID=Asia/Kolkata:20270326T180000
+SUMMARY:📘 W9 · Demo script: problem\, hero workflow\, results\, next st
+ ep
+DESCRIPTION:Demo script: problem\, hero workflow\, results\, next step\n\nW
+ ork on track this week? If yes: open today's page and do task 1 first. If 
+ not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\n
+ Plan: fde-learning/00-plan.html\n\nLast weekday of W9: also redo anything 
+ shaky without notes\, write 3 lines in field-notes.md.\nDone when: someone
+  who wasn't on the call can explain the problem back\, and the demo has no
+  dead air
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Demo script: problem\, hero workflow\, results\, nex
+ t step
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W9 · Demo script: problem\, hero workflow\, results\, nex
+ t step
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270327-150@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270327T160000
+DTEND;TZID=Asia/Kolkata:20270327T180000
+SUMMARY:🛠 W9 project · Ship: record a 5-minute demo of the W6 bot\; no 
+ dead air
+DESCRIPTION:Ship: record a 5-minute demo of the W6 bot\; no dead air\n\nSom
+ ething that runs\, saved in Git\, with a README.\nWorking Saturday and wor
+ k is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W9 project · Ship: record a 5-minute demo of the W6 bot\;
+  no dead air
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W9 project · Ship: record a 5-minute demo of the W6 bot\;
+  no dead air
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270328-151@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270329-152@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270329T091500
+DTEND;TZID=Asia/Kolkata:20270329T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270329-153@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270329T140000
+DTEND;TZID=Asia/Kolkata:20270329T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270329-154@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270329T160000
+DTEND;TZID=Asia/Kolkata:20270329T180000
+SUMMARY:📘 W10 · Unfamiliar code: trace one request in an open-source re
+ po\; reproduce before fixing
+DESCRIPTION:Unfamiliar code: trace one request in an open-source repo\; rep
+ roduce before fixing\n\nWork on track this week? If yes: open today's page
+  and do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude
+ : "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Unfamiliar code: trace one request in an open-sourc
+ e repo\; reproduce before fixing
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Unfamiliar code: trace one request in an open-sourc
+ e repo\; reproduce before fixing
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270330-155@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270330T160000
+DTEND;TZID=Asia/Kolkata:20270330T180000
+SUMMARY:📘 W10 · Audit W6/W7 against your production standards\; list to
+ p 5 issues
+DESCRIPTION:Audit W6/W7 against your production standards\; list top 5 issu
+ es\n\nWork on track this week? If yes: open today's page and do task 1 fir
+ st. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's p
+ age".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Audit W6/W7 against your production standards\; lis
+ t top 5 issues
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Audit W6/W7 against your production standards\; lis
+ t top 5 issues
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270331-156@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270331T140000
+DTEND;TZID=Asia/Kolkata:20270331T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270331-157@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270331T160000
+DTEND;TZID=Asia/Kolkata:20270331T180000
+SUMMARY:📘 W10 · Fix issues 1-3
+DESCRIPTION:Fix issues 1-3\n\nWork on track this week? If yes: open today's
+  page and do task 1 first. If not: skip it\, no guilt.\nNo page yet? Ask C
+ laude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Fix issues 1-3
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Fix issues 1-3
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270401-158@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270401T160000
+DTEND;TZID=Asia/Kolkata:20270401T180000
+SUMMARY:📘 W10 · Fix issues 4-5\; tenant isolation + PII check
+DESCRIPTION:Fix issues 4-5\; tenant isolation + PII check\n\nWork on track 
+ this week? If yes: open today's page and do task 1 first. If not: skip it\
+ , no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-lea
+ rning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Fix issues 4-5\; tenant isolation + PII check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Fix issues 4-5\; tenant isolation + PII check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270402-159@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270402T140000
+DTEND;TZID=Asia/Kolkata:20270402T143000
+SUMMARY:🧩 DSA 30 min · stacks\, sorting\, binary search
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Valid Parentheses\, Merge Intervals prep\, Binary Search\, Sear
+ ch in Rotated Array
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · stacks\, sorting\, binary search
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270402-160@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270402T160000
+DTEND;TZID=Asia/Kolkata:20270402T180000
+SUMMARY:📘 W10 · SSO concepts: OIDC vs SAML
+DESCRIPTION:SSO concepts: OIDC vs SAML\n\nWork on track this week? If yes: 
+ open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pag
+ e yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · SSO concepts: OIDC vs SAML
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · SSO concepts: OIDC vs SAML
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270403-161@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270404-162@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270404T150000
+DTEND;TZID=Asia/Kolkata:20270404T173000
+SUMMARY:🛠 W10 project · Ship starter kit part 1: FastAPI skeleton\, LLM
+  client with retries + logging
+DESCRIPTION:Ship starter kit part 1: FastAPI skeleton\, LLM client with ret
+ ries + logging\n\nSomething that runs\, saved in Git\, with a README.\nWor
+ king Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W10 project · Ship starter kit part 1: FastAPI skeleton\,
+  LLM client with retries + logging
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W10 project · Ship starter kit part 1: FastAPI skeleton\,
+  LLM client with retries + logging
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270405-163@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270405T091500
+DTEND;TZID=Asia/Kolkata:20270405T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270405-164@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270405T140000
+DTEND;TZID=Asia/Kolkata:20270405T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270405-165@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270405T160000
+DTEND;TZID=Asia/Kolkata:20270405T180000
+SUMMARY:📘 W10 · Add OIDC login (Auth0 or Keycloak) to the W6 UI
+DESCRIPTION:Add OIDC login (Auth0 or Keycloak) to the W6 UI\n\nWork on trac
+ k this week? If yes: open today's page and do task 1 first. If not: skip i
+ t\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-l
+ earning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Add OIDC login (Auth0 or Keycloak) to the W6 UI
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Add OIDC login (Auth0 or Keycloak) to the W6 UI
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270406-166@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270406T160000
+DTEND;TZID=Asia/Kolkata:20270406T180000
+SUMMARY:📘 W10 · Monitoring + alerts\; runbook (deploy\, roll back\, rot
+ ate a key)
+DESCRIPTION:Monitoring + alerts\; runbook (deploy\, roll back\, rotate a ke
+ y)\n\nWork on track this week? If yes: open today's page and do task 1 fir
+ st. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's p
+ age".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Monitoring + alerts\; runbook (deploy\, roll back\,
+  rotate a key)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Monitoring + alerts\; runbook (deploy\, roll back\,
+  rotate a key)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270408-167@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270408T160000
+DTEND;TZID=Asia/Kolkata:20270408T180000
+SUMMARY:📘 W10 · Concepts only: Kubernetes\, Kafka\, microservices
+DESCRIPTION:Concepts only: Kubernetes\, Kafka\, microservices\n\nWork on tr
+ ack this week? If yes: open today's page and do task 1 first. If not: skip
+  it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde
+ -learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Concepts only: Kubernetes\, Kafka\, microservices
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Concepts only: Kubernetes\, Kafka\, microservices
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270409-168@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270409T140000
+DTEND;TZID=Asia/Kolkata:20270409T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270409-169@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270409T160000
+DTEND;TZID=Asia/Kolkata:20270409T180000
+SUMMARY:📘 W10 · Review + W10 done-when check
+DESCRIPTION:Review + W10 done-when check\n\nWork on track this week? If yes
+ : open today's page and do task 1 first. If not: skip it\, no guilt.\nNo p
+ age yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.htm
+ l\n\nLast weekday of W10: also redo anything shaky without notes\, write 3
+  lines in field-notes.md.\nDone when: you explain an unfamiliar repo's req
+ uest flow in 30 min and start a project from your starter kit in 10
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Review + W10 done-when check
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W10 · Review + W10 done-when check
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270410-170@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270410T160000
+DTEND;TZID=Asia/Kolkata:20270410T180000
+SUMMARY:🛠 W10 project · Ship starter kit part 2: eval runner\, Dockerfi
+ le\, CI\; start a project from it in 10 min
+DESCRIPTION:Ship starter kit part 2: eval runner\, Dockerfile\, CI\; start 
+ a project from it in 10 min\n\nSomething that runs\, saved in Git\, with a
+  README.\nWorking Saturday and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W10 project · Ship starter kit part 2: eval runner\, Dock
+ erfile\, CI\; start a project from it in 10 min
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W10 project · Ship starter kit part 2: eval runner\, Dock
+ erfile\, CI\; start a project from it in 10 min
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270411-171@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270412-172@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270412T091500
+DTEND;TZID=Asia/Kolkata:20270412T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270412-173@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270412T140000
+DTEND;TZID=Asia/Kolkata:20270412T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270412-174@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270412T160000
+DTEND;TZID=Asia/Kolkata:20270412T180000
+SUMMARY:📘 W11 · Capstone: fake client brief + discovery questions
+DESCRIPTION:Capstone: fake client brief + discovery questions\n\nWork on tr
+ ack this week? If yes: open today's page and do task 1 first. If not: skip
+  it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde
+ -learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: fake client brief + discovery questions
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: fake client brief + discovery questions
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270413-175@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270413T160000
+DTEND;TZID=Asia/Kolkata:20270413T180000
+SUMMARY:📘 W11 · Capstone: scope of work
+DESCRIPTION:Capstone: scope of work\n\nWork on track this week? If yes: ope
+ n today's page and do task 1 first. If not: skip it\, no guilt.\nNo page y
+ et? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: scope of work
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: scope of work
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270414-176@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270414T140000
+DTEND;TZID=Asia/Kolkata:20270414T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270414-177@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270414T160000
+DTEND;TZID=Asia/Kolkata:20270414T180000
+SUMMARY:📘 W11 · Capstone build: data import (from starter kit)
+DESCRIPTION:Capstone build: data import (from starter kit)\n\nWork on track
+  this week? If yes: open today's page and do task 1 first. If not: skip it
+ \, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-le
+ arning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: data import (from starter kit)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: data import (from starter kit)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270415-178@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270415T160000
+DTEND;TZID=Asia/Kolkata:20270415T180000
+SUMMARY:📘 W11 · Capstone build: one integration
+DESCRIPTION:Capstone build: one integration\n\nWork on track this week? If 
+ yes: open today's page and do task 1 first. If not: skip it\, no guilt.\nN
+ o page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.
+ html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: one integration
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: one integration
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270416-179@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270416T140000
+DTEND;TZID=Asia/Kolkata:20270416T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270416-180@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270416T160000
+DTEND;TZID=Asia/Kolkata:20270416T180000
+SUMMARY:📘 W11 · Capstone build: AI feature
+DESCRIPTION:Capstone build: AI feature\n\nWork on track this week? If yes: 
+ open today's page and do task 1 first. If not: skip it\, no guilt.\nNo pag
+ e yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: AI feature
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone build: AI feature
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270417-181@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270418-182@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270418T150000
+DTEND;TZID=Asia/Kolkata:20270418T173000
+SUMMARY:🛠 W11 project · Capstone: catch up on the build
+DESCRIPTION:Capstone: catch up on the build\n\nSomething that runs\, saved 
+ in Git\, with a README.\nWorking Saturday and work is busy? Skip it\, no g
+ uilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W11 project · Capstone: catch up on the build
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W11 project · Capstone: catch up on the build
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270419-183@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270419T091500
+DTEND;TZID=Asia/Kolkata:20270419T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270419-184@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270419T140000
+DTEND;TZID=Asia/Kolkata:20270419T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270419-185@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270419T160000
+DTEND;TZID=Asia/Kolkata:20270419T180000
+SUMMARY:📘 W11 · Capstone: evals for the AI feature
+DESCRIPTION:Capstone: evals for the AI feature\n\nWork on track this week? 
+ If yes: open today's page and do task 1 first. If not: skip it\, no guilt.
+ \nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-pl
+ an.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: evals for the AI feature
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: evals for the AI feature
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270420-186@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270420T160000
+DTEND;TZID=Asia/Kolkata:20270420T180000
+SUMMARY:📘 W11 · Capstone: React UI + SSO
+DESCRIPTION:Capstone: React UI + SSO\n\nWork on track this week? If yes: op
+ en today's page and do task 1 first. If not: skip it\, no guilt.\nNo page 
+ yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: React UI + SSO
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: React UI + SSO
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270421-187@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270421T140000
+DTEND;TZID=Asia/Kolkata:20270421T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270421-188@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270421T160000
+DTEND;TZID=Asia/Kolkata:20270421T180000
+SUMMARY:📘 W11 · Capstone: deploy\, get a live URL
+DESCRIPTION:Capstone: deploy\, get a live URL\n\nWork on track this week? I
+ f yes: open today's page and do task 1 first. If not: skip it\, no guilt.\
+ nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-pla
+ n.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: deploy\, get a live URL
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: deploy\, get a live URL
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270422-189@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270422T160000
+DTEND;TZID=Asia/Kolkata:20270422T180000
+SUMMARY:📘 W11 · Capstone: handoff doc (setup\, architecture\, limits\, 
+ next steps)
+DESCRIPTION:Capstone: handoff doc (setup\, architecture\, limits\, next ste
+ ps)\n\nWork on track this week? If yes: open today's page and do task 1 fi
+ rst. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's 
+ page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: handoff doc (setup\, architecture\, limit
+ s\, next steps)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: handoff doc (setup\, architecture\, limit
+ s\, next steps)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270423-190@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270423T140000
+DTEND;TZID=Asia/Kolkata:20270423T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270423-191@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270423T160000
+DTEND;TZID=Asia/Kolkata:20270423T180000
+SUMMARY:📘 W11 · Capstone: field-feedback memo
+DESCRIPTION:Capstone: field-feedback memo\n\nWork on track this week? If ye
+ s: open today's page and do task 1 first. If not: skip it\, no guilt.\nNo 
+ page yet? Ask Claude: "write today's page".\nPlan: fde-learning/00-plan.ht
+ ml\n\nLast weekday of W11: also redo anything shaky without notes\, write 
+ 3 lines in field-notes.md.\nDone when: the demo runs live without touching
+  code and the handoff doc covers setup\, architecture\, limits and next st
+ eps
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: field-feedback memo
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W11 · Capstone: field-feedback memo
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270424-192@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270424T160000
+DTEND;TZID=Asia/Kolkata:20270424T180000
+SUMMARY:🛠 W11 project · Capstone: record the 10-minute demo\, live with
+ out touching code
+DESCRIPTION:Capstone: record the 10-minute demo\, live without touching cod
+ e\n\nSomething that runs\, saved in Git\, with a README.\nWorking Saturday
+  and work is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W11 project · Capstone: record the 10-minute demo\, live 
+ without touching code
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W11 project · Capstone: record the 10-minute demo\, live 
+ without touching code
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270425-193@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270426-194@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270426T091500
+DTEND;TZID=Asia/Kolkata:20270426T092500
+SUMMARY:📝 Write this week's work deliverables
+DESCRIPTION:2 minutes. Study only happens if these are on track.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📝 Write this week's work deliverables
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270426-195@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270426T140000
+DTEND;TZID=Asia/Kolkata:20270426T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270426-196@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270426T160000
+DTEND;TZID=Asia/Kolkata:20270426T180000
+SUMMARY:📘 W12 · Mock with Claude: practical coding (parse data\, call a
+ n API\, 45 min)
+DESCRIPTION:Mock with Claude: practical coding (parse data\, call an API\, 
+ 45 min)\n\nWork on track this week? If yes: open today's page and do task 
+ 1 first. If not: skip it\, no guilt.\nNo page yet? Ask Claude: "write toda
+ y's page".\nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock with Claude: practical coding (parse data\, ca
+ ll an API\, 45 min)
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock with Claude: practical coding (parse data\, ca
+ ll an API\, 45 min)
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270427-197@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270427T160000
+DTEND;TZID=Asia/Kolkata:20270427T180000
+SUMMARY:📘 W12 · Mock: SQL on an unfamiliar schema + one DSA medium
+DESCRIPTION:Mock: SQL on an unfamiliar schema + one DSA medium\n\nWork on t
+ rack this week? If yes: open today's page and do task 1 first. If not: ski
+ p it\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fd
+ e-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: SQL on an unfamiliar schema + one DSA medium
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: SQL on an unfamiliar schema + one DSA medium
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270428-198@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270428T140000
+DTEND;TZID=Asia/Kolkata:20270428T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270428-199@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270428T160000
+DTEND;TZID=Asia/Kolkata:20270428T180000
+SUMMARY:📘 W12 · Mock: decomposition (a hospital wants X) + customer sce
+ nario
+DESCRIPTION:Mock: decomposition (a hospital wants X) + customer scenario\n\
+ nWork on track this week? If yes: open today's page and do task 1 first. I
+ f not: skip it\, no guilt.\nNo page yet? Ask Claude: "write today's page".
+ \nPlan: fde-learning/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: decomposition (a hospital wants X) + customer
+  scenario
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: decomposition (a hospital wants X) + customer
+  scenario
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270429-200@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270429T160000
+DTEND;TZID=Asia/Kolkata:20270429T180000
+SUMMARY:📘 W12 · Mock: project deep-dive + production story
+DESCRIPTION:Mock: project deep-dive + production story\n\nWork on track thi
+ s week? If yes: open today's page and do task 1 first. If not: skip it\, n
+ o guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-learni
+ ng/00-plan.html
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: project deep-dive + production story
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Mock: project deep-dive + production story
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270430-201@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270430T140000
+DTEND;TZID=Asia/Kolkata:20270430T143000
+SUMMARY:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+DESCRIPTION:One problem. Brute force first\, then hand trace\, then code.\n
+ Suggested: Max Depth\, Level Order\, Number of Islands\, Merge Intervals
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🧩 DSA 30 min · trees\, BFS/DFS\, intervals
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270430-202@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270430T160000
+DTEND;TZID=Asia/Kolkata:20270430T180000
+SUMMARY:📘 W12 · Retry your weakest format\; list remaining gaps
+DESCRIPTION:Retry your weakest format\; list remaining gaps\n\nWork on trac
+ k this week? If yes: open today's page and do task 1 first. If not: skip i
+ t\, no guilt.\nNo page yet? Ask Claude: "write today's page".\nPlan: fde-l
+ earning/00-plan.html\n\nLast weekday of W12: also redo anything shaky with
+ out notes\, write 3 lines in field-notes.md.\nDone when: 2 passed mock int
+ erviews per format
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Retry your weakest format\; list remaining gaps
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:📘 W12 · Retry your weakest format\; list remaining gaps
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270501-203@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+TRANSP:TRANSPARENT
+SUMMARY:🌴 Day off: no learning
+DESCRIPTION:Rest. Time with your wife\, Meesho\, whatever you like.
+END:VEVENT
+BEGIN:VEVENT
+UID:fde-20270502-204@fde-plan
+DTSTAMP:20261217T084454Z
+DTSTART;TZID=Asia/Kolkata:20270502T150000
+DTEND;TZID=Asia/Kolkata:20270502T173000
+SUMMARY:🛠 W12 project · Ship: portfolio README linking 3 projects with 
+ demo videos
+DESCRIPTION:Ship: portfolio README linking 3 projects with demo videos\n\nS
+ omething that runs\, saved in Git\, with a README.\nWorking Saturday and w
+ ork is busy? Skip it\, no guilt.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W12 project · Ship: portfolio README linking 3 projects w
+ ith demo videos
+TRIGGER:-PT10M
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🛠 W12 project · Ship: portfolio README linking 3 projects w
+ ith demo videos
+TRIGGER:-PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
