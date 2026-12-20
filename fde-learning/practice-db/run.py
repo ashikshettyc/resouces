@@ -52,7 +52,7 @@ def split_statements(text):
     """Split a file into (label, sql) pairs. Labels come from '-- Q1.' style comments."""
     label, buf, out = None, [], []
     for raw in text.splitlines():
-        m = re.match(r"\s*--\s*((?:Bonus\s+)?[A-Z]+\d+)\.", raw)
+        m = re.match(r"\s*--\s*((?:Bonus\s+)?[A-Z]+\d+[a-z]?)\.", raw)
         if m:
             # A new question heading ends the previous query, even without a ;
             leftover = "\n".join(buf).strip()
