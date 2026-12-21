@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5 — Two-step sign-in and idle sign-out</title>
+<style>
+  :root{--bg:#0f1220;--card:#181c2f;--ink:#e8ebf7;--mute:#9aa3c7;--a:#5b8cff;--b:#ff9f43;--ok:#2ecc71;--bad:#ff5c7a;--line:#2a3050}
+  [hidden]{display:none!important}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Segoe UI,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1000px;margin:0 auto;padding:32px 20px 80px}
+  h1{font-size:30px;margin:0 0 4px}
+  h2{font-size:22px;margin:52px 0 8px;border-left:4px solid var(--a);padding-left:12px}
+  h3{font-size:17px;margin:20px 0 6px}
+  p,li{color:#d4d8ee}
+  .sub{color:var(--mute);margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+  .pa{background:#22336b;color:#9fbcff}.pb{background:#5a3815;color:#ffc58a}.pok{background:#163d28;color:#8ff0b6}.pbad{background:#4a1726;color:#ff9fb2}
+  code,.mono{font-family:Consolas,monospace;font-size:13px}
+  code{background:#0b0e1a;padding:1px 6px;border-radius:4px;color:#b8c6ff}
+  .btn{background:var(--a);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;margin:4px 6px 4px 0}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+  .btn.bad{background:var(--bad)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600}
+  .log{background:#0b0e1a;border-radius:8px;padding:10px 12px;font-family:Consolas,monospace;font-size:12.5px;max-height:240px;overflow:auto;min-height:60px}
+  .log div{padding:1px 0}
+  .good{color:#8ff0b6}.warn{color:#ffc58a}.err{color:#ff9fb2}
+  /* journeys */
+  .stations{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .st{display:flex;align-items:flex-start;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#141830;transition:.3s;opacity:.45}
+  .st .num{width:28px;height:28px;border-radius:50%;background:#252b4d;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+  .st b{display:block}
+  .st span{color:var(--mute);font-size:13.5px}
+  .st.on{opacity:1;border-color:var(--a);background:#1b2550;box-shadow:0 0 0 2px #5b8cff33}
+  .st.on .num{background:var(--a)}
+  .st.done{opacity:.85}
+  .st.done .num{background:#1e5a3a}
+  /* phone + server */
+  .device{border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;background:#11152a}
+  .device h4{margin:0 0 6px;color:var(--mute);font-weight:600;font-size:13px;text-transform:none}
+  .digits{font-family:Consolas,monospace;font-size:38px;letter-spacing:6px;color:#fff}
+  .bar{height:6px;background:#252b4d;border-radius:3px;overflow:hidden;margin-top:8px}
+  .bar i{display:block;height:100%;background:var(--a);transition:width 1s linear}
+  .pipe{font-family:Consolas,monospace;font-size:12.5px;color:var(--mute);text-align:left;margin-top:10px;line-height:1.7}
+  .pipe b{color:var(--ink);font-weight:600}
+  input[type=range]{width:100%}
+  input[type=text]{background:#0b0e1a;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-family:Consolas,monospace;font-size:16px;width:140px;letter-spacing:3px}
+  label.tog{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:6px 0;cursor:pointer}
+  label.tog input{margin-top:5px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+  summary{cursor:pointer;font-weight:600}
+  details p{margin:8px 0 4px}
+  .quote{border-left:3px solid var(--b);padding:6px 14px;background:#1d1a14;border-radius:0 8px 8px 0;color:#f3dfc4}
+  .tabs{display:flex;gap:10px;margin-top:10px}
+  .tab{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px;background:#11152a;text-align:center}
+  .tab.active{border-color:var(--ok)}
+  .big{font-size:26px;font-weight:700;font-family:Consolas,monospace}
+  .toc a{color:#9fbcff;text-decoration:none}
+  .toc li{margin:2px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Lesson 5 — Two-step sign-in and idle sign-out</h1>
+<p class="sub">Users module, feature 11 (built 21 Dec 2026). How a 6-digit code from a phone app protects an account, how our server checks it, the traps we avoided, and how to explain all of it in an interview.</p>
+
+<div class="card toc">
+<b>What's in here</b>
+<ol start="0">
+<li><a href="#s0">Where we start: how sign-in already worked</a></li>
+<li><a href="#s1">The problem two-step solves</a></li>
+<li><a href="#s2">How the 6 digits work (live demo)</a></li>
+<li><a href="#s3">Turning it on: Varshita's journey</a></li>
+<li><a href="#s4">Signing in with it: the code step</a></li>
+<li><a href="#s5">The traps: attacker simulator</a></li>
+<li><a href="#s6">Required for administrators, lost phones, backup codes</a></li>
+<li><a href="#s7">Idle sign-out (live demo)</a></li>
+<li><a href="#s8">The pieces in our code, in plain words</a></li>
+<li><a href="#s9">Honest review: what it does not do yet</a></li>
+<li><a href="#s10">The Google / Microsoft version</a></li>
+<li><a href="#s11">Interview: 30-second answer and follow-ups</a></li>
+<li><a href="#s12">Check yourself</a></li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s0">0. Where we start: how sign-in already worked</h2>
+<p>Before this feature, signing in had one step. Three ideas from it matter here:</p>
+<div class="grid3">
+  <div class="card"><span class="pill pa">Password check</span>
+    <p>We never store the password. We store a <b>bcrypt hash</b> of it. At sign-in we hash what was typed the same way and compare. bcrypt is slow on purpose, so guessing millions of passwords from a stolen database takes years.</p></div>
+  <div class="card"><span class="pill pa">Two tokens</span>
+    <p>A correct password gets two signed tokens (JWTs). The <b>access token</b> works for 60 minutes and goes with every request. The <b>refresh token</b> works for 7 days and is only used to get a new access token. A <b>session row</b> in <code>auth_sessions</code> remembers each refresh token, so signing out can end it.</p></div>
+  <div class="card"><span class="pill pa">Lockout</span>
+    <p>Five wrong passwords in a row lock the account (<code>failedLoginAttempts</code>, <code>isLocked</code>). The login also has a rate limit: 10 tries a minute per email. It stays locked until the person resets their password or an Admin unlocks it.</p></div>
+</div>
+<p>Keep the lockout in mind. It becomes important in section 5.</p>
+
+<!-- ============================================================ -->
+<h2 id="s1">1. The problem two-step solves</h2>
+<p>A password is <b>something you know</b>. Anything you know can be copied without you noticing:</p>
+<ul>
+  <li>People reuse passwords. Another website leaks, and attackers try the same email and password everywhere. This is called <b>credential stuffing</b>.</li>
+  <li>A fake login page tricks someone into typing it (<b>phishing</b>).</li>
+  <li>Someone watches it being typed, or finds it on a sticky note.</li>
+</ul>
+<p>With one step, a copied password is a full account takeover. For an Admin on NAVIS HR, that means every employee's details and access.</p>
+<div class="quote"><b>Analogy: an ATM.</b> To take out money you need the <b>card</b> (something you have) and the <b>PIN</b> (something you know). A thief with only your PIN gets nothing. Two-step sign-in adds the "card": the phone with the authenticator app. A stolen password alone no longer opens the account.</div>
+<p>These are called <b>factors</b>: know (password), have (phone, security key), are (fingerprint, face). <b>Two-factor authentication (2FA)</b> means two different kinds. Two passwords would still be one kind.</p>
+
+<!-- ============================================================ -->
+<h2 id="s2">2. How the 6 digits work (live demo)</h2>
+<p>The method is called <b>TOTP</b>, time-based one-time password, and it is a public standard (RFC 6238). Google Authenticator, Microsoft Authenticator and every other app use it. The surprising part: <b>after set-up, the phone and the server never talk to each other.</b> Both compute the same code on their own.</p>
+
+<div class="card">
+<h3>The recipe</h3>
+<ol>
+  <li><b>A shared secret.</b> At set-up the server makes 20 random bytes and shows them once, inside a QR code. The phone stores them. Now exactly two places know the secret: the phone and our server.</li>
+  <li><b>The time step.</b> Take the current time in seconds, divide by 30, and drop the fraction. Everyone in the world gets the same number for the same 30 seconds, for example <code>59,234,180</code>.</li>
+  <li><b>Mix them.</b> Run <code>HMAC-SHA1(secret, step)</code>. HMAC is a keyed hash: the same inputs always give the same 20 bytes, and you can't work back to the secret from the output.</li>
+  <li><b>Cut to 6 digits.</b> Pick 4 of those bytes (the last byte decides which), read them as a number, and keep the last 6 digits.</li>
+</ol>
+<p>The phone does this and shows the result. The server does the same and compares. If the phone really holds the secret, the numbers match.</p>
+</div>
+
+<div class="card">
+<h3>Try it: a phone and our server, side by side</h3>
+<p style="color:var(--mute);font-size:14px">This demo runs the real algorithm in your browser with a demo secret. It produces the same codes Google Authenticator would show for that secret.</p>
+<div class="grid2">
+  <div class="device"><h4>Varshita's phone (the app)</h4>
+    <div class="digits" id="phoneCode">------</div>
+    <div class="bar"><i id="phoneBar" style="width:100%"></i></div>
+    <div class="pipe" id="phonePipe"></div></div>
+  <div class="device"><h4>Our server (TwoStepService)</h4>
+    <div class="digits" id="serverCode">------</div>
+    <div class="bar"><i id="serverBar" style="width:100%"></i></div>
+    <div class="pipe" id="serverPipe"></div></div>
+</div>
+<h3>Phone clock is off by: <span id="driftLabel">0 seconds</span></h3>
+<input type="range" id="drift" min="-120" max="120" step="5" value="0">
+<p id="driftVerdict"></p>
+<p style="color:var(--mute);font-size:14px">Phones drift a few seconds. So the server also accepts the code from <b>one step before and one step after</b> (about ±30 seconds). Slide past ±30 seconds and watch it stop matching.</p>
+<p>Demo secret, as the app would see it: <code id="demoSecret"></code></p>
+</div>
+
+<div class="card">
+<h3>What the QR code holds</h3>
+<p>The QR code is just a link in a format every app understands:</p>
+<p><code>otpauth://totp/NAVIS HR:varshita@example.com?secret=JBSWY3DP...&amp;issuer=NAVIS HR&amp;digits=6&amp;period=30</code></p>
+<p>The secret is written in <b>base32</b> (letters A–Z and digits 2–7), so a person can also type it in. That's the "Can't scan the code?" link on our screen.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s3">3. Turning it on: Varshita's journey</h2>
+<p>Varshita opens the account menu, then <b>Two-Step Sign-in</b>, then <b>Turn On</b>. Click through each step:</p>
+<div class="card">
+<button class="btn" id="setupNext">Next step</button><button class="btn ghost" id="setupReset">Start again</button>
+<div class="stations" id="setupStations"></div>
+</div>
+<p><b>Why "pending" first?</b> If we switched two-step on the moment the QR code showed, and Varshita's scan failed, her next sign-in would ask for a code she can't produce, and she'd be locked out. Typing one correct code proves the phone really holds the secret. Only then does it count.</p>
+
+<!-- ============================================================ -->
+<h2 id="s4">4. Signing in with it: the code step</h2>
+<p>Next day Varshita signs in. Watch the order of things carefully. The design is in the order.</p>
+<div class="card">
+<button class="btn" id="loginNext">Next step</button><button class="btn ghost" id="loginReset">Start again</button>
+<div class="stations" id="loginStations"></div>
+</div>
+
+<div class="card">
+<h3>Why a "challenge token" between the two steps?</h3>
+<p>After the password the server must remember "this person passed step 1" until the code arrives. There are two ways:</p>
+<table>
+<tr><th></th><th>Store it on the server (a row or Redis key)</th><th>Signed challenge token (what we did)</th></tr>
+<tr><td>What it is</td><td>A pending-login record, looked up by an id the browser holds</td><td>A short JWT saying "Varshita, step 1 done, for the code step, expires in 10 minutes"</td></tr>
+<tr><td>Server memory</td><td>Needs a table or Redis, plus cleanup</td><td>Nothing stored. The signature proves we issued it.</td></tr>
+<tr><td>Risk to avoid</td><td>Leaked ids</td><td>The token must never work as a real login. So it carries <code>typ: "two-step"</code>, and our existing rule refuses <b>any</b> token with a <code>typ</code> as an access token, and refuses anything except <code>typ: "refresh"</code> as a refresh token. We tested both.</td></tr>
+</table>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s5">5. The traps: attacker simulator</h2>
+<p>A 6-digit code sounds weak: only a million possibilities. Whether it's safe depends on four decisions. Switch each protection off and run the attack to see what breaks.</p>
+<div class="card">
+<label class="tog"><input type="checkbox" id="pCounter" checked><span><b>Keep counting wrong tries across the password step.</b> Wrong codes count toward the same 5-try lock as passwords, and typing the right password again does <i>not</i> reset the count.</span></label>
+<label class="tog"><input type="checkbox" id="pReplay" checked><span><b>A code works once.</b> We store the time step of the last code used (<code>twoStepLastStep</code>) and refuse that step or older.</span></label>
+<label class="tog"><input type="checkbox" id="pEncrypt" checked><span><b>Secrets encrypted with a key kept outside the database</b> (AES-256-GCM, key in the server setting <code>TWO_STEP_ENCRYPTION_KEY</code>).</span></label>
+<label class="tog"><input type="checkbox" id="pHash" checked><span><b>Backup codes stored hashed</b> (SHA-256), like passwords: we can check them, but we can't read them back.</span></label>
+<div style="margin-top:10px">
+<button class="btn bad" data-attack="guess">Attack 1: guess codes</button>
+<button class="btn bad" data-attack="replay">Attack 2: reuse a seen code</button>
+<button class="btn bad" data-attack="dump">Attack 3: steal the database</button>
+</div>
+<div class="log" id="attackLog"><div class="warn">Pick an attack. The attacker already knows Varshita's password.</div></div>
+</div>
+
+<div class="card">
+<h3>The maths behind attack 1 (good for interviews)</h3>
+<ul>
+<li>At any moment, 3 codes are accepted (previous, current and next step). So one random guess wins with a chance of 3 in 1,000,000.</li>
+<li>With the lock: 5 guesses, then the account locks. Chance of success is about <b>15 in a million, or 1 in 66,000</b>. And the attempt leaves a locked account behind, which gets noticed.</li>
+<li>Without it, if the right password reset the counter: the attacker types the password, makes 4 code guesses, types the password again, and repeats forever. Only the rate limit slows them: 10 a minute, or 14,400 a day. They'd expect to win in about <b>23 days</b>, silently.</li>
+</ul>
+<p>That one line of ordering (don't reset the counter until the code is right) is the difference between "safe" and "broken in a month". It's a strong story for an interview.</p>
+</div>
+
+<div class="card">
+<h3>Two smaller traps</h3>
+<p><b>Two requests at the same moment.</b> An attacker who sees a code on someone's screen sends it twice at once. Both requests read "last step used" before either writes. Both pass. We prevent this by <b>locking the account row</b> (<code>SELECT … FOR UPDATE</code>) inside a transaction while checking and saving. The second request waits, then sees the step is used.</p>
+<p><b>Saving the whole row.</b> The old sign-in code saved the entire account object at the end. After setting up two-step at sign-in, that object still held "two-step off" in memory, and saving it would have switched two-step straight back off. We changed the end of sign-in to update only the three fields it owns: try count, last sign-in and the "unknown" flag. Lesson: <b>a stale copy of a row, saved whole, overwrites newer writes.</b> This is the "lost update" problem from Lesson 4 again.</p>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="s6">6. Required for administrators, lost phones, backup codes</h2>
+<div class="grid2">
+<div class="card"><span class="pill pb">Company setting</span>
+<p>Settings → Users &amp; Sign-in:</p>
+<ul>
+<li><b>Off:</b> nobody can turn it on. People who already use it keep it, because we never quietly weaken someone's account.</li>
+<li><b>Optional</b> (default): anyone can turn it on.</li>
+<li><b>Required for administrators:</b> anyone holding "manage roles" (the same rule as the last-admin check) must set it up at their next sign-in, before getting a token, and can't turn it off. In our system only the <b>Admin</b> and <b>Super Admin</b> roles hold it. Managers, team leaders and HR Managers don't.</li>
+<li><b>Required for everyone:</b> every person, from Rajeshwari to Amogha, must set it up at their next sign-in and can't turn it off. Use it when the company decides everyone needs it, for example after a leak or for a client audit. Each person needs a phone with an authenticator app.</li>
+</ul>
+<p>Example: the company picks "Required for administrators". Hemanth is a Manager, not an administrator, so Hemanth signs in exactly as before (with "Required for everyone", Hemanth would set it up too). The Admin account's next sign-in shows a QR code after the password. No QR scan, no token.</p></div>
+<div class="card"><span class="pill pb">Lost phone</span>
+<p><b>Backup codes:</b> 10 one-time codes like <code>K7PM-9QXR</code>, shown once at set-up. Letters that look alike (0/O, 1/I/L) are left out. Each one works once and is then removed.</p>
+<p><b>Admin reset:</b> Users → row menu → Reset Two-Step Sign-in. It clears the secret, so the person signs in with only their password and sets it up again. The confirm box tells the Admin to make sure it's really that person asking. Attackers phone help desks pretending to be employees; this is called <b>social engineering</b>.</p>
+<p>Bipasha (no "edit users" permission) gets refused. Nobody can reset themselves, and rank rules apply as for any account change.</p></div>
+</div>
+<p>Every change goes into the person's history: turned on, turned off, reset, new backup codes. The secret never does.</p>
+
+<!-- ============================================================ -->
+<h2 id="s7">7. Idle sign-out (live demo)</h2>
+<p><b>The problem:</b> Amogha opens NAVIS HR on a shared office computer and walks away. Anyone who sits down is now Amogha. Two-step doesn't help here: she's already signed in.</p>
+<p><b>The fix:</b> the company picks a limit (15 minutes to 8 hours, or never). If nothing happens for that long, meaning no mouse, keyboard, scroll or touch, the app signs her out.</p>
+<div class="card">
+<h3>The hard part: several tabs</h3>
+<p>Amogha has two tabs. She works in tab A and leaves tab B in the background. Tab B mustn't sign her out just because <i>it</i> saw no mouse movement. So the "last activity" time is kept in <b>localStorage</b>, which every tab of the same site shares. Each tab checks it once a second.</p>
+<p>Speeded-up demo (limit: 15 "minutes", 1 second each; warning in the last "minute"):</p>
+<div class="tabs">
+  <div class="tab" id="tabA"><b>Tab A</b><div style="color:var(--mute);font-size:13px">Tasks page</div><button class="btn" id="actA">Move the mouse here</button></div>
+  <div class="tab" id="tabB"><b>Tab B</b><div style="color:var(--mute);font-size:13px">PACE plans (background)</div><div style="height:42px"></div></div>
+  <div class="tab"><b>localStorage</b><div style="color:var(--mute);font-size:13px">last-activity-at</div><div class="big" id="lastAct">0</div></div>
+</div>
+<p style="margin-top:10px">Minutes since last activity: <span class="big" id="idleMins">0</span> &nbsp; <span id="idleState" class="pill pok">active</span></p>
+<button class="btn ghost" id="idleStart">Start the clock</button><button class="btn" id="idleStay" hidden>Stay Signed In</button>
+<div class="log" id="idleLog"></div>
+</div>
+<ul>
+<li>Writes to localStorage happen at most every 15 seconds, so moving the mouse costs nothing.</li>
+<li>While "Still there?" shows, only the button counts. Moving the mouse towards it doesn't silently cancel the warning.</li>
+<li>On sign-out, we also call <code>/auth/logout</code>, so the refresh token's session row is deleted on the server and can't be used again.</li>
+<li>Coming back to a closed browser hours later works the same way: the stored time is old, so she's signed out at once.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="s8">8. The pieces in our code, in plain words</h2>
+<table>
+<tr><th>Where</th><th>What it does</th></tr>
+<tr><td><code>auth/two-step/totp.ts</code></td><td>The recipe from section 2: base32, the time step, HMAC, 6 digits, accepting ±1 step, refusing used steps. Checked against the official test numbers from the RFC.</td></tr>
+<tr><td><code>auth/two-step/two-step-secrets.ts</code></td><td>Encrypts and decrypts secrets with the server key. Makes backup codes and checks them with a constant-time compare, so response timing gives nothing away.</td></tr>
+<tr><td><code>auth/two-step/two-step.service.ts</code></td><td>The rules: what sign-in needs after the password, the challenge token, checking a code under a row lock, set-up (pending, then confirm), turning off with the password, new backup codes, Admin reset, history.</td></tr>
+<tr><td><code>auth/auth.service.ts</code> → <code>login</code></td><td>Password, then either "done" or a challenge. New: <code>loginWithCode</code>, <code>startSignInSetup</code>, <code>confirmSignInSetup</code>. One shared <code>countFailure</code> for wrong passwords and wrong codes.</td></tr>
+<tr><td>Endpoints</td><td>Sign in with a code: <code>POST /auth/login/two-step</code>. Set it up at sign-in: <code>/auth/login/two-step/setup</code> then <code>/setup/confirm</code>. Your own settings: <code>GET /auth/two-step</code>, <code>POST start</code>, <code>confirm</code>, <code>off</code>, <code>backup-codes</code>. Admin reset: <code>POST /auth/two-step/:id/reset</code>.</td></tr>
+<tr><td>Database (migration 1792600000000)</td><td>Five new empty columns on <code>auth_users</code>: secret, pending secret, turned-on time, hashed backup codes, last step used. Additive, so nothing changes for anyone until they turn it on.</td></tr>
+<tr><td>Frontend</td><td>The login page has new steps (code, set-up, save backup codes). The account menu has a Two-Step window. <code>useIdleSignOut</code> runs the clock and the "Still there?" box. The settings page has the two new settings.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="s9">9. Honest review: what it does not do yet</h2>
+<table>
+<tr><th>Gap</th><th>Why it matters</th><th>How we'd close it</th></tr>
+<tr><td>No email when two-step is turned off or reset</td><td>If someone else does it, the owner doesn't find out</td><td>Send a security email on every change: "If this wasn't you, contact your Admin"</td></tr>
+<tr><td>A reset doesn't end existing sessions</td><td>Someone already signed in somewhere stays signed in</td><td>On reset, also set <code>sessionsRevokedAt</code>, which we already use when HR sets a password</td></tr>
+<tr><td>TOTP can still be phished</td><td>A fake login page can ask for the code too and use it within 30 seconds</td><td>Passkeys / security keys (WebAuthn), which are tied to the real website address</td></tr>
+<tr><td>First set-up proves only the password</td><td>If a password leaks before set-up, the attacker could set it up first</td><td>Confirm set-up by email link as well, or have an Admin invite people to enrol</td></tr>
+<tr><td>One encryption key, no rotation</td><td>Changing the key switches two-step off for everyone</td><td>Key versions (the stored value already starts with <code>v1.</code>, ready for <code>v2</code>), or a key service (AWS KMS)</td></tr>
+<tr><td>Idle sign-out runs in the browser</td><td>A copied access token still works for up to 60 minutes</td><td>Also track the last request time per session on the server and refuse when idle</td></tr>
+<tr><td>No "remember this device for 30 days"</td><td>A code at every sign-in can feel heavy</td><td>A signed, device-bound cookie that skips the code for a while</td></tr>
+</table>
+<p>Saying these out loud in an interview is a strength. It shows you know where the line is.</p>
+
+<!-- ============================================================ -->
+<h2 id="s10">10. The Google / Microsoft version</h2>
+<div class="grid2">
+<div class="card"><h3>Phishing-resistant factors</h3><p><b>Passkeys and security keys (WebAuthn / FIDO2).</b> The phone or key signs a challenge with a private key that never leaves the device, and the browser includes the real website address in what is signed. A fake site gets a signature it can't use. Google gives employees hardware keys and reported no successful phishing of those accounts.</p></div>
+<div class="card"><h3>Push with number matching</h3><p>Instead of typing a code, the phone asks "Is this you signing in? Tap 47". The screen shows 47. This stops "MFA fatigue", where attackers send push after push until someone taps yes.</p></div>
+<div class="card"><h3>Risk-based checks</h3><p>A known laptop at the usual office may skip the second step. A new country, a new device or an impossible travel time asks for more. That needs device fingerprints, IP reputation and a risk score.</p></div>
+<div class="card"><h3>Keys and recovery</h3><p>Secrets are encrypted with keys from a key service (KMS) and rotated without downtime. Account recovery has waiting periods and alerts to every known device. There's a "signed-in devices" page with "sign out everywhere".</p></div>
+</div>
+<p><b>Why not SMS codes?</b> Phone numbers can be stolen by convincing the mobile carrier to move the number to a new SIM (<b>SIM swapping</b>), and text messages can be intercepted. NIST, the US standards body, calls SMS a "restricted" factor. Authenticator apps avoid both problems, are free and work offline.</p>
+
+<!-- ============================================================ -->
+<h2 id="s11">11. Interview: 30-second answer and follow-ups</h2>
+<div class="quote"><p><b>"How did you build two-factor authentication?"</b></p>
+<p>"We used TOTP, the standard behind Google Authenticator. At set-up the server generates a random secret, encrypts it with a key that lives outside the database, and shows it once as a QR code. It only becomes active after the user types one correct code, so a failed scan can't lock them out. At sign-in, a correct password no longer returns tokens. It returns a short-lived, signed challenge token that can't be used as a login token. The code is checked under a row lock, and each code works only once. Wrong codes count toward the same five-try lockout as passwords, and the count isn't reset by re-entering the password, which would otherwise allow unlimited guessing. Users get ten hashed backup codes. Companies can require it for admins, and admins can reset a lost phone. We also added idle sign-out that works across tabs through shared browser storage and ends the server session."</p></div>
+
+<h3>Follow-up questions</h3>
+<details><summary>How do the phone and server agree on the code without talking?</summary><p>Both hold the same secret and both know the time. Each computes HMAC-SHA1(secret, current 30-second step) and keeps 6 digits. Same inputs give the same output. The network is used only once, to share the secret at set-up through the QR code.</p></details>
+<details><summary>What if the phone's clock is wrong?</summary><p>We accept the previous and next step as well, about ±30 seconds. Bigger drift fails. Most apps sync the clock, and some servers learn each device's drift, but ±1 step is the common choice.</p></details>
+<details><summary>A million combinations seems small. Why is it safe?</summary><p>Because of the lockout: 5 tries, with 3 valid codes at any time, gives about 1 in 66,000. The important detail is not resetting the count when the password is typed again. Otherwise rate limits are the only barrier, and an attacker wins in weeks.</p></details>
+<details><summary>Can someone reuse a code they watched being typed?</summary><p>No. We save the time step of the last code used and refuse that step or older. Two requests at the same instant are serialised by a row lock (<code>SELECT … FOR UPDATE</code>), so only one wins.</p></details>
+<details><summary>Why encrypt the secret? Why not hash it like a password?</summary><p>We need the secret itself to compute codes, so a one-way hash won't do. Encryption is reversible, but only with the key, which is stored outside the database. A stolen database dump alone can't produce codes. Backup codes are only ever compared, so those are hashed.</p></details>
+<details><summary>Why hash backup codes with SHA-256 and not bcrypt?</summary><p>bcrypt is slow to protect human-chosen passwords that are easy to guess. Backup codes are random, with 8 characters from 31 symbols, which is about 850 billion possibilities. A fast hash is enough, and lockout limits online guessing anyway.</p></details>
+<details><summary>Why a signed challenge token and not a server-side pending session?</summary><p>It's stateless: there's nothing to store or clean up. The risk is that it could be mistaken for a login token, so it carries a type and our token rules refuse it everywhere except the code step. It expires in 10 minutes.</p></details>
+<details><summary>Is TOTP phishing-proof?</summary><p>No. A fake site can relay the code in real time. Passkeys/WebAuthn are phishing-resistant because the browser binds the signature to the real domain. That's the next step up.</p></details>
+<details><summary>How does idle sign-out work across tabs?</summary><p>One "last activity" time in localStorage, which every tab of the site shares. Any tab's activity updates it, at most every 15 seconds. Each tab checks it every second, shows a warning in the last minute, and at the limit signs out. Signing out clears the shared sign-in, so the other tabs follow through the browser's storage event. It also calls logout on the server.</p></details>
+<details><summary>What would you add next?</summary><p>Security emails on every change, ending sessions on reset, passkeys for admins, key versioning or KMS, server-side idle tracking, and remembered devices.</p></details>
+
+<!-- ============================================================ -->
+<h2 id="s12">12. Check yourself</h2>
+<p>Answer out loud first, then open each one.</p>
+<details><summary>1. Name the two factors in our two-step sign-in, and their kinds.</summary><p>The password (something you know) and the phone holding the secret (something you have).</p></details>
+<details><summary>2. Why does set-up keep the secret as "pending" until one code is typed?</summary><p>So a failed scan can't turn two-step on with a secret the phone doesn't have, which would lock the person out.</p></details>
+<details><summary>3. What does a correct password return when two-step is on, and why can't it be used to call the API?</summary><p>A challenge token, valid 10 minutes, marked <code>typ: "two-step"</code>. Our access-token rule refuses any token with a type, and the refresh rule accepts only <code>typ: "refresh"</code>.</p></details>
+<details><summary>4. Which one ordering decision stops unlimited code guessing?</summary><p>The wrong-try count is reset only after the code is right, never at the password step.</p></details>
+<details><summary>5. Why lock the account row while checking a code?</summary><p>So two requests with the same code at the same instant can't both pass the "already used?" check.</p></details>
+<details><summary>6. Secret: encrypted. Backup codes: hashed. Why the difference?</summary><p>The server needs the secret back to compute codes, so it must be reversible. Backup codes only need comparing, so a one-way hash is enough.</p></details>
+<details><summary>7. Amogha works in tab A. Why doesn't tab B sign her out?</summary><p>Both tabs read the same "last activity" time from localStorage, which tab A keeps updating.</p></details>
+<details><summary>8. Give one honest weakness and its fix.</summary><p>For example: TOTP can be phished in real time, and the fix is passkeys (WebAuthn). Or: a reset doesn't end existing sessions, and the fix is to set <code>sessionsRevokedAt</code> on reset.</p></details>
+
+<p style="color:var(--mute);margin-top:40px">Related lessons: <a style="color:#9fbcff" href="02-access-control-lessons.html">Lesson 2 (access control)</a>, <a style="color:#9fbcff" href="04-several-reviewers-one-score.html">Lesson 4 (row locks and lost updates)</a>.</p>
+</div>
+
+<script>
+/* ---------- SHA-1 and HMAC, written out so the demo works when the file is opened directly ---------- */
+function sha1(bytes){
+  var ml=bytes.length*8, withOne=bytes.length+1, k=(56-withOne%64+64)%64, total=withOne+k+8;
+  var m=new Uint8Array(total); m.set(bytes); m[bytes.length]=0x80;
+  var hi=Math.floor(ml/4294967296), lo=ml>>>0;
+  m[total-8]=hi>>>24;m[total-7]=(hi>>>16)&255;m[total-6]=(hi>>>8)&255;m[total-5]=hi&255;
+  m[total-4]=lo>>>24;m[total-3]=(lo>>>16)&255;m[total-2]=(lo>>>8)&255;m[total-1]=lo&255;
+  var h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0,w=new Array(80);
+  for(var i=0;i<total;i+=64){
+    for(var t=0;t<16;t++)w[t]=(m[i+t*4]<<24)|(m[i+t*4+1]<<16)|(m[i+t*4+2]<<8)|m[i+t*4+3];
+    for(t=16;t<80;t++){var x=w[t-3]^w[t-8]^w[t-14]^w[t-16];w[t]=(x<<1)|(x>>>31);}
+    var a=h0,b=h1,c=h2,d=h3,e=h4;
+    for(t=0;t<80;t++){
+      var f,kk;
+      if(t<20){f=(b&c)|(~b&d);kk=0x5A827999;}else if(t<40){f=b^c^d;kk=0x6ED9EBA1;}
+      else if(t<60){f=(b&c)|(b&d)|(c&d);kk=0x8F1BBCDC;}else{f=b^c^d;kk=0xCA62C1D6;}
+      var tmp=(((a<<5)|(a>>>27))+f+e+kk+w[t])|0;e=d;d=c;c=(b<<30)|(b>>>2);b=a;a=tmp;
+    }
+    h0=(h0+a)|0;h1=(h1+b)|0;h2=(h2+c)|0;h3=(h3+d)|0;h4=(h4+e)|0;
+  }
+  var out=new Uint8Array(20),hs=[h0,h1,h2,h3,h4];
+  for(i=0;i<5;i++){out[i*4]=hs[i]>>>24;out[i*4+1]=(hs[i]>>>16)&255;out[i*4+2]=(hs[i]>>>8)&255;out[i*4+3]=hs[i]&255;}
+  return out;
+}
+function hmacSha1(key,msg){
+  var k=key.length>64?sha1(key):key, kp=new Uint8Array(64); kp.set(k);
+  var ip=new Uint8Array(64+msg.length), op=new Uint8Array(84);
+  for(var i=0;i<64;i++){ip[i]=kp[i]^0x36;op[i]=kp[i]^0x5c;}
+  ip.set(msg,64); op.set(sha1(ip),64); return sha1(op);
+}
+function stepBytes(step){var b=new Uint8Array(8),hi=Math.floor(step/4294967296),lo=step>>>0;
+  b[0]=hi>>>24;b[1]=(hi>>>16)&255;b[2]=(hi>>>8)&255;b[3]=hi&255;b[4]=lo>>>24;b[5]=(lo>>>16)&255;b[6]=(lo>>>8)&255;b[7]=lo&255;return b;}
+function totp(secret,step){
+  var h=hmacSha1(secret,stepBytes(step)), o=h[19]&15;
+  var bin=((h[o]&127)<<24)|(h[o+1]<<16)|(h[o+2]<<8)|h[o+3];
+  return {code:String(bin%1000000).padStart(6,'0'),offset:o,bin:bin};
+}
+var B32='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function base32(bytes){var bits=0,val=0,out='';for(var i=0;i<bytes.length;i++){val=(val<<8)|bytes[i];bits+=8;while(bits>=5){out+=B32[(val>>>(bits-5))&31];bits-=5;}}if(bits>0)out+=B32[(val<<(5-bits))&31];return out;}
+
+/* ---------- Section 2 demo ---------- */
+var DEMO=new TextEncoder().encode('NAVISHR-DEMO-SECRET!');
+document.getElementById('demoSecret').textContent=base32(DEMO);
+var drift=document.getElementById('drift');
+function paint(){
+  var now=Date.now()/1000, d=Number(drift.value);
+  var sStep=Math.floor(now/30), pStep=Math.floor((now+d)/30);
+  var s=totp(DEMO,sStep), p=totp(DEMO,pStep);
+  document.getElementById('serverCode').textContent=s.code;
+  document.getElementById('phoneCode').textContent=p.code;
+  document.getElementById('serverBar').style.width=((30-now%30)/30*100)+'%';
+  document.getElementById('phoneBar').style.width=((30-(now+d)%30)/30*100)+'%';
+  document.getElementById('serverPipe').innerHTML='time step = floor(now / 30) = <b>'+sStep+'</b><br>HMAC byte picked = <b>'+s.offset+'</b> → number <b>'+s.bin+'</b><br>last 6 digits = <b>'+s.code+'</b>';
+  document.getElementById('phonePipe').innerHTML='time step = floor(phone time / 30) = <b>'+pStep+'</b><br>HMAC byte picked = <b>'+p.offset+'</b> → number <b>'+p.bin+'</b><br>last 6 digits = <b>'+p.code+'</b>';
+  document.getElementById('driftLabel').textContent=(d>0?'+':'')+d+' seconds';
+  var ok=[sStep-1,sStep,sStep+1].some(function(x){return totp(DEMO,x).code===p.code;});
+  var v=document.getElementById('driftVerdict');
+  v.innerHTML=ok?'<span class="pill pok">Accepted</span> the phone\u2019s code matches the current step or one next to it.':'<span class="pill pbad">Refused</span> the phone is more than one step away, so its code matches none of the three the server accepts.';
+}
+drift.addEventListener('input',paint); paint(); setInterval(paint,1000);
+
+/* ---------- Step-through journeys ---------- */
+function journey(listId,nextId,resetId,steps){
+  var list=document.getElementById(listId), i=-1;
+  list.innerHTML=steps.map(function(s,n){return '<div class="st"><div class="num">'+(n+1)+'</div><div><b>'+s[0]+'</b><span>'+s[1]+'</span></div></div>';}).join('');
+  var items=list.querySelectorAll('.st');
+  function show(){items.forEach(function(el,n){el.className='st'+(n<i?' done':n===i?' on':'');});document.getElementById(nextId).disabled=i>=steps.length-1;}
+  document.getElementById(nextId).onclick=function(){i++;show();};
+  document.getElementById(resetId).onclick=function(){i=-1;show();};
+  show();
+}
+journey('setupStations','setupNext','setupReset',[
+ ['Varshita clicks Turn On (POST /auth/two-step/start)','The server checks the company setting isn\u2019t "Off" and that two-step isn\u2019t already on.'],
+ ['The server makes a secret','20 random bytes. It encrypts them with the server key and saves them as twoStepPendingSecret. Not active yet.'],
+ ['The QR code comes back','An otpauth:// link holding the secret, drawn as a QR image by the server. It\u2019s shown once and never stored in plain form.'],
+ ['Varshita scans it with Google Authenticator','The phone now stores the secret and starts showing a new 6-digit code every 30 seconds.'],
+ ['She types the code (POST /auth/two-step/confirm)','The server decrypts the pending secret, computes the codes for the previous, current and next step, and compares.'],
+ ['It matches: two-step is on','The pending secret becomes twoStepSecret. twoStepEnabledAt is set, and the step used is saved so this code can\u2019t be used again.'],
+ ['10 backup codes are shown, once','Only their SHA-256 hashes are stored. The window won\u2019t close until she ticks "I\u2019ve saved these codes".'],
+ ['History records it','person_history gets "Varshita turned on two-step sign-in". Never the secret.']
+]);
+journey('loginStations','loginNext','loginReset',[
+ ['Email and password (POST /auth/login)','The same checks as before: account exists, not switched off, company active, not locked, bcrypt compare.'],
+ ['Password right, but no tokens yet','The server sees twoStepEnabledAt is set. It does NOT reset the wrong-try count, and does NOT start a session.'],
+ ['It returns a challenge token','{ twoStepRequired: true, challengeToken }. A JWT for Varshita marked typ "two-step", valid 10 minutes.'],
+ ['The login page shows the code box','"Type the 6-digit code from your authenticator app", with "Use a backup code instead" below it.'],
+ ['Code sent (POST /auth/login/two-step)','The server reads the challenge (right type? not expired?) and checks the account again: still active, still not locked.'],
+ ['The code is checked inside a transaction, with the row locked','App code: is it one of the 3 accepted steps, and newer than the last step used? If not, is it an unused backup code? Then the step or backup code is used up.'],
+ ['Wrong: one try fewer','"Wrong code. 4 attempts left before your account is locked." The 5th wrong try locks the account, as for passwords.'],
+ ['Right: signed in','Now the try count resets, last sign-in is recorded, a session row is created, and the normal access and refresh tokens are returned.']
+]);
+
+/* ---------- Attacker simulator ---------- */
+var logEl=document.getElementById('attackLog');
+function log(cls,txt){var d=document.createElement('div');d.className=cls;d.textContent=txt;logEl.appendChild(d);logEl.scrollTop=logEl.scrollHeight;}
+function on(id){return document.getElementById(id).checked;}
+document.querySelectorAll('[data-attack]').forEach(function(btn){btn.onclick=function(){
+  logEl.innerHTML=''; var a=btn.getAttribute('data-attack');
+  if(a==='guess'){
+    log('warn','Attacker types Varshita\u2019s password, then guesses codes.');
+    if(on('pCounter')){
+      for(var t=1;t<=5;t++)log(t<5?'':'err','Guess '+t+': wrong. '+(t<5?(5-t)+(t===4?' attempt left':' attempts left'):'Account LOCKED'));
+      log('good','Blocked. Chance of a lucky hit in 5 guesses is about 1 in 66,000, and the locked account gets noticed.');
+    } else {
+      log('','Guess 1-4: wrong. Attacker types the password again; the count resets to 0.');
+      log('','Repeat: 4 guesses, password, 4 guesses, password...');
+      log('','Only the rate limit slows it: 10 a minute, 14,400 a day.');
+      log('err','Expected break-in: about 23 days. Nothing ever locks, so nobody notices.');
+    }
+  }
+  if(a==='replay'){
+    log('warn','Attacker watches Bipasha type 482193 at 10:00:05 and sends the same code at 10:00:20 (same 30-second window).');
+    if(on('pReplay'))log('good','Refused: that step is already used (twoStepLastStep). A code works once.');
+    else log('err','Accepted: the code is still inside its 30-second window, and the attacker is signed in.');
+    log('','(Two copies sent at the same instant are handled by the row lock: one wins, the other sees the step is used.)');
+  }
+  if(a==='dump'){
+    log('warn','Attacker gets a copy of the database (for example an old backup file).');
+    if(on('pEncrypt'))log('good','twoStepSecret looks like "v1.Qm9…". Without TWO_STEP_ENCRYPTION_KEY, which is kept in the server settings, not the database, it\u2019s useless.');
+    else log('err','twoStepSecret is readable. The attacker loads it into their own authenticator app and makes valid codes for everyone.');
+    if(on('pHash'))log('good','Backup codes are SHA-256 hashes. You can check a code against them, but not read them back.');
+    else log('err','Backup codes are readable. Each one is a free sign-in.');
+    log('','They still need each person\u2019s password, which is a bcrypt hash and slow to crack.');
+  }
+};});
+
+/* ---------- Idle demo ---------- */
+var idleTimer=null, minutes=0, last=0, clock=0;
+var stayBtn=document.getElementById('idleStay'), stateEl=document.getElementById('idleState'), ilog=document.getElementById('idleLog');
+function ilogAdd(cls,t){var d=document.createElement('div');d.className=cls;d.textContent=t;ilog.appendChild(d);ilog.scrollTop=ilog.scrollHeight;}
+function idlePaint(){
+  minutes=clock-last;
+  document.getElementById('idleMins').textContent=minutes;
+  document.getElementById('lastAct').textContent='minute '+last;
+  var warn=minutes>=14&&minutes<15, gone=minutes>=15;
+  stateEl.className='pill '+(gone?'pbad':warn?'pb':'pok');
+  stateEl.textContent=gone?'signed out':warn?'Still there? (both tabs show it)':'active';
+  stayBtn.hidden=!warn;
+  document.getElementById('tabA').className='tab'+(gone?'':' active');
+  document.getElementById('tabB').className='tab'+(gone?'':' active');
+  if(gone){clearInterval(idleTimer);idleTimer=null;ilogAdd('err','Minute '+clock+': 15 minutes without activity. Both tabs sign out, and /auth/logout ends the session on the server.');document.getElementById('idleStart').disabled=false;}
+}
+document.getElementById('idleStart').onclick=function(){
+  clock=0;last=0;ilog.innerHTML='';this.disabled=true;
+  ilogAdd('','Clock started. Move the mouse in tab A sometimes. Tab B never sees the mouse, but reads the same shared time.');
+  idleTimer=setInterval(function(){clock++;idlePaint();},1000); idlePaint();
+};
+document.getElementById('actA').onclick=function(){
+  if(!idleTimer)return;
+  if(clock-last>=14){ilogAdd('warn','Mouse moved during the warning: ignored. Only "Stay Signed In" counts.');return;}
+  last=clock;ilogAdd('good','Minute '+clock+': activity in tab A, so last-activity-at = '+clock+'. Tab B stays signed in too.');idlePaint();
+};
+stayBtn.onclick=function(){last=clock;ilogAdd('good','Minute '+clock+': "Stay Signed In" clicked. The clock starts again.');idlePaint();};
+</script>
+</body>
+</html>

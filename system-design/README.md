@@ -16,6 +16,7 @@ This folder is a self-contained course and toolkit. It doesn't rely on any AI's 
 | `01-trace-ids.html` | Lesson 1: how trace IDs and AsyncLocalStorage work in our backend, with animations. |
 | `03-rules-as-data.html` | Lesson 3: HR slabs as data, checking it on save, snapshotting rules onto each plan, maths in whole cents, and changing a live column without losing data. |
 | `04-several-reviewers-one-score.html` | Lesson 4: several department reviewers on one KPI. A child table, a summary kept by one function, privacy enforced in the query, a row lock against lost updates, comparing lists instead of wiping them, and an additive rollout. |
+| `05-two-step-sign-in.html` | Lesson 5: two-step sign-in with authenticator codes, and idle sign-out. How the 6 digits are made (live), the challenge token between steps, why wrong codes share the password lockout, one-time codes under a row lock, encrypted secrets and hashed backup codes, Admin reset, idle sign-out across tabs, honest gaps and interview answers. |
 | `audits/` | Audit results, one file per module and area, with evidence. These are the truth about the code, not the old roadmap. |
 
 ## How a feature gets built here (the proper way)
